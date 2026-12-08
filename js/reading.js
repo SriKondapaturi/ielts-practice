@@ -12,11 +12,13 @@
     const wrap = el(`<div class="home"><div class="breadcrumb"><a href="#home">Home</a> › Reading</div>
       <h1>Academic Reading</h1>
       <p class="muted">Three passages, 40 questions, 60 minutes. The real test gives no extra time to transfer answers.</p>
-      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by passage</button></div>
+      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by passage</button><button class="${view === "skills" ? "on" : ""}" data-view="skills">Question-type clinic</button></div>
+      <div class="section ${view === "skills" ? "" : "hidden"}"><h2>Question-type clinic</h2><p class="muted">Guided drills with an explanation after every answer. Warm up here before a test, or come back when a type costs you marks.</p><div class="testlist" id="skills"></div></div>
       <div class="section ${view === "full" ? "" : "hidden"}"><h2>Full tests</h2><p class="muted">Newest tests are at the top.</p><div class="testlist" id="full"></div></div>
       <div class="section ${view === "parts" ? "" : "hidden"}"><h2>Practice by passage</h2><p class="muted">One passage, 20 minutes. Passage 1 is the easiest, Passage 3 the hardest; pick the one you want to train, then the test.</p><div class="partpick" id="partpick"></div><div class="testlist" id="single"></div></div>
     </div>`);
     $$(".viewswitch button", wrap).forEach(b => b.onclick = () => go("reading", { view: b.dataset.view }));
+    (IELTS.SKILL_DRILLS || []).filter(d => d.id !== "lmatch").forEach(d => { const c = el(`<div class="t"><b>${esc(d.title)}</b> <span class="muted">${esc(d.sub)}</span><div class="meta">${esc(d.blurb)}</div><button class="btn primary">Start drill</button></div>`); $("button", c).onclick = () => go("skill-" + d.id); $("#skills", wrap).appendChild(c); });
     const done = IELTS.getAttempts("reading");
     tests().slice().reverse().forEach(t => {
       const prev = done.filter(a => a.testId === t.id && a.scope === "full");
@@ -284,10 +286,11 @@
         <div class="sc"><div class="v">${fmtTime(a.timeUsed || 0)}</div><div class="l">Time used${a.auto ? " (auto-submitted)" : ""}</div></div>
       </div>
       <div class="row" style="margin-bottom:18px"><button class="btn primary" id="review">Review answers in the passage</button><button class="btn" id="again">Try again</button><a class="btn" href="#progress">Progress</a></div>
-      <h2>By question type</h2>${Questions.typeTable(bt)}
+      <h2>By question type</h2>${Questions.typeTable(bt)}<div id="weak"></div>
       <h2 style="margin-top:22px">All answers</h2>${Questions.resultsTable(a.results)}
       <p class="muted" style="margin-top:14px">Band 8 needs 35 of 40 on a full test. Band 7 needs 30. Spelling and word limits count.</p>
     </div>`);
+    { const wc = IELTS.weakTypeCard && IELTS.weakTypeCard(bt); if (wc) $("#weak", wrap).appendChild(wc); }
     $("#again", wrap).onclick = () => go("reading-instr", { testId: a.testId, scope: a.scope });
     $("#review", wrap).onclick = () => {
       if (!t) return toast("Test content not found");

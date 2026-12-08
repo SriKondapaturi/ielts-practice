@@ -122,11 +122,13 @@
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="realistic" ${settings.realisticPauses ? "checked" : ""}> Realistic pauses (reading time before each part, 2 minutes to check at the end)</label></div>
       <div class="row" style="margin-top:8px"><label>Speed <input type="range" id="rate" min="0.8" max="1.1" step="0.05" value="${settings.ttsRate}"> <span id="ratev">${settings.ttsRate}</span></label></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="allv" ${settings.allVoices ? "checked" : ""}> Use every installed voice (only if "Test the voices" plays all three)</label></div></div>
-      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by part</button></div>
+      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by part</button><button class="${view === "skills" ? "on" : ""}" data-view="skills">Matching drill</button></div>
+      <div class="section ${view === "skills" ? "" : "hidden"}"><h2>Matching drill</h2><p class="muted">Six short recordings with a matching task and an explanation after each one. Good as a warm-up before Part 3.</p><div class="testlist" id="skills"></div></div>
       <div class="section ${view === "full" ? "" : "hidden"}"><h2>Full tests</h2><p class="muted">Four parts, 40 questions, played once, about 30 minutes plus checking time. Newest tests are at the top.</p><div class="testlist" id="full"></div></div>
       <div class="section ${view === "parts" ? "" : "hidden"}"><h2>Practice by part</h2><p class="muted">One part at a time, about 8 minutes. You may pause and replay the recording in part practice. Pick the part you want to train, then the test.</p><div class="partpick" id="partpick"></div><div class="testlist" id="single"></div></div>
     </div>`);
     $$(".viewswitch button", wrap).forEach(b => b.onclick = () => go("listening", { view: b.dataset.view }));
+    (IELTS.SKILL_DRILLS || []).filter(d => d.id === "lmatch").forEach(d => { const c = el(`<div class="t"><b>${esc(d.title)}</b> <span class="muted">${esc(d.sub)}</span><div class="meta">${esc(d.blurb)}</div><button class="btn primary">Start drill</button></div>`); $("button", c).onclick = () => go("skill-" + d.id); $("#skills", wrap).appendChild(c); });
     $("#realistic", wrap).onchange = e => { settings.realisticPauses = e.target.checked; IELTS.saveSettings(); };
     $("#allv", wrap).onchange = e => { settings.allVoices = e.target.checked; IELTS.saveSettings(); IELTS.render(); };
     $("#rate", wrap).oninput = e => { settings.ttsRate = +e.target.value; $("#ratev", wrap).textContent = e.target.value; IELTS.saveSettings(); };
@@ -356,11 +358,12 @@
         <div class="sc"><div class="v">${a.band}</div><div class="l">${single ? "Indicative band (scaled to 40)" : "Band score (official Listening table)"}</div></div>
       </div>
       <div class="row" style="margin-bottom:18px"><button class="btn primary" id="transcript">Show transcript</button><button class="btn" id="again">Try again</button><a class="btn" href="#progress">Progress</a></div>
-      <h2>By question type</h2>${Questions.typeTable(a.byType || {})}
+      <h2>By question type</h2>${Questions.typeTable(a.byType || {})}<div id="weak"></div>
       <h2 style="margin-top:22px">All answers</h2>${Questions.resultsTable(a.results)}
       <div id="tr" class="hidden" style="margin-top:22px"></div>
       <p class="muted" style="margin-top:14px">Band 8 needs 35 of 40. Band 7 needs 30. Check your spelling of names and plurals.</p>
     </div>`);
+    { const wc = IELTS.weakTypeCard && IELTS.weakTypeCard(a.byType || {}); if (wc) $("#weak", wrap).appendChild(wc); }
     $("#again", wrap).onclick = () => go("listening-instr", { testId: a.testId, scope: a.scope });
     $("#transcript", wrap).onclick = () => {
       if (!t) return; const parts = single ? t.parts.filter(x => "P" + x.number === a.scope) : t.parts;

@@ -1,7 +1,7 @@
 /* Band 8 shell: sidebar + main column for every screen outside the exam hall */
 (function () {
   const { $, $$, esc, el, go, settings, saveSettings, getAttempts, modal } = IELTS;
-  const SHELL = new Set(["home", "targets", "writing-structures", "plan", "progress", "listening", "reading", "writing", "speaking", "speaking-set", "ideas", "listening-results", "reading-results", "reading-review", "writing-mark", "speaking-live-results"]);
+  const SHELL = new Set(["home", "targets", "writing-structures", "skills", "skill-tfng", "skill-headings", "skill-lmatch", "plan", "progress", "listening", "reading", "writing", "speaking", "speaking-set", "ideas", "listening-results", "reading-results", "reading-review", "writing-mark", "speaking-live-results"]);
   const MARK = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="blg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2A2D8F"/><stop offset="1" stop-color="#5A5EE0"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#blg)"/><g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 10v20"/><path d="M8.5 10h7a4.6 4.6 0 0 1 0 9.2h-7"/><path d="M8.5 19.2h8a5.2 5.2 0 0 1 0 10.4h-8"/><circle cx="30" cy="14.4" r="4.3"/><circle cx="30" cy="25.1" r="4.9"/></g></svg>`;
   const ICON = {
     home: `<svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg>`,
@@ -10,13 +10,14 @@
     writing: `<svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0L4 16z"/><path d="M13 7l4 4"/></svg>`,
     speaking: `<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`,
     progress: `<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg>`,
+    skills: `<svg viewBox="0 0 24 24"><path d="M4 19l5-5M9 14l3 3 8-8M15 5l4 4"/></svg>`,
     plan: `<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
     settings: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,
     signout: `<svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M13 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-6"/></svg>`,
     chev: `<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>`
   };
-  const NAV = [["home", "Today"], ["listening", "Listening"], ["reading", "Reading"], ["writing", "Writing"], ["speaking", "Speaking"], ["progress", "Progress"], ["plan", "Study plan"]];
-  const section = name => name.startsWith("listening") ? "listening" : name.startsWith("reading") ? "reading" : name.startsWith("writing") || name === "ideas" ? "writing" : name.startsWith("speaking") ? "speaking" : name;
+  const NAV = [["home", "Today"], ["listening", "Listening"], ["reading", "Reading"], ["writing", "Writing"], ["speaking", "Speaking"], ["skills", "Skills"], ["progress", "Progress"], ["plan", "Study plan"]];
+  const section = name => name.startsWith("listening") ? "listening" : name.startsWith("reading") ? "reading" : name.startsWith("writing") || name === "ideas" ? "writing" : name.startsWith("speaking") ? "speaking" : name.startsWith("skill") ? "skills" : name;
   const latest = m => { const a = getAttempts().filter(x => x.module === m && x.band); return a.length ? a[a.length - 1].band : null; };
   const initials = n => (n || "?").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
   function syncShort() {

@@ -298,3 +298,27 @@
 @media (max-width: 700px) { .shell .para-row { grid-template-columns: 1fr; } .shell .para-row .pname { padding: 8px; } }
 
 .shell .claude-launch { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-color: var(--bl-teal); background: var(--bl-teal-soft); margin: 14px 0; }
+
+/* question-type clinic */
+.shell .skills .drilllist { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.shell .skills .method { margin: 8px 0 0; padding-left: 22px; }
+.shell .skills .method li { margin: 0 0 10px; } .shell .skills .method li b { display: block; margin-bottom: 2px; }
+.shell .skills .method-card { margin-bottom: 14px; }
+.shell .skills .drill-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--bl-ink-3); margin-bottom: 10px; }
+.shell .skills .extract { background: #fff; border: 1px solid var(--bl-hair); border-left: 4px solid var(--bl-teal); border-radius: var(--bl-radius-sm); padding: 12px 14px; line-height: 1.6; margin: 8px 0 12px; font-size: 15px; }
+.shell .skills .stmt { font-weight: 600; font-size: 16px; margin: 6px 0 10px; }
+.shell .skills .opts .opt { min-width: 110px; }
+.shell .skills .hopts { display: grid; gap: 8px; } .shell .skills .hopts .opt { text-align: left; justify-content: flex-start; white-space: normal; line-height: 1.4; padding: 10px 14px; }
+.shell .skills .hopts .rn { display: inline-block; min-width: 24px; color: var(--bl-ink-3); }
+.shell .skills .opt.picked { outline: 2px solid var(--bl-teal); }
+.shell .skills .feedback { margin-top: 14px; padding: 14px; border-radius: var(--bl-radius-sm); border: 1px solid var(--bl-hair); background: #fff; }
+.shell .skills .feedback.ok { border-left: 4px solid #2E8B57; } .shell .skills .feedback.bad { border-left: 4px solid #C0392B; }
+.shell .skills .feedback .verdict { font-weight: 600; margin-bottom: 6px; }
+.shell .skills .trap { background: var(--bl-teal-soft); border-radius: var(--bl-radius-sm); padding: 10px 12px; margin-top: 8px; } .shell .skills .trap ul { margin: 6px 0 0; padding-left: 18px; }
+.shell .skills .done { text-align: center; padding: 20px 0; } .shell .skills .done .big { font-size: 44px; font-weight: 700; color: var(--bl-teal); }
+.shell .skills .lopts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; margin: 6px 0; }
+.shell .skills .lmatch { display: grid; gap: 8px; max-width: 420px; margin: 6px 0 12px; } .shell .skills .lmatch .opt { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.shell .skills .lmatch select { min-width: 70px; padding: 6px 8px; font: inherit; }
+.shell .skills .transcript { background: #fff; border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); padding: 10px 14px; margin-top: 8px; } .shell .skills .transcript p { margin: 4px 0; }
+.shell .weakcard { border-color: var(--bl-teal); background: var(--bl-teal-soft); margin: 12px 0 4px; }
+.shell .skills .small { font-size: 13px; }

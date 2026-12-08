@@ -57,11 +57,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 6, text: "Cacao pods grow on the branches of the tree.", answer: "FALSE" },
-            { n: 7, text: "The Aztecs used cacao beans as a form of money.", answer: "TRUE" },
-            { n: 8, text: "Europeans were eating chocolate in solid form before the nineteenth century.", answer: "FALSE" },
-            { n: 9, text: "Beans that are not fermented produce poor-tasting chocolate even if they are processed carefully.", answer: "TRUE" },
-            { n: 10, text: "Cacao farmers in West Africa are paid a fixed price for their beans.", answer: "NOT GIVEN" }
+            { n: 6, text: "Cacao pods grow on the branches of the tree.", answer: "FALSE", evidence: "its fruit does not hang from the branches but sprouts directly from the trunk" },
+            { n: 7, text: "The Aztecs used cacao beans as a form of money.", answer: "TRUE", evidence: "The Aztecs also used the beans as money: a turkey, according to one Spanish account, cost a hundred of them." },
+            { n: 8, text: "Europeans were eating chocolate in solid form before the nineteenth century.", answer: "FALSE", evidence: "For nearly three centuries after it reached Europe, chocolate was consumed only as a liquid." },
+            { n: 9, text: "Beans that are not fermented produce poor-tasting chocolate even if they are processed carefully.", answer: "TRUE", evidence: "Beans that have not been fermented produce chocolate that is flat and harshly bitter, however skilfully they are processed afterwards." },
+            { n: 10, text: "Cacao farmers in West Africa are paid a fixed price for their beans.", answer: "NOT GIVEN", evidence: "Most of the world's cacao is grown by smallholders on plots of a few hectares" }
           ]
         },
         {
@@ -198,7 +198,7 @@ window.READING_TESTS.push({
                 "rewards people financially for behaving sensibly.",
                 "is designed by specialists in behavioural economics."
               ],
-              answer: "B"
+              answer: "B", evidence: "is any feature of the way choices are presented that alters behaviour predictably without forbidding any option or significantly changing economic incentives"
             },
             {
               n: 28,
@@ -209,7 +209,7 @@ window.READING_TESTS.push({
                 "They worked by appealing to people's wish to behave like others.",
                 "They were sent only to people who had never paid late before."
               ],
-              answer: "C"
+              answer: "C", evidence: "letters to people who had not paid their tax on time were reworded to point out that most people in their town had already paid"
             },
             {
               n: 29,
@@ -220,7 +220,7 @@ window.READING_TESTS.push({
                 "nudges stop working after a few years.",
                 "the majority of nudges have no effect at all."
               ],
-              answer: "B"
+              answer: "B", evidence: "it means the published literature had given policymakers an inflated picture of what a nudge could achieve"
             },
             {
               n: 30,
@@ -231,7 +231,7 @@ window.READING_TESTS.push({
                 "It is used mainly to benefit private companies.",
                 "It produces results that cannot be measured reliably."
               ],
-              answer: "A"
+              answer: "A", evidence: "nudges succeed by exploiting precisely the mental shortcuts that they claim to correct"
             }
           ]
         },
@@ -252,11 +252,11 @@ window.READING_TESTS.push({
             { letter: "G", text: "some form of choice architecture is unavoidable." }
           ],
           questions: [
-            { n: 31, text: "Herlev's pension study found that", answer: "C" },
-            { n: 32, text: "Desikan argues that the key question about nudges is", answer: "A" },
-            { n: 33, text: "Defenders of nudging respond to the ethical objection by pointing out that", answer: "G" },
-            { n: 34, text: "Quintero's research suggests that governments which rely on behavioural measures", answer: "D" },
-            { n: 35, text: "Greaves claims that the most effective behavioural units", answer: "F" }
+            { n: 31, text: "Herlev's pension study found that", answer: "C", evidence: "yet participation rose from around 60 per cent to more than 90 per cent, and most new members were still enrolled five years later" },
+            { n: 32, text: "Desikan argues that the key question about nudges is", answer: "A", evidence: "Her point is that the relevant question is never whether a nudge works but what it is being compared with." },
+            { n: 33, text: "Defenders of nudging respond to the ethical objection by pointing out that", answer: "G", evidence: "Every form needs a default and every list an order, so the choice is not between nudging and leaving people alone but between nudging thoughtfully and nudging by accident." },
+            { n: 34, text: "Quintero's research suggests that governments which rely on behavioural measures", answer: "D", evidence: "those which gave a prominent place to behavioural measures were somewhat less likely to include a price on carbon emissions" },
+            { n: 35, text: "Greaves claims that the most effective behavioural units", answer: "F", evidence: "They now use the same experimental methods to redesign official forms, test how rules are enforced, and work out how demanding policies" }
           ]
         },
         {
@@ -272,11 +272,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "Part of the attraction of nudging for governments was that it avoided unpopular measures such as new taxes.", answer: "YES" },
-            { n: 37, text: "The accusation that nudging manipulates citizens is more serious than it first appears.", answer: "NO" },
-            { n: 38, text: "The ethical debate about nudging has led some governments to use it less.", answer: "NOT GIVEN" },
-            { n: 39, text: "Quintero has proved that behavioural measures cause governments to reject carbon pricing.", answer: "NO" },
-            { n: 40, text: "Current disappointment with nudging is the result of unrealistic early expectations.", answer: "YES" }
+            { n: 36, text: "Part of the attraction of nudging for governments was that it avoided unpopular measures such as new taxes.", answer: "YES", evidence: "Above all, it avoids the two instruments that make governments unpopular: regulation, which restricts what people may do, and taxation, which makes them pay." },
+            { n: 37, text: "The accusation that nudging manipulates citizens is more serious than it first appears.", answer: "NO", evidence: "On this evidence the charge of manipulation appears weaker than it first sounds" },
+            { n: 38, text: "The ethical debate about nudging has led some governments to use it less.", answer: "NOT GIVEN", evidence: "Practitioners have taken some of this criticism to heart." },
+            { n: 39, text: "Quintero has proved that behavioural measures cause governments to reject carbon pricing.", answer: "NO", evidence: "She is careful to note that the pattern is an association rather than proof of cause, but she regards it as a warning." },
+            { n: 40, text: "Current disappointment with nudging is the result of unrealistic early expectations.", answer: "YES", evidence: "The disappointment some now express reflects the exaggerated hopes once attached to the idea, not a failure of the idea itself." }
           ]
         }
       ]

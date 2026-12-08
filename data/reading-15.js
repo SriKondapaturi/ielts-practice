@@ -31,12 +31,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "Terracing in the Andes was already an established practice long before the Inca came to power.", answer: "TRUE" },
-            { n: 2, text: "The terraces on the Inca royal estates were intended to supply the local population with food.", answer: "FALSE" },
-            { n: 3, text: "The Inca punished communities that failed to keep their terraces in good repair.", answer: "NOT GIVEN" },
-            { n: 4, text: "On some slopes, the material for the top layer of a terrace had to be brought from lower ground.", answer: "TRUE" },
-            { n: 5, text: "Soil samples from the terraces proved to be poorer in organic matter than samples taken from the valley floor.", answer: "FALSE" },
-            { n: 6, text: "Terraces at higher altitudes were abandoned earlier than those lower down.", answer: "NOT GIVEN" }
+            { n: 1, text: "Terracing in the Andes was already an established practice long before the Inca came to power.", answer: "TRUE", evidence: "farmers were cutting steps into these slopes well over a thousand years before the Inca rose to power in the fifteenth century." },
+            { n: 2, text: "The terraces on the Inca royal estates were intended to supply the local population with food.", answer: "FALSE", evidence: "were not built to feed the villages around them: they produced maize for the state's ceremonies and for its army" },
+            { n: 3, text: "The Inca punished communities that failed to keep their terraces in good repair.", answer: "NOT GIVEN", evidence: "The labour came from work parties drawn from the whole community, a system of mutual obligation that outlived the states which first organised it." },
+            { n: 4, text: "On some slopes, the material for the top layer of a terrace had to be brought from lower ground.", answer: "TRUE", evidence: "on top went the topsoil, which on the stonier slopes had to be carried up from the valley floor in baskets." },
+            { n: 5, text: "Soil samples from the terraces proved to be poorer in organic matter than samples taken from the valley floor.", answer: "FALSE", evidence: "those on the terraces contained more organic matter than those on the valley floor below, the reverse of what they had expected." },
+            { n: 6, text: "Terraces at higher altitudes were abandoned earlier than those lower down.", answer: "NOT GIVEN", evidence: "From the air, the ghosts of these fields can still be traced as faint ribs on slopes that have not been cultivated for four hundred years." }
           ]
         },
         {
@@ -185,10 +185,10 @@ window.READING_TESTS.push({
             { letter: "D", text: "Felix Marchand" }
           ],
           questions: [
-            { n: 23, text: "Animals kept by humans may sleep for longer than they would in the wild.", answer: "D" },
-            { n: 24, text: "Sleep undoes some of the effects that waking experience has on the brain.", answer: "C" },
-            { n: 25, text: "The main advantage of sleep is that it keeps animals out of harm's way at the right times.", answer: "B" },
-            { n: 26, text: "Sleep may have developed from a simpler form of inactivity.", answer: "A" }
+            { n: 23, text: "Animals kept by humans may sleep for longer than they would in the wild.", answer: "D", evidence: "The wild sloths, carrying his recorders, slept for less than ten. 'We have spent half a century,' Marchand observes, 'studying the sleep of bored animals.'" },
+            { n: 24, text: "Sleep undoes some of the effects that waking experience has on the brain.", answer: "C", evidence: "Sleep, on this account, does not simply rest the brain but reverses part of what the day has done to it." },
+            { n: 25, text: "The main advantage of sleep is that it keeps animals out of harm's way at the right times.", answer: "B", evidence: "sleep is best understood as a period of enforced inactivity, timed for the hours in which an animal would gain little by being active and might lose a great deal." },
+            { n: 26, text: "Sleep may have developed from a simpler form of inactivity.", answer: "A", evidence: "She suspects that sleep as we know it grew out of a far older rhythm of inactivity, which more complex brains later put to new uses." }
           ]
         }
       ]
@@ -222,12 +222,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 27, text: "There is broad agreement among researchers that a creative product must be more than merely new.", answer: "YES" },
-            { n: 28, text: "Teachers' behaviour in the classroom is consistent with their stated views on creativity.", answer: "NO" },
-            { n: 29, text: "Performance on divergent thinking tests is a dependable guide to creative success in later life.", answer: "NO" },
-            { n: 30, text: "Holtermann's review included programmes from several different countries.", answer: "NOT GIVEN" },
-            { n: 31, text: "Significant creative work depends on a thorough knowledge of the field concerned.", answer: "YES" },
-            { n: 32, text: "Companies are more willing than schools to pay for creativity training.", answer: "NOT GIVEN" }
+            { n: 27, text: "There is broad agreement among researchers that a creative product must be more than merely new.", answer: "YES", evidence: "Most researchers now accept a two-part definition: a creative product must be novel, and it must also be useful or valuable in some way that others would recognise." },
+            { n: 28, text: "Teachers' behaviour in the classroom is consistent with their stated views on creativity.", answer: "NO", evidence: "When the same teachers are observed, or asked to describe the pupils they most enjoy teaching, they consistently prefer the compliant child to the questioning one." },
+            { n: 29, text: "Performance on divergent thinking tests is a dependable guide to creative success in later life.", answer: "NO", evidence: "their relationship with creative accomplishment in adult life is weak: scores at school predict later achievement only slightly better than chance." },
+            { n: 30, text: "Holtermann's review included programmes from several different countries.", answer: "NOT GIVEN", evidence: "a review by Dagny Holtermann of more than sixty programmes carried out over four decades in schools, universities and companies." },
+            { n: 31, text: "Significant creative work depends on a thorough knowledge of the field concerned.", answer: "YES", evidence: "Nobody has yet produced an important idea in a field they did not understand" },
+            { n: 32, text: "Companies are more willing than schools to pay for creativity training.", answer: "NOT GIVEN", evidence: "a review by Dagny Holtermann of more than sixty programmes carried out over four decades in schools, universities and companies." }
           ]
         },
         {
@@ -247,7 +247,7 @@ window.READING_TESTS.push({
                 "It was supported by research for most of the last century.",
                 "It is held more strongly by teachers than by researchers."
               ],
-              answer: "B"
+              answer: "B", evidence: "Half a century of research has undermined that belief without dislodging it, and it continues to shape classrooms in ways seldom acknowledged."
             },
             {
               n: 34,
@@ -258,7 +258,7 @@ window.READING_TESTS.push({
                 "they are affected by how willing people are to give unusual answers.",
                 "they penalise people who produce a large number of answers."
               ],
-              answer: "C"
+              answer: "C", evidence: "which suggests that the tests measure a willingness to be unconventional at least as much as a capacity for it."
             },
             {
               n: 35,
@@ -269,7 +269,7 @@ window.READING_TESTS.push({
                 "lasted longer than a few months.",
                 "taught clear methods for working through problems."
               ],
-              answer: "D"
+              answer: "D", evidence: "Those that taught explicit cognitive strategies, such as how to define a problem precisely, how to combine information from unfamiliar sources"
             },
             {
               n: 36,
@@ -280,7 +280,7 @@ window.READING_TESTS.push({
                 "should be broken down into more precise questions.",
                 "has already been answered by the training studies."
               ],
-              answer: "C"
+              answer: "C", evidence: "A better question than whether creativity can be taught is which parts of it can be taught, to whom, and at what cost to the rest."
             }
           ]
         },
@@ -298,10 +298,10 @@ window.READING_TESTS.push({
             { letter: "E", text: "games" }, { letter: "F", text: "realistic" }, { letter: "G", text: "work" }, { letter: "H", text: "confidence" }
           ],
           questions: [
-            { n: 37, answer: "D" },
-            { n: 38, answer: "B" },
-            { n: 39, answer: "F" },
-            { n: 40, answer: "G" }
+            { n: 37, answer: "D", evidence: "On average, people who completed a programme scored moderately better afterwards than those who had not." },
+            { n: 38, answer: "B", evidence: "Those that taught explicit cognitive strategies, such as how to define a problem precisely, how to combine information from unfamiliar sources" },
+            { n: 39, answer: "F", evidence: "Gains were greater when the strategies were practised on realistic problems from a particular field rather than on abstract puzzles, and when participants received feedback." },
+            { n: 40, answer: "G", evidence: "so it is possible that training improves performance on the test without improving anything that would be recognised as creative work." }
           ]
         }
       ]

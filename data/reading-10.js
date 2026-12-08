@@ -33,12 +33,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "Before the twentieth century, nearly everyone was able to see the Milky Way.", answer: "TRUE" },
-            { n: 2, text: "The rate at which the Earth's lit area is expanding has started to fall.", answer: "FALSE" },
-            { n: 3, text: "LEDs cost less to operate than the lamps they replaced.", answer: "TRUE" },
-            { n: 4, text: "The Kingsmere Observatory is now used for teaching students.", answer: "NOT GIVEN" },
-            { n: 5, text: "Migrating birds are able to fly past lit buildings without difficulty.", answer: "FALSE" },
-            { n: 6, text: "Moths are harmed by artificial light more than any other insect.", answer: "NOT GIVEN" }
+            { n: 1, text: "Before the twentieth century, nearly everyone was able to see the Milky Way.", answer: "TRUE", evidence: "Until little more than a century ago, almost every person alive could step outside on a clear night and see the Milky Way" },
+            { n: 2, text: "The rate at which the Earth's lit area is expanding has started to fall.", answer: "FALSE", evidence: "has been growing by around two per cent a year, and the growth is itself speeding up rather than slowing down" },
+            { n: 3, text: "LEDs cost less to operate than the lamps they replaced.", answer: "TRUE", evidence: "Because LEDs are cheaper to run, many councils have simply installed more of them" },
+            { n: 4, text: "The Kingsmere Observatory is now used for teaching students.", answer: "NOT GIVEN", evidence: "The Kingsmere Observatory, built on a hill outside a northern industrial city in the 1880s, was abandoned for serious research in the 1950s" },
+            { n: 5, text: "Migrating birds are able to fly past lit buildings without difficulty.", answer: "FALSE", evidence: "Songbirds that migrate at night are drawn off course by lit towers and buildings, and may circle them until they are exhausted." },
+            { n: 6, text: "Moths are harmed by artificial light more than any other insect.", answer: "NOT GIVEN", evidence: "Insects, including moths, beetles and many kinds of fly, gather around lamps in enormous numbers, where they are either eaten or simply die of fatigue." }
           ]
         },
         {
@@ -164,10 +164,10 @@ window.READING_TESTS.push({
             { letter: "E", text: "Clara Moreau" }
           ],
           questions: [
-            { n: 23, text: "Using the hands when counting is linked to better calculation later on.", answer: "D" },
-            { n: 24, text: "A child's counting skill on entering school is a strong indicator of later results.", answer: "E" },
-            { n: 25, text: "Babies react to a change in number even when other features of a display change too.", answer: "A" },
-            { n: 26, text: "Regular number names give children an advantage that lasts for years.", answer: "C" }
+            { n: 23, text: "Using the hands when counting is linked to better calculation later on.", answer: "D", evidence: "the children who used their fingers most freely at six were the best at mental calculation at eight" },
+            { n: 24, text: "A child's counting skill on entering school is a strong indicator of later results.", answer: "E", evidence: "their counting ability at five predicted their mathematics results a decade later more strongly than their family income or their early reading did" },
+            { n: 25, text: "Babies react to a change in number even when other features of a display change too.", answer: "A", evidence: "their gaze returned to the new display, even when the size and spacing of the dots were altered so that only the number was different" },
+            { n: 26, text: "Regular number names give children an advantage that lasts for years.", answer: "C", evidence: "children learning the regular languages understand the structure of two-digit numbers about a year earlier than English-speaking children, an advantage that persists into primary school arithmetic" }
           ]
         }
       ]
@@ -204,7 +204,8 @@ window.READING_TESTS.push({
                 "It was applied mainly to immigrants and the poorly educated.",
                 "It was used by doctors to describe a weakness of character."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "Its symptoms included weeping, irregular heartbeat, loss of appetite and, in severe cases, death, and its only reliable cure was to send the sufferer home."
             },
             {
               n: 28,
@@ -215,7 +216,8 @@ window.READING_TESTS.push({
                 "felt that the present was less meaningful than the past.",
                 "became more critical of their own behaviour."
               ],
-              answer: "A"
+              answer: "A",
+              evidence: "In follow-up experiments they also gave more money to a charity and were more willing to help a stranger pick up dropped papers."
             },
             {
               n: 29,
@@ -226,7 +228,8 @@ window.READING_TESTS.push({
                 "they trust brands that they remember from childhood.",
                 "they are unaware that their mood has been influenced."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "Nostalgia makes people feel socially connected, and people who feel connected place less value on money, which they unconsciously treat as a substitute for the support of others."
             },
             {
               n: 30,
@@ -237,7 +240,8 @@ window.READING_TESTS.push({
                 "Its benefits have been exaggerated by researchers.",
                 "It should be treated as a medical condition in some cases."
               ],
-              answer: "A"
+              answer: "A",
+              evidence: "nostalgia is a way of using the past, and like any tool it depends on the use"
             }
           ]
         },
@@ -258,11 +262,11 @@ window.READING_TESTS.push({
             { letter: "G", text: "does damage when it does not return a person to the present." }
           ],
           questions: [
-            { n: 31, text: "According to Lindqvist, nostalgic feeling", answer: "C" },
-            { n: 32, text: "Varga's experiments show that a nostalgic mood", answer: "D" },
-            { n: 33, text: "Okafor claims that collective nostalgia", answer: "E" },
-            { n: 34, text: "Almeida suggests that the laboratory studies of nostalgia", answer: "A" },
-            { n: 35, text: "The writer concludes that nostalgia", answer: "G" }
+            { n: 31, text: "According to Lindqvist, nostalgic feeling", answer: "C", evidence: "Nostalgia is therefore most useful at points of transition, when continuity is under threat." },
+            { n: 32, text: "Varga's experiments show that a nostalgic mood", answer: "D", evidence: "consumers who have been put in a nostalgic mood are willing to pay more for a wide range of products, including ones that have nothing to do with the past" },
+            { n: 33, text: "Okafor claims that collective nostalgia", answer: "E", evidence: "is almost always nostalgia for a time in which the people now feeling it would have had more status" },
+            { n: 34, text: "Almeida suggests that the laboratory studies of nostalgia", answer: "A", evidence: "the positive results of the laboratory studies come from volunteers who were, on the whole, doing reasonably well to begin with" },
+            { n: 35, text: "The writer concludes that nostalgia", answer: "G", evidence: "Looking back is good for us when it is a visit, and bad for us when it becomes an address." }
           ]
         },
         {
@@ -278,11 +282,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "The nostalgic memories people select usually involve other people.", answer: "YES" },
-            { n: 37, text: "Advertisers were slow to recognise the commercial value of nostalgia.", answer: "NO" },
-            { n: 38, text: "Varga has advised companies on how to design their advertising.", answer: "NOT GIVEN" },
-            { n: 39, text: "Political movements that appeal to nostalgia are generally unsuccessful.", answer: "NOT GIVEN" },
-            { n: 40, text: "The findings of Lindqvist and Almeida cannot both be correct.", answer: "NO" }
+            { n: 36, text: "The nostalgic memories people select usually involve other people.", answer: "YES", evidence: "the memories people choose are rarely solitary; they almost always feature other people, usually at moments of celebration or togetherness" },
+            { n: 37, text: "Advertisers were slow to recognise the commercial value of nostalgia.", answer: "NO", evidence: "Advertisers have long known that a tune from a customer's teenage years sells cars" },
+            { n: 38, text: "Varga has advised companies on how to design their advertising.", answer: "NOT GIVEN", evidence: "Varga does not regard this as a trick; the customers, she points out, report feeling genuinely better." },
+            { n: 39, text: "Political movements that appeal to nostalgia are generally unsuccessful.", answer: "NOT GIVEN", evidence: "it has been a feature of nearly every political movement that promises to restore a lost greatness" },
+            { n: 40, text: "The findings of Lindqvist and Almeida cannot both be correct.", answer: "NO", evidence: "Lindqvist's volunteers felt better because their nostalgia ended by returning them to the present with renewed resources; Almeida's patients felt worse because theirs did not end at all." }
           ]
         }
       ]

@@ -32,11 +32,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "The Pharos of Alexandria survived for more than a thousand years.", answer: "TRUE" },
-            { n: 2, text: "Towers built on offshore rocks were shaped to meet the force of the waves directly.", answer: "FALSE" },
-            { n: 3, text: "The British method of building offshore towers was copied by engineers in other countries.", answer: "NOT GIVEN" },
-            { n: 4, text: "The Argand lamp produced a great deal of smoke.", answer: "FALSE" },
-            { n: 5, text: "Metal reflectors lost their effectiveness unless they were cleaned regularly.", answer: "TRUE" }
+            { n: 1, text: "The Pharos of Alexandria survived for more than a thousand years.", answer: "TRUE", evidence: "which carried a fire at its summit and stood for more than a thousand years before a series of earthquakes brought it down" },
+            { n: 2, text: "Towers built on offshore rocks were shaped to meet the force of the waves directly.", answer: "FALSE", evidence: "to give the tower a curved profile, wider at the base, that deflected the force of the sea rather than meeting it head-on" },
+            { n: 3, text: "The British method of building offshore towers was copied by engineers in other countries.", answer: "NOT GIVEN", evidence: "in the eighteenth century British engineers learned to interlock the granite blocks so that each course was locked to the one below" },
+            { n: 4, text: "The Argand lamp produced a great deal of smoke.", answer: "FALSE", evidence: "The result was a flame that burned steadily, with little smoke, and gave the light of about ten candles." },
+            { n: 5, text: "Metal reflectors lost their effectiveness unless they were cleaned regularly.", answer: "TRUE", evidence: "the metal tarnished quickly in the salt air and had to be polished daily to remain of any use" }
           ]
         },
         {
@@ -221,7 +221,7 @@ window.READING_TESTS.push({
                 "They disagreed about how happiness should be measured.",
                 "They were the first to ask people to rate their own satisfaction."
               ],
-              answer: "B"
+              answer: "B", evidence: "on the grounds that happiness could not be measured and that what people chose to buy revealed their preferences well enough"
             },
             {
               n: 28,
@@ -232,7 +232,7 @@ window.READING_TESTS.push({
                 "rising national income over time brought no rise in happiness.",
                 "the happiest people were those who compared themselves least with others."
               ],
-              answer: "C"
+              answer: "C", evidence: "when he followed a single country over time, decades of rising income had produced no rise in reported happiness at all"
             },
             {
               n: 29,
@@ -243,7 +243,7 @@ window.READING_TESTS.push({
                 "he ignored differences between rich and poor individuals.",
                 "he assumed that income and happiness were unrelated."
               ],
-              answer: "A"
+              answer: "A", evidence: "Brierley's samples, they argued, had been too small and too dominated by a handful of wealthy nations to detect the pattern."
             },
             {
               n: 30,
@@ -254,7 +254,7 @@ window.READING_TESTS.push({
                 "Their day-to-day feelings did not improve as their income rose.",
                 "They found it harder to judge their own happiness accurately."
               ],
-              answer: "C"
+              answer: "C", evidence: "Beyond that point people continued to judge their lives more favourably but did not feel noticeably better from one day to the next."
             }
           ]
         },
@@ -275,11 +275,11 @@ window.READING_TESTS.push({
             { letter: "E", text: "Hanne Bjerke" }
           ],
           questions: [
-            { n: 31, text: "The effect of extra income on satisfaction weakens gradually but never disappears.", answer: "B" },
-            { n: 32, text: "People become less satisfied when those living near them become richer.", answer: "D" },
-            { n: 33, text: "Paying for experiences brings more lasting benefit than buying possessions.", answer: "E" },
-            { n: 34, text: "How people judge their lives and how they feel each day respond differently to income.", answer: "C" },
-            { n: 35, text: "A person's position relative to others matters more than the actual amount they earn.", answer: "A" }
+            { n: 31, text: "The effect of extra income on satisfaction weakens gradually but never disappears.", answer: "B", evidence: "with no sign of a level above which further income ceased to matter" },
+            { n: 32, text: "People become less satisfied when those living near them become richer.", answer: "D", evidence: "Venkataraman also showed that a rise in the income of a person's neighbours lowered that person's satisfaction almost as much as an equal rise in their own income raised it." },
+            { n: 33, text: "Paying for experiences brings more lasting benefit than buying possessions.", answer: "E", evidence: "Money spent on experiences, such as travel, concerts or meals with friends, produces more lasting satisfaction than the same money spent on objects" },
+            { n: 34, text: "How people judge their lives and how they feel each day respond differently to income.", answer: "C", evidence: "Money, on this account, buys the sense of a life going well, not more good moods." },
+            { n: 35, text: "A person's position relative to others matters more than the actual amount they earn.", answer: "A", evidence: "Brierley's explanation was that what matters is not how much a person has but how much they have relative to others." }
           ]
         },
         {
@@ -295,11 +295,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "The evidence on money and happiness is less clear than the arguments about it suggest.", answer: "NO" },
-            { n: 37, text: "Governments should measure well-being rather than economic growth.", answer: "NOT GIVEN" },
-            { n: 38, text: "Giving money to others improves the mood of the person who gives it.", answer: "YES" },
-            { n: 39, text: "Most people who can afford to pay for time-saving services choose to do so.", answer: "NO" },
-            { n: 40, text: "The traditional question about money and happiness was badly framed.", answer: "YES" }
+            { n: 36, text: "The evidence on money and happiness is less clear than the arguments about it suggest.", answer: "NO", evidence: "one in which the evidence, properly read, points in a clearer direction than the dispute suggests" },
+            { n: 37, text: "Governments should measure well-being rather than economic growth.", answer: "NOT GIVEN", evidence: "it has been quoted ever since by those who argue that governments should pursue well-being rather than wealth" },
+            { n: 38, text: "Giving money to others improves the mood of the person who gives it.", answer: "YES", evidence: "And money given away produces a measurable improvement in the mood of the giver" },
+            { n: 39, text: "Most people who can afford to pay for time-saving services choose to do so.", answer: "NO", evidence: "yet in Bjerke's surveys only about half of those who could afford to do so actually did" },
+            { n: 40, text: "The traditional question about money and happiness was badly framed.", answer: "YES", evidence: "The question that has been asked for so long turns out to have been the wrong one." }
           ]
         }
       ]

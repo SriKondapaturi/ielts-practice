@@ -75,12 +75,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 5, text: "Von Frisch was the first person to notice that bees gather around a returning forager.", answer: "FALSE" },
-            { n: 6, text: "The round dance does not indicate the direction of the food.", answer: "TRUE" },
-            { n: 7, text: "Von Frisch's observation hive contained fewer bees than a normal hive.", answer: "NOT GIVEN" },
-            { n: 8, text: "Dancing bees alter the angle of the waggle run to allow for the movement of the sun.", answer: "TRUE" },
-            { n: 9, text: "Bees from all regions use the same relationship between waggle duration and distance.", answer: "FALSE" },
-            { n: 10, text: "In Lenz's experiment, the bees' dances indicated a greater distance than they had actually flown.", answer: "TRUE" }
+            { n: 5, text: "Von Frisch was the first person to notice that bees gather around a returning forager.", answer: "FALSE", evidence: "Observers since antiquity had noticed that other bees crowd round a returning forager" },
+            { n: 6, text: "The round dance does not indicate the direction of the food.", answer: "TRUE", evidence: "This tells the watching bees only that food is nearby; it gives no indication of direction" },
+            { n: 7, text: "Von Frisch's observation hive contained fewer bees than a normal hive.", answer: "NOT GIVEN", evidence: "Using a hive with glass walls, he discovered that the forager performs a dance, and that the dance contains a message." },
+            { n: 8, text: "Dancing bees alter the angle of the waggle run to allow for the movement of the sun.", answer: "TRUE", evidence: "a bee that dances for a long period adjusts the angle of her run as she goes, even though she cannot see the sun" },
+            { n: 9, text: "Bees from all regions use the same relationship between waggle duration and distance.", answer: "FALSE", evidence: "The relationship is not the same everywhere, however, and populations in different regions have what von Frisch described as dialects." },
+            { n: 10, text: "In Lenz's experiment, the bees' dances indicated a greater distance than they had actually flown.", answer: "TRUE", evidence: "The feeder was only a few metres from the hive, yet the returning bees performed waggle runs appropriate to a source several hundred metres away." }
           ]
         },
         {
@@ -158,11 +158,11 @@ window.READING_TESTS.push({
             { letter: "G", text: "homes" }, { letter: "H", text: "schools" }, { letter: "I", text: "funding" }
           ],
           questions: [
-            { n: 19, answer: "A" },
-            { n: 20, answer: "B" },
-            { n: 21, answer: "D" },
-            { n: 22, answer: "E" },
-            { n: 23, answer: "G" }
+            { n: 19, answer: "A", evidence: "Vaskish, once spoken on a group of islands off the coast of northern Europe, lost its last fluent speaker in 1898." },
+            { n: 20, answer: "B", evidence: "In the 1960s a small circle of enthusiasts set out to rebuild it from the documents that survived: a dictionary compiled by a seventeenth-century clergyman" },
+            { n: 21, answer: "D", evidence: "Because no recording of a native speaker exists, nobody can be certain how the language originally sounded, and arguments over its pronunciation" },
+            { n: 22, answer: "E", evidence: "pre-school centres in which grandparents spend the day with children under five and speak nothing but Nahuari to them" },
+            { n: 23, answer: "G", evidence: "cautions that the model works only when the parents also learn the language and use it at home" }
           ]
         },
         {
@@ -215,7 +215,8 @@ window.READING_TESTS.push({
                 "explain why present-day fears are better founded than earlier ones.",
                 "suggest that governments ignored the warnings they were given."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "Each time, the prediction failed. Employment recovered, new occupations appeared, and the warnings were filed away as historical curiosities."
             },
             {
               n: 28,
@@ -226,7 +227,8 @@ window.READING_TESTS.push({
                 "it threatens the kinds of work that displaced people previously moved into.",
                 "it has been introduced without any consultation with workers."
               ],
-              answer: "C"
+              answer: "C",
+              evidence: "displaced workers moved into jobs that required judgement, perception and communication. The new machines are beginning to perform those very tasks"
             },
             {
               n: 29,
@@ -237,7 +239,8 @@ window.READING_TESTS.push({
                 "They were introduced more slowly than banks had expected.",
                 "They were less popular with customers than banks had hoped."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "the number of cashiers in the United States rose for three decades, although their work shifted from counting notes towards selling financial products"
             },
             {
               n: 30,
@@ -248,7 +251,8 @@ window.READING_TESTS.push({
                 "South Korea and Germany had the lowest unemployment rates.",
                 "the effects of automation varied greatly between regions within a country."
               ],
-              answer: "D"
+              answer: "D",
+              evidence: "At the local level, however, the picture was far less reassuring. In the regions that had specialised in the industries most exposed to robots, employment fell sharply"
             }
           ]
         },
@@ -300,11 +304,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "Over the long term, technology has not reduced the overall amount of work available.", answer: "YES" },
-            { n: 37, text: "Wage insurance should replace retraining programmes entirely.", answer: "NOT GIVEN" },
-            { n: 38, text: "Shorter working weeks have been introduced successfully in several countries.", answer: "NOT GIVEN" },
-            { n: 39, text: "The argument about the number of jobs at risk has drawn attention away from a more important issue.", answer: "YES" },
-            { n: 40, text: "The benefits of automation have usually been shared without any deliberate effort.", answer: "NO" }
+            { n: 36, text: "Over the long term, technology has not reduced the overall amount of work available.", answer: "YES", evidence: "The optimists are correct that, in aggregate and over time, technology has not reduced the amount of work available" },
+            { n: 37, text: "Wage insurance should replace retraining programmes entirely.", answer: "NOT GIVEN", evidence: "More promising are measures that reduce the risk of changing jobs rather than trying to predict which jobs will be needed: wage insurance" },
+            { n: 38, text: "Shorter working weeks have been introduced successfully in several countries.", answer: "NOT GIVEN", evidence: "and shorter working weeks, which share the available work more widely" },
+            { n: 39, text: "The argument about the number of jobs at risk has drawn attention away from a more important issue.", answer: "YES", evidence: "the dispute over whether automation destroys jobs has distracted attention from a more pressing problem" },
+            { n: 40, text: "The benefits of automation have usually been shared without any deliberate effort.", answer: "NO", evidence: "the benefits arrive long before they are shared, and that the sharing has never happened without deliberate effort" }
           ]
         }
       ]

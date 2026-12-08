@@ -78,12 +78,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 8, text: "In relation to their size, Asian bells have thicker walls than Western ones.", answer: "FALSE" },
-            { n: 9, text: "Stories about human sacrifice may reflect how frequently castings failed.", answer: "TRUE" },
-            { n: 10, text: "The founders of the Korean royal bell were punished for their early failures.", answer: "NOT GIVEN" },
-            { n: 11, text: "Lead was added to the alloy in order to improve the sound of the bell.", answer: "FALSE" },
-            { n: 12, text: "Experts are still uncertain what the tube on top of Korean bells is for.", answer: "TRUE" },
-            { n: 13, text: "Modern foundries produce a temple bell more quickly than earlier founders could.", answer: "NOT GIVEN" }
+            { n: 8, text: "In relation to their size, Asian bells have thicker walls than Western ones.", answer: "FALSE", evidence: "Their shape is taller and narrower, and the walls are thinner in proportion." },
+            { n: 9, text: "Stories about human sacrifice may reflect how frequently castings failed.", answer: "TRUE", evidence: "in which a child is thrown into the furnace to make the metal flow, probably preserve a memory of how often the pour went wrong." },
+            { n: 10, text: "The founders of the Korean royal bell were punished for their early failures.", answer: "NOT GIVEN", evidence: "Korean records describe a royal bell that failed several times over many years before a casting succeeded" },
+            { n: 11, text: "Lead was added to the alloy in order to improve the sound of the bell.", answer: "FALSE", evidence: "often with a little lead, which helped the molten metal run into the fine detail of the mould but slightly deadened the tone." },
+            { n: 12, text: "Experts are still uncertain what the tube on top of Korean bells is for.", answer: "TRUE", evidence: "a hollow tube rising from the crown, whose purpose is still argued over" },
+            { n: 13, text: "Modern foundries produce a temple bell more quickly than earlier founders could.", answer: "NOT GIVEN", evidence: "Foundries in Korea and Japan still cast temple bells by a method their predecessors would recognise, though the furnaces are now gas-fired" }
           ]
         }
       ]
@@ -155,10 +155,10 @@ window.READING_TESTS.push({
             { letter: "E", text: "Luc Marchand" }
           ],
           questions: [
-            { n: 23, text: "Plastic removed from waste water can find its way back into rivers.", answer: "E" },
-            { n: 24, text: "Places where plastic collects may later release it again.", answer: "C" },
-            { n: 25, text: "The amount of plastic inside animals did not predict their state of health.", answer: "D" },
-            { n: 26, text: "Packaging is a less important source of particles than is generally assumed.", answer: "A" }
+            { n: 23, text: "Plastic removed from waste water can find its way back into rivers.", answer: "E", evidence: "they end up in the sludge, much of which is spread on farmland, from where rain carries them back into the river." },
+            { n: 24, text: "Places where plastic collects may later release it again.", answer: "C", evidence: "Hsu describes such places as temporary stores rather than final resting places. A large flood can lift decades of sediment in a few days" },
+            { n: 25, text: "The amount of plastic inside animals did not predict their state of health.", answer: "D", evidence: "she found no consistent relationship between the plastic load and the condition of the fish." },
+            { n: 26, text: "Packaging is a less important source of particles than is generally assumed.", answer: "A", evidence: "Packaging, the usual villain, contributed less than a tenth of the particles he found, though a larger share of their mass." }
           ]
         }
       ]
@@ -192,11 +192,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 27, text: "Boredom is experienced in every human society.", answer: "YES" },
-            { n: 28, text: "According to Lindqvist, boredom is essentially a reduced level of arousal.", answer: "NO" },
-            { n: 29, text: "Obuya's electric-shock study has been misrepresented by journalists.", answer: "NOT GIVEN" },
-            { n: 30, text: "The disagreement between the two main accounts of boredom is less sharp than it appears.", answer: "YES" },
-            { n: 31, text: "Children who have more unstructured time achieve better examination results.", answer: "NOT GIVEN" }
+            { n: 27, text: "Boredom is experienced in every human society.", answer: "YES", evidence: "there is no human culture in which it is unknown" },
+            { n: 28, text: "According to Lindqvist, boredom is essentially a reduced level of arousal.", answer: "NO", evidence: "Lindqvist's point is that boredom is not a low level of arousal but a signal with a content" },
+            { n: 29, text: "Obuya's electric-shock study has been misrepresented by journalists.", answer: "NOT GIVEN", evidence: "including, in one widely reported study, giving themselves mild electric shocks rather than sitting with nothing to do." },
+            { n: 30, text: "The disagreement between the two main accounts of boredom is less sharp than it appears.", answer: "YES", evidence: "The two accounts are not as opposed as their advocates sometimes make them sound." },
+            { n: 31, text: "Children who have more unstructured time achieve better examination results.", answer: "NOT GIVEN", evidence: "In children, there is reasonable evidence that unstructured time predicts later self-direction" }
           ]
         },
         {
@@ -216,7 +216,7 @@ window.READING_TESTS.push({
                 "results from inadequate education.",
                 "is becoming less common than it was."
               ],
-              answer: "B"
+              answer: "B", evidence: "which suggests that it is not an accident of modern life but a feature of the mind that has been selected for a reason."
             },
             {
               n: 33,
@@ -227,7 +227,7 @@ window.READING_TESTS.push({
                 "redirect attention towards more worthwhile activities.",
                 "warn people that a task is beyond their abilities."
               ],
-              answer: "C"
+              answer: "C", evidence: "Boredom, in this view, is the felt experience of that calculation coming out negative, and its function is to push us towards something more rewarding."
             },
             {
               n: 34,
@@ -238,7 +238,7 @@ window.READING_TESTS.push({
                 "was greater than most researchers had predicted.",
                 "continued for a considerable time afterwards."
               ],
-              answer: "B"
+              answer: "B", evidence: "The effect is modest, it depends on the person having a problem to think about, and it disappears if the dull task is replaced by one that is mildly engaging."
             },
             {
               n: 35,
@@ -249,7 +249,7 @@ window.READING_TESTS.push({
                 "They keep boredom going without ever resolving it.",
                 "They have encouraged people to look for better activities."
               ],
-              answer: "C"
+              answer: "C", evidence: "they respond to it with stimulation that is just rewarding enough to hold attention and not rewarding enough to end the state. The boredom is not abolished."
             }
           ]
         },
@@ -270,11 +270,11 @@ window.READING_TESTS.push({
             { letter: "G", text: "indicates a problem with a person's situation." }
           ],
           questions: [
-            { n: 36, text: "Lindqvist's definition of boredom excludes frustration because frustration", answer: "A" },
-            { n: 37, text: "Obuya argues that a mind which could put up with empty time", answer: "D" },
-            { n: 38, text: "Castellane regards the creative benefits of boredom as", answer: "F" },
-            { n: 39, text: "Castellane's critics point out that similar warnings", answer: "B" },
-            { n: 40, text: "The writer believes that long-term boredom in adults", answer: "G" }
+            { n: 36, text: "Lindqvist's definition of boredom excludes frustration because frustration", answer: "A", evidence: "frustration, though it shares the discomfort, is directed at a specific obstacle rather than at the emptiness of the moment." },
+            { n: 37, text: "Obuya argues that a mind which could put up with empty time", answer: "D", evidence: "a mind that tolerated empty time indefinitely would never learn anything new." },
+            { n: 38, text: "Castellane regards the creative benefits of boredom as", answer: "F", evidence: "which he regards as a minor benefit of boredom and one that has been oversold" },
+            { n: 39, text: "Castellane's critics point out that similar warnings", answer: "B", evidence: "it is also a very old complaint, made in almost the same words about novels, radio and television" },
+            { n: 40, text: "The writer believes that long-term boredom in adults", answer: "G", evidence: "is better understood as a sign that a person's circumstances are wrong than as a failure of their inner resources." }
           ]
         }
       ]

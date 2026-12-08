@@ -32,12 +32,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "The mulberry silkworm is unable to live without human care.", answer: "TRUE" },
-            { n: 2, text: "The landibe caterpillar can feed on several different kinds of tree.", answer: "FALSE" },
-            { n: 3, text: "Children receive lower payment than adults for the cocoons they collect.", answer: "NOT GIVEN" },
-            { n: 4, text: "Wild silk cannot be unwound as a continuous thread because the cocoon has been damaged by the moth.", answer: "TRUE" },
-            { n: 5, text: "In the nineteenth century, lamba landy was sold to buyers outside Madagascar.", answer: "NOT GIVEN" },
-            { n: 6, text: "Pine and eucalyptus plantations provide an alternative source of food for the moth.", answer: "FALSE" }
+            { n: 1, text: "The mulberry silkworm is unable to live without human care.", answer: "TRUE", evidence: "Domesticated in China thousands of years ago, it can no longer survive outside the sheds in which it is reared." },
+            { n: 2, text: "The landibe caterpillar can feed on several different kinds of tree.", answer: "FALSE", evidence: "Its leaves are the only food the caterpillars will eat" },
+            { n: 3, text: "Children receive lower payment than adults for the cocoons they collect.", answer: "NOT GIVEN", evidence: "Collectors, usually women and children from nearby villages, gather the cocoons during the dry season, from May to September." },
+            { n: 4, text: "Wild silk cannot be unwound as a continuous thread because the cocoon has been damaged by the moth.", answer: "TRUE", evidence: "because the adult moth has usually already chewed its way out, the thread is broken and cannot be unwound in a single length" },
+            { n: 5, text: "In the nineteenth century, lamba landy was sold to buyers outside Madagascar.", answer: "NOT GIVEN", evidence: "In the nineteenth century, when the Merina kings ruled the highlands, this cloth could be worn only by the nobility." },
+            { n: 6, text: "Pine and eucalyptus plantations provide an alternative source of food for the moth.", answer: "FALSE", evidence: "the native forest was cleared to make way for plantations of pine and eucalyptus, which the moth cannot use" }
           ]
         },
         {
@@ -163,7 +163,7 @@ window.READING_TESTS.push({
       paragraphs: [
         "Modern life runs on deference to experts. We allow a surgeon to open our bodies, an engineer to decide how thick a bridge must be and a pilot to fly us through cloud, and our trust is rewarded far more often than not. Yet there is a large class of questions on which the record of experts is startlingly poor. Which way will the economy turn next year? Which of two countries will go to war? Which new company will prosper? On questions like these, people who have spent their lives studying the subject are routinely wrong. The problem, I shall argue, lies not with the experts' knowledge but with the kinds of question we put to them, and with our failure to notice the difference between a field where knowledge accumulates and one where it merely appears to.",
         "The most thorough evidence comes from the political scientist Dagny Holmqvist, who persuaded nearly three hundred commentators on politics and economics to attach probabilities to specific events over eighteen years. When the forecasts were scored, the results were humbling. As a group, the experts did only slightly better than a rule that assumed nothing would change, and the most prominent among them, those most often quoted in the press and seen on television, did worse than that rule. What distinguished the better forecasters was not their field, their politics or their years of experience, but their style of thinking. Those who saw the world through a single powerful theory, and bent every new fact to fit it, were consistently beaten by those who drew on several theories at once and were willing to say that they did not know.",
-        "A second strand of evidence is older and concerns judgement rather than prediction. The psychologist Tobias Lindgren reviewed more than a hundred studies in which the assessments of trained professionals, such as doctors assessing the severity of a disease or managers assessing a job candidate, were set against simple statistical formulae using the same information. In the great majority, the formula equalled or beat the professionals. Renner's explanation is not that the formula knows more; it plainly knows less. Its advantage is consistency. An expert given the same case twice, a few weeks apart, will frequently reach two different conclusions, swayed by mood, fatigue or the order in which the facts were presented, whereas a formula gives the same answer every time. Professionals were extremely reluctant to accept this: shown the evidence, most agreed that it applied to their colleagues but insisted that their own judgement was an exception.",
+        "A second strand of evidence is older and concerns judgement rather than prediction. The psychologist Tobias Lindgren reviewed more than a hundred studies in which the assessments of trained professionals, such as doctors assessing the severity of a disease or managers assessing a job candidate, were set against simple statistical formulae using the same information. In the great majority, the formula equalled or beat the professionals. Lindgren's explanation is not that the formula knows more; it plainly knows less. Its advantage is consistency. An expert given the same case twice, a few weeks apart, will frequently reach two different conclusions, swayed by mood, fatigue or the order in which the facts were presented, whereas a formula gives the same answer every time. Professionals were extremely reluctant to accept this: shown the evidence, most agreed that it applied to their colleagues but insisted that their own judgement was an exception.",
         "If experts are often wrong, they are rarely unsure. The economist Imogen Castellane asked specialists in several fields to give ranges within which they were ninety per cent confident the true value of some quantity would fall. Had they been well calibrated, the true value would have fallen outside the range one time in ten; in practice it did so more than half the time. More troubling still, the problem grew with experience: novices were modestly overconfident, but senior figures were far more so, because confidence rose with every year in the field while accuracy barely moved. Her explanation is that knowledge supplies the raw material for a convincing story. The more an expert knows, the more easily a coherent account can be assembled from the facts at hand, and the more persuasive it feels, whether or not it is right.",
         "Why should expertise be so reliable in the operating theatre and so unreliable in the television studio? The most useful answer comes from the cognitive scientist Kwame Adjei-Boateng, who argues that what matters is not the intelligence of the expert but the environment in which the expertise was learned. In some fields, such as chess, firefighting, anaesthesia or weather forecasting, feedback is rapid, clear and frequent: the bad move is punished, tomorrow's weather arrives on time. In such environments intuition is trained by thousands of corrections and becomes genuinely reliable. In other fields, such as selecting shares or forecasting elections, feedback is delayed, noisy or absent altogether. Experience in these fields teaches confidence without teaching competence, because nothing ever clearly shows the expert to have been wrong. Weather forecasters are among the best calibrated professionals ever studied, Adjei-Boateng notes, not because they are cleverer than economists but because they are scored every single day.",
         "The encouraging news is that judgement can be improved, even in unkind environments. The decision researcher Pilar Esquivel has run training experiments in which volunteers were taught a handful of habits: to begin with the base rate of how often similar events occur before considering the particular case; to break a large question into smaller ones; to express answers as probabilities and adjust them in small steps as new information arrives; and to keep a record so that errors can be examined later. A few hours of such training produced a modest but lasting improvement in accuracy. A larger gain came from combining forecasts. The average of many independent estimates was consistently more accurate than the estimate of any individual, including the best, and small teams whose members were encouraged to disagree did better still.",
@@ -187,7 +187,8 @@ window.READING_TESTS.push({
                 "It is more common now than at any time in the past.",
                 "It depends on how long the expert has studied a subject."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "our trust is rewarded far more often than not. Yet there is a large class of questions on which the record of experts is startlingly poor."
             },
             {
               n: 28,
@@ -198,18 +199,20 @@ window.READING_TESTS.push({
                 "refused to express their forecasts as probabilities.",
                 "relied more heavily than others on a single theory."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "the most prominent among them, those most often quoted in the press and seen on television, did worse than that rule"
             },
             {
               n: 29,
-              text: "According to Renner, formulae outperform professionals mainly because",
+              text: "According to Lindgren, formulae outperform professionals mainly because",
               options: [
                 "they have access to more information.",
                 "they give the same answer to identical cases.",
                 "they take more factors into account.",
                 "they are not affected by the opinions of colleagues."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "Its advantage is consistency. An expert given the same case twice, a few weeks apart, will frequently reach two different conclusions"
             },
             {
               n: 30,
@@ -220,7 +223,8 @@ window.READING_TESTS.push({
                 "It had no effect on either confidence or accuracy.",
                 "It made experts unwilling to give a range of values."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "senior figures were far more so, because confidence rose with every year in the field while accuracy barely moved"
             }
           ]
         },
@@ -241,11 +245,11 @@ window.READING_TESTS.push({
             { letter: "E", text: "Pilar Esquivel" }
           ],
           questions: [
-            { n: 31, text: "Having more knowledge makes it easier to build a persuasive but possibly mistaken account.", answer: "C" },
-            { n: 32, text: "Combining the estimates of many people gives a better result than relying on any one of them.", answer: "E" },
-            { n: 33, text: "Whether reliable expertise develops depends on how quickly and clearly mistakes are revealed.", answer: "D" },
-            { n: 34, text: "People who used several explanations of events did better than those committed to one.", answer: "A" },
-            { n: 35, text: "Professionals accept that a finding applies to others but not to themselves.", answer: "B" }
+            { n: 31, text: "Having more knowledge makes it easier to build a persuasive but possibly mistaken account.", answer: "C", evidence: "The more an expert knows, the more easily a coherent account can be assembled from the facts at hand, and the more persuasive it feels" },
+            { n: 32, text: "Combining the estimates of many people gives a better result than relying on any one of them.", answer: "E", evidence: "The average of many independent estimates was consistently more accurate than the estimate of any individual, including the best" },
+            { n: 33, text: "Whether reliable expertise develops depends on how quickly and clearly mistakes are revealed.", answer: "D", evidence: "what matters is not the intelligence of the expert but the environment in which the expertise was learned" },
+            { n: 34, text: "People who used several explanations of events did better than those committed to one.", answer: "A", evidence: "were consistently beaten by those who drew on several theories at once and were willing to say that they did not know" },
+            { n: 35, text: "Professionals accept that a finding applies to others but not to themselves.", answer: "B", evidence: "most agreed that it applied to their colleagues but insisted that their own judgement was an exception" }
           ]
         },
         {
@@ -261,11 +265,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "Weather forecasters are well calibrated because their predictions are checked every day.", answer: "YES" },
-            { n: 37, text: "Commentators who admit uncertainty are more likely to be asked back by the media.", answer: "NO" },
-            { n: 38, text: "Experts in medicine are more overconfident than experts in finance.", answer: "NOT GIVEN" },
-            { n: 39, text: "Training in forecasting should be a compulsory part of university courses.", answer: "NOT GIVEN" },
-            { n: 40, text: "An expert's air of certainty is a poor guide to how reliable their judgement is.", answer: "YES" }
+            { n: 36, text: "Weather forecasters are well calibrated because their predictions are checked every day.", answer: "YES", evidence: "not because they are cleverer than economists but because they are scored every single day" },
+            { n: 37, text: "Commentators who admit uncertainty are more likely to be asked back by the media.", answer: "NO", evidence: "the commentator who hedges is rarely invited back, while the one who is certain and wrong is invited back the following week" },
+            { n: 38, text: "Experts in medicine are more overconfident than experts in finance.", answer: "NOT GIVEN", evidence: "The economist Imogen Castellane asked specialists in several fields to give ranges within which they were ninety per cent confident" },
+            { n: 39, text: "Training in forecasting should be a compulsory part of university courses.", answer: "NOT GIVEN", evidence: "A few hours of such training produced a modest but lasting improvement in accuracy." },
+            { n: 40, text: "An expert's air of certainty is a poor guide to how reliable their judgement is.", answer: "YES", evidence: "we should learn to treat an expert's confidence as a warning rather than a credential" }
           ]
         }
       ]

@@ -33,11 +33,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "Termite mounds are made from a mixture that includes the insects' own waste.", answer: "TRUE" },
-            { n: 2, text: "The mound is built as a place for the termites to live in.", answer: "FALSE" },
-            { n: 3, text: "The fungus grown by the termites is also eaten by other animals.", answer: "NOT GIVEN" },
-            { n: 4, text: "Haller's explanation was widely accepted for many years.", answer: "TRUE" },
-            { n: 5, text: "Brandt's team found that air moved through the mound in a steady, one-way flow.", answer: "FALSE" }
+            { n: 1, text: "Termite mounds are made from a mixture that includes the insects' own waste.", answer: "TRUE", evidence: "The material is a mixture of soil, the termites' own saliva and their dung, which dries as hard as brick." },
+            { n: 2, text: "The mound is built as a place for the termites to live in.", answer: "FALSE", evidence: "The termites do not build these structures to live in." },
+            { n: 3, text: "The fungus grown by the termites is also eaten by other animals.", answer: "NOT GIVEN", evidence: "it is the fungus, not the insects, that breaks the plant material down into food the colony can digest" },
+            { n: 4, text: "Haller's explanation was widely accepted for many years.", answer: "TRUE", evidence: "Haller's theory was elegant, it appeared in textbooks for decades, and it was cited by architects in several countries" },
+            { n: 5, text: "Brandt's team found that air moved through the mound in a steady, one-way flow.", answer: "FALSE", evidence: "Air in the mound was not circulating in a steady loop at all. Instead, it moved mainly in response to the wind." }
           ]
         },
         {
@@ -163,11 +163,11 @@ window.READING_TESTS.push({
             { letter: "G", text: "steel" }, { letter: "H", text: "pressure" }, { letter: "I", text: "seawater" }
           ],
           questions: [
-            { n: 19, answer: "A" },
-            { n: 20, answer: "B" },
-            { n: 21, answer: "C" },
-            { n: 22, answer: "D" },
-            { n: 23, answer: "E" }
+            { n: 19, answer: "A", evidence: "These lime clasts had generally been explained as the result of poor mixing, a sign that the Romans had simply not blended their ingredients well." },
+            { n: 20, answer: "B", evidence: "The chemistry of the lumps suggested that the builders had added quicklime directly to the mix" },
+            { n: 21, answer: "C", evidence: "This 'hot mixing' generates very high temperatures, which speed up the setting of the concrete and leave behind lumps of lime that remain chemically reactive." },
+            { n: 22, answer: "D", evidence: "When a crack later forms and water enters, the lime in the nearest lump dissolves and then recrystallises" },
+            { n: 23, answer: "E", evidence: "forming new calcium carbonate crystals that fill the crack" }
           ]
         },
         {
@@ -226,7 +226,7 @@ window.READING_TESTS.push({
                 "explain how students' preferences are measured in schools.",
                 "introduce a widely held belief and the doubts surrounding it."
               ],
-              answer: "D"
+              answer: "D", evidence: "It is one of the most widely held ideas in education. According to most of the cognitive psychologists who have examined it, it is also unsupported by evidence."
             },
             {
               n: 28,
@@ -237,7 +237,7 @@ window.READING_TESTS.push({
                 "was recommended by the education authorities.",
                 "took a long time to complete carefully."
               ],
-              answer: "B"
+              answer: "B", evidence: "Above all, it offered teachers an explanation for failure that did not blame the learner"
             },
             {
               n: 29,
@@ -248,7 +248,7 @@ window.READING_TESTS.push({
                 "learning styles improved results in some subjects but not others.",
                 "more funding was needed before a judgement could be made."
               ],
-              answer: "B"
+              answer: "B", evidence: "Aspinall found only a handful with this design, and none of them produced the crossing lines"
             },
             {
               n: 30,
@@ -259,7 +259,7 @@ window.READING_TESTS.push({
                 "the nature of the material decides how it has to be learned.",
                 "most people prefer to learn new information by listening."
               ],
-              answer: "C"
+              answer: "C", evidence: "Odum's explanation is that the modality that matters is determined by the content, not by the learner."
             }
           ]
         },
@@ -280,11 +280,11 @@ window.READING_TESTS.push({
             { letter: "E", text: "Celia Marchbanks" }
           ],
           questions: [
-            { n: 31, text: "Belief in learning styles is strongest among those who qualified most recently.", answer: "D" },
-            { n: 32, text: "Research into learning styles has measured the wrong outcomes.", answer: "E" },
-            { n: 33, text: "A proper test of the theory requires learners to be taught in both matched and unmatched ways.", answer: "B" },
-            { n: 34, text: "Memory retains the meaning of material rather than the form in which it was presented.", answer: "C" },
-            { n: 35, text: "Observing differences between adult trainees led to the creation of a questionnaire.", answer: "A" }
+            { n: 31, text: "Belief in learning styles is strongest among those who qualified most recently.", answer: "D", evidence: "those who had completed their training most recently were the most convinced, which suggests that colleges are still teaching the idea as established fact" },
+            { n: 32, text: "Research into learning styles has measured the wrong outcomes.", answer: "E", evidence: "The laboratory studies, in her view, measure the wrong thing: recall after a single lesson, rather than motivation and confidence over a school year." },
+            { n: 33, text: "A proper test of the theory requires learners to be taught in both matched and unmatched ways.", answer: "B", evidence: "then randomly assigned to be taught either in a way that matched their style or in a way that did not" },
+            { n: 34, text: "Memory retains the meaning of material rather than the form in which it was presented.", answer: "C", evidence: "because memory stores meaning rather than the form in which the meaning arrived" },
+            { n: 35, text: "Observing differences between adult trainees led to the creation of a questionnaire.", answer: "A", evidence: "noticed that the recruits he taught seemed to respond differently to the same material" }
           ]
         },
         {
@@ -300,11 +300,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "Marchbanks is right that critics sometimes exaggerate what the theory claims.", answer: "YES" },
-            { n: 37, text: "Teachers who believe in learning styles are generally less effective in the classroom.", answer: "NOT GIVEN" },
-            { n: 38, text: "Preparing several versions of each lesson is a good use of a teacher's time.", answer: "NO" },
-            { n: 39, text: "Presenting ideas in more than one form benefits only students with a strong preference.", answer: "NO" },
-            { n: 40, text: "Money spent on learning-style programmes could be used more productively elsewhere.", answer: "YES" }
+            { n: 36, text: "Marchbanks is right that critics sometimes exaggerate what the theory claims.", answer: "YES", evidence: "Marchbanks has a point about the caricature, but it cuts both ways." },
+            { n: 37, text: "Teachers who believe in learning styles are generally less effective in the classroom.", answer: "NOT GIVEN", evidence: "Teachers who conscientiously prepare three versions of every lesson are spending hours that could go into the approaches for which the evidence is strong" },
+            { n: 38, text: "Preparing several versions of each lesson is a good use of a teacher's time.", answer: "NO", evidence: "Teachers who conscientiously prepare three versions of every lesson are spending hours that could go into the approaches for which the evidence is strong" },
+            { n: 39, text: "Presenting ideas in more than one form benefits only students with a strong preference.", answer: "NO", evidence: "Presenting an idea in several forms helps all students, not because each form reaches a different type of learner but because multiple representations deepen everyone's understanding." },
+            { n: 40, text: "Money spent on learning-style programmes could be used more productively elsewhere.", answer: "YES", evidence: "The money that schools spend on inventories and training days could be spent on those instead." }
           ]
         }
       ]

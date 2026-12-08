@@ -32,13 +32,13 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "By the early twentieth century, beavers had disappeared from most of their former range.", answer: "TRUE" },
-            { n: 2, text: "Part of a beaver's diet consists of fish.", answer: "FALSE" },
-            { n: 3, text: "One purpose of a beaver dam is to protect the entrance to the animals' home.", answer: "TRUE" },
-            { n: 4, text: "The Lanmoor study was the first of its kind to be carried out in Britain.", answer: "NOT GIVEN" },
-            { n: 5, text: "The water flowing out of the Lanmoor ponds contained more sediment than the water flowing in.", answer: "FALSE" },
-            { n: 6, text: "Some early reintroduction projects paid too little attention to local people.", answer: "TRUE" },
-            { n: 7, text: "Farmers in the Lanmoor area were in favour of the release of the beavers.", answer: "NOT GIVEN" }
+            { n: 1, text: "By the early twentieth century, beavers had disappeared from most of their former range.", answer: "TRUE", evidence: "in most countries the species had been gone for so long that few people remembered it had ever been there" },
+            { n: 2, text: "Part of a beaver's diet consists of fish.", answer: "FALSE", evidence: "It eats bark, shoots, roots and water plants, and the widespread belief that it catches fish is simply mistaken." },
+            { n: 3, text: "One purpose of a beaver dam is to protect the entrance to the animals' home.", answer: "TRUE", evidence: "a beaver family will block a stream to create a pond deep enough to hide the underwater entrance of its lodge from predators" },
+            { n: 4, text: "The Lanmoor study was the first of its kind to be carried out in Britain.", answer: "NOT GIVEN", evidence: "the ecologist Catrin Hollis and her team measured the stream above and below a sequence of thirteen dams for five years" },
+            { n: 5, text: "The water flowing out of the Lanmoor ponds contained more sediment than the water flowing in.", answer: "FALSE", evidence: "The water leaving the ponds was also cleaner: it carried far less sediment" },
+            { n: 6, text: "Some early reintroduction projects paid too little attention to local people.", answer: "TRUE", evidence: "Landowners and local residents are then consulted, a stage that some early projects skipped and later regretted." },
+            { n: 7, text: "Farmers in the Lanmoor area were in favour of the release of the beavers.", answer: "NOT GIVEN", evidence: "as the farmers of Lanmoor and the ecologists who study their valley would agree, depends less on the animals than on us" }
           ]
         },
         {
@@ -150,9 +150,9 @@ window.READING_TESTS.push({
             { letter: "H", text: "illnesses" }
           ],
           questions: [
-            { n: 24, answer: "D" },
-            { n: 25, answer: "B" },
-            { n: 26, answer: "E" }
+            { n: 24, answer: "D", evidence: "The genes that code for the receptors vary enormously from one person to another, and most people are unable to detect at least a few common compounds at all." },
+            { n: 25, answer: "B", evidence: "years of practice have taught them to attend to differences that the rest of us register without noticing" },
+            { n: 26, answer: "E", evidence: "brain scans show that the regions devoted to processing smell are measurably larger in people who use the sense for a living" }
           ]
         }
       ]
@@ -186,12 +186,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 27, text: "The debate about returning cultural property is a recent development.", answer: "NO" },
-            { n: 28, text: "The claim that source countries are unable to care for returned objects is unconvincing.", answer: "YES" },
-            { n: 29, text: "Most visitors to large museums are interested in how the objects were acquired.", answer: "NOT GIVEN" },
-            { n: 30, text: "The experience of seeing many civilisations in one place is a consideration that deserves to be taken seriously.", answer: "YES" },
-            { n: 31, text: "Governments should fund museums to research the origins of their collections.", answer: "NOT GIVEN" },
-            { n: 32, text: "Offering a digital copy is an adequate response to a request for the return of human remains.", answer: "NO" }
+            { n: 27, text: "The debate about returning cultural property is a recent development.", answer: "NO", evidence: "the argument itself is far older than is usually assumed" },
+            { n: 28, text: "The claim that source countries are unable to care for returned objects is unconvincing.", answer: "YES", evidence: "This was always a self-serving claim, and it has been undermined by the simple fact that many of the states making requests now possess museums as secure and well staffed" },
+            { n: 29, text: "Most visitors to large museums are interested in how the objects were acquired.", answer: "NOT GIVEN", evidence: "For a long time the institutions that hold such things treated questions about their origins as an irritation." },
+            { n: 30, text: "The experience of seeing many civilisations in one place is a consideration that deserves to be taken seriously.", answer: "YES", evidence: "A third argument deserves more respect. The great encyclopaedic museums, their defenders say, allow a visitor to see the achievements of many civilisations side by side" },
+            { n: 31, text: "Governments should fund museums to research the origins of their collections.", answer: "NOT GIVEN", evidence: "with the burden falling on the museum to show why it should stay" },
+            { n: 32, text: "Offering a digital copy is an adequate response to a request for the return of human remains.", answer: "NO", evidence: "A community that has asked for its ancestors' bones is not asking for a three-dimensional scan of them, and to offer one is to misunderstand the claim." }
           ]
         },
         {
@@ -211,7 +211,8 @@ window.READING_TESTS.push({
                 "It applies only to objects bought rather than taken.",
                 "It has been rejected by most museums."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "which is often true but settles little, since those laws were frequently written by the very people doing the taking"
             },
             {
               n: 34,
@@ -222,7 +223,8 @@ window.READING_TESTS.push({
                 "They do not cover the period when most disputed objects were taken.",
                 "They have made the trade in antiquities more secretive."
               ],
-              answer: "C"
+              answer: "C",
+              evidence: "they say nothing about the colonial period, when most of the contested objects changed hands"
             },
             {
               n: 35,
@@ -233,7 +235,8 @@ window.READING_TESTS.push({
                 "The loan could be cancelled by the museum at any time.",
                 "The agreement avoided deciding who owned the stools."
               ],
-              answer: "D"
+              answer: "D",
+              evidence: "the objects went home, but the question of who owned them was left exactly where it had been"
             },
             {
               n: 36,
@@ -244,7 +247,8 @@ window.READING_TESTS.push({
                 "warn that returns can have unexpected consequences.",
                 "argue that human remains should be treated differently from other objects."
               ],
-              answer: "A"
+              answer: "A",
+              evidence: "the experience of the Brandt Institute suggests that this is a trade worth making"
             }
           ]
         },
@@ -256,10 +260,10 @@ window.READING_TESTS.push({
             "Write the correct letter, A-G, in boxes 37-40 on your answer sheet."
           ],
           questions: [
-            { n: 37, text: "According to Tobias Renwick, museums that claim to protect world culture", answer: "E" },
-            { n: 38, text: "The trustees of the Wexcombe Museum", answer: "B" },
-            { n: 39, text: "According to Anneke Vos, disputes over cultural property", answer: "G" },
-            { n: 40, text: "In the writer's view, a presumption in favour of return", answer: "C" }
+            { n: 37, text: "According to Tobias Renwick, museums that claim to protect world culture", answer: "E", evidence: "have in practice stripped that culture of context and are now the chief obstacle to restoring it" },
+            { n: 38, text: "The trustees of the Wexcombe Museum", answer: "B", evidence: "as a renewable long-term loan, since its trustees are bound by a 1963 Act of Parliament" },
+            { n: 39, text: "According to Anneke Vos, disputes over cultural property", answer: "G", evidence: "the question will be decided by politics and persuasion, not by judges" },
+            { n: 40, text: "In the writer's view, a presumption in favour of return", answer: "C", evidence: "The number of objects that meet both conditions is a small fraction of any major collection; the great museums will remain full." }
           ],
           options: [
             { letter: "A", text: "have already returned most of the objects requested from them." },

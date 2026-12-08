@@ -33,12 +33,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "Some parts of northern Chile have never had any recorded rainfall.", answer: "TRUE" },
-            { n: 2, text: "Fog droplets are heavier than raindrops.", answer: "FALSE" },
-            { n: 3, text: "The design can operate without any source of power apart from the wind.", answer: "TRUE" },
-            { n: 4, text: "The islanders of El Hierro sold the water collected from the fountain tree.", answer: "NOT GIVEN" },
-            { n: 5, text: "The material Espinosa settled on had been developed specifically for collecting fog.", answer: "FALSE" },
-            { n: 6, text: "The Chungungo project ended because the mesh wore out faster than expected.", answer: "FALSE" }
+            { n: 1, text: "Some parts of northern Chile have never had any recorded rainfall.", answer: "TRUE", evidence: "a region where some weather stations have never recorded a single millimetre of rain" },
+            { n: 2, text: "Fog droplets are heavier than raindrops.", answer: "FALSE", evidence: "Fog consists of tiny water droplets, typically between one and forty micrometres across, that are too light to fall as rain." },
+            { n: 3, text: "The design can operate without any source of power apart from the wind.", answer: "TRUE", evidence: "No pump is needed if the tank is placed below the collectors, and the only energy involved is supplied by the wind." },
+            { n: 4, text: "The islanders of El Hierro sold the water collected from the fountain tree.", answer: "NOT GIVEN", evidence: "whose leaves condensed so much fog that the islanders collected the drips in pits dug beneath it" },
+            { n: 5, text: "The material Espinosa settled on had been developed specifically for collecting fog.", answer: "FALSE", evidence: "settled on a woven polypropylene mesh of the type used to shade crops" },
+            { n: 6, text: "The Chungungo project ended because the mesh wore out faster than expected.", answer: "FALSE", evidence: "The project failed, however, for reasons that had little to do with the technology." }
           ]
         },
         {
@@ -176,9 +176,9 @@ window.READING_TESTS.push({
             { letter: "E", text: "difficult" }, { letter: "F", text: "speed" }, { letter: "G", text: "recent" }, { letter: "H", text: "pleasure" }
           ],
           questions: [
-            { n: 24, answer: "D" },
-            { n: 25, answer: "B" },
-            { n: 26, answer: "A" }
+            { n: 24, answer: "D", evidence: "has been shown in dozens of studies to produce far more durable learning than the same amount of study concentrated in one session" },
+            { n: 25, answer: "B", evidence: "the effort of retrieving it at that point strengthens it far more than retrieving it while it is still fresh" },
+            { n: 26, answer: "A", evidence: "Students who reread their notes until the material feels familiar are, on this account, practising the wrong skill." }
           ]
         }
       ]
@@ -216,7 +216,7 @@ window.READING_TESTS.push({
                 "It was ignored by most of the media.",
                 "It led to a rapid rise in the city's economic growth."
               ],
-              answer: "B"
+              answer: "B", evidence: "a growing body of research has suggested that the critics were only half right"
             },
             {
               n: 28,
@@ -227,7 +227,7 @@ window.READING_TESTS.push({
                 "prefer larger homes to higher salaries.",
                 "eventually stop noticing the time they spend travelling."
               ],
-              answer: "B"
+              answer: "B", evidence: "Frey and Stutzer's explanation was that people are poor at predicting how they will adapt."
             },
             {
               n: 29,
@@ -238,7 +238,7 @@ window.READING_TESTS.push({
                 "It showed that traffic reduced the value of people's homes.",
                 "It was the first study to measure happiness directly."
               ],
-              answer: "A"
+              answer: "A", evidence: "Appleyard's work, first published in 1969, has been repeated in several countries with similar results."
             },
             {
               n: 30,
@@ -249,7 +249,7 @@ window.READING_TESTS.push({
                 "give an example of a low-cost improvement.",
                 "explain why some streets attract more visitors than others."
               ],
-              answer: "C"
+              answer: "C", evidence: "none of these is expensive by the standards of urban infrastructure"
             }
           ]
         },
@@ -270,11 +270,11 @@ window.READING_TESTS.push({
             { letter: "E", text: "Jan Gehl" }
           ],
           questions: [
-            { n: 31, text: "A short period in a green space improves people's ability to concentrate.", answer: "D" },
-            { n: 32, text: "Watching how people use a place is more informative than asking them questions.", answer: "E" },
-            { n: 33, text: "The benefits that people gain in exchange for a long journey to work do not make up for its costs.", answer: "A" },
-            { n: 34, text: "Residents of streets with little traffic have more social relationships with their neighbours.", answer: "B" },
-            { n: 35, text: "People walking past plain, unbroken building fronts feel less stimulated.", answer: "C" }
+            { n: 31, text: "A short period in a green space improves people's ability to concentrate.", answer: "D", evidence: "The park walkers improved their scores by about twenty per cent; the street walkers did not improve at all." },
+            { n: 32, text: "Watching how people use a place is more informative than asking them questions.", answer: "E", evidence: "Observing where people stop, sit and talk, he says, tells a planner more than any amount of survey data about what is working." },
+            { n: 33, text: "The benefits that people gain in exchange for a long journey to work do not make up for its costs.", answer: "A", evidence: "the difference was not offset by the higher wages or larger homes that long-distance commuters typically enjoyed" },
+            { n: 34, text: "Residents of streets with little traffic have more social relationships with their neighbours.", answer: "B", evidence: "residents of the quiet street had three times as many friends on the street, and twice as many acquaintances, as residents of the busy one" },
+            { n: 35, text: "People walking past plain, unbroken building fronts feel less stimulated.", answer: "C", evidence: "long stretches of featureless facade produce a low-level stress that most pedestrians never consciously notice" }
           ]
         },
         {
@@ -290,11 +290,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "The influence of city design on happiness can be as great as that of income.", answer: "YES" },
-            { n: 37, text: "Berman's results depended on participants finding the park walk enjoyable.", answer: "NO" },
-            { n: 38, text: "Jan Gehl's advice has been more successful in Copenhagen than in Melbourne.", answer: "NOT GIVEN" },
-            { n: 39, text: "Improving public spaces is the most effective way to help a city's poorest residents.", answer: "NO" },
-            { n: 40, text: "The mayor was correct to believe that a council can affect residents' happiness.", answer: "YES" }
+            { n: 36, text: "The influence of city design on happiness can be as great as that of income.", answer: "YES", evidence: "some of those effects are large enough to rival the influence of income" },
+            { n: 37, text: "Berman's results depended on participants finding the park walk enjoyable.", answer: "NO", evidence: "The effect held even in winter, when the trees were bare, and even for participants who said they had not enjoyed the walk." },
+            { n: 38, text: "Jan Gehl's advice has been more successful in Copenhagen than in Melbourne.", answer: "NOT GIVEN", evidence: "The architect Jan Gehl, whose consultancy has advised cities from Copenhagen to Melbourne" },
+            { n: 39, text: "Improving public spaces is the most effective way to help a city's poorest residents.", answer: "NO", evidence: "Poverty, insecure housing and poor health will not be cured by wider pavements" },
+            { n: 40, text: "The mayor was correct to believe that a council can affect residents' happiness.", answer: "YES", evidence: "He was not wrong that it can do something, and that the something begins with the shape of the streets." }
           ]
         }
       ]

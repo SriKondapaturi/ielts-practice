@@ -32,12 +32,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "The wind catchers of Yazd are all built to the same design.", answer: "FALSE" },
-            { n: 2, text: "Experts are divided over what the pottery paintings from southern Iran depict.", answer: "TRUE" },
-            { n: 3, text: "Wind catchers were brought to Egypt by merchants travelling from Iran.", answer: "NOT GIVEN" },
-            { n: 4, text: "A tower with a single vent is suitable for places where the wind direction rarely changes.", answer: "TRUE" },
-            { n: 5, text: "The water stored in ab anbars was replaced at regular intervals.", answer: "NOT GIVEN" },
-            { n: 6, text: "Renewed interest in wind catchers in the 1990s was mainly a result of affection for traditional building styles.", answer: "FALSE" }
+            { n: 1, text: "The wind catchers of Yazd are all built to the same design.", answer: "FALSE", evidence: "hundreds of slender towers rising above the flat mud-brick roofs, some square and some octagonal, each one pierced near the top by tall openings." },
+            { n: 2, text: "Experts are divided over what the pottery paintings from southern Iran depict.", answer: "TRUE", evidence: "some archaeologists interpret as a wind catcher, while others regard it as a watchtower or simply a decoration." },
+            { n: 3, text: "Wind catchers were brought to Egypt by merchants travelling from Iran.", answer: "NOT GIVEN", evidence: "scholars disagree about whether the idea was born in one place and carried along trade routes or was arrived at independently wherever the climate demanded it." },
+            { n: 4, text: "A tower with a single vent is suitable for places where the wind direction rarely changes.", answer: "TRUE", evidence: "In regions where the wind comes reliably from one direction, towers were built with a single vent facing it" },
+            { n: 5, text: "The water stored in ab anbars was replaced at regular intervals.", answer: "NOT GIVEN", evidence: "keeping it cool enough to drink in midsummer and preventing it from becoming stagnant." },
+            { n: 6, text: "Renewed interest in wind catchers in the 1990s was mainly a result of affection for traditional building styles.", answer: "FALSE", evidence: "The revival began in the 1990s, driven less by nostalgia than by the cost of energy." }
           ]
         },
         {
@@ -182,10 +182,10 @@ window.READING_TESTS.push({
             { letter: "E", text: "Lucia Ferrante" }
           ],
           questions: [
-            { n: 24, text: "Checking contributions can cost more than producing them.", answer: "C" },
-            { n: 25, text: "Organisations that run contests pass the risk of failure on to those who enter.", answer: "A" },
-            { n: 26, text: "Introducing a small payment reduced how much people contributed.", answer: "B" },
-            { n: 27, text: "The time workers spend finding work is a large part of their working day.", answer: "D" }
+            { n: 24, text: "Checking contributions can cost more than producing them.", answer: "C", evidence: "he found that the expense of verifying contributions can be greater than the expense of obtaining them in the first place." },
+            { n: 25, text: "Organisations that run contests pass the risk of failure on to those who enter.", answer: "A", evidence: "The risk of failure, which an employer normally carries, has been handed to the participants." },
+            { n: 26, text: "Introducing a small payment reduced how much people contributed.", answer: "B", evidence: "When one volunteer project began offering a token payment for each contribution, the amount of work people did fell." },
+            { n: 27, text: "The time workers spend finding work is a large part of their working day.", answer: "D", evidence: "workers spent on average a quarter of their working hours looking for tasks and reading instructions, none of which was paid." }
           ]
         }
       ]
@@ -219,11 +219,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 28, text: "Each of the three traditional theories accounts for some humour but not all of it.", answer: "YES" },
-            { n: 29, text: "In Haddad's recordings, most laughter followed something intended to be amusing.", answer: "NO" },
-            { n: 30, text: "Lorenz's study involved more participants than any previous survey of humour.", answer: "NOT GIVEN" },
-            { n: 31, text: "Translators of comedy receive less recognition than translators of serious literature.", answer: "NOT GIVEN" },
-            { n: 32, text: "The problems of translating comedy reveal which aspects of humour are culturally specific.", answer: "YES" }
+            { n: 28, text: "Each of the three traditional theories accounts for some humour but not all of it.", answer: "YES", evidence: "Each account captures something real, and each has well-known gaps." },
+            { n: 29, text: "In Haddad's recordings, most laughter followed something intended to be amusing.", answer: "NO", evidence: "Fewer than a fifth followed anything that could be described as a joke." },
+            { n: 30, text: "Lorenz's study involved more participants than any previous survey of humour.", answer: "NOT GIVEN", evidence: "collected several thousand jokes submitted by volunteers in more than twenty countries and asked respondents in each country to rate a translated sample from the others." },
+            { n: 31, text: "Translators of comedy receive less recognition than translators of serious literature.", answer: "NOT GIVEN", evidence: "the translators of comedy have become its most rigorous students." },
+            { n: 32, text: "The problems of translating comedy reveal which aspects of humour are culturally specific.", answer: "YES", evidence: "They show, more clearly than any laboratory, which part of a joke belongs to the human mind and which part belongs to the room in which it was told." }
           ]
         },
         {
@@ -243,7 +243,7 @@ window.READING_TESTS.push({
                 "It explains verbal jokes better than it explains physical comedy.",
                 "It was the first of the three theories to be proposed."
               ],
-              answer: "B"
+              answer: "B", evidence: "incongruity, as its critics observe, cannot explain why a mismatch is sometimes funny and sometimes merely puzzling or frightening."
             },
             {
               n: 34,
@@ -254,7 +254,7 @@ window.READING_TESTS.push({
                 "Their form was shared across cultures but their subject matter was not.",
                 "Respondents generally preferred them to the jokes of their own country."
               ],
-              answer: "C"
+              answer: "C", evidence: "What did not travel was the target."
             },
             {
               n: 35,
@@ -265,7 +265,7 @@ window.READING_TESTS.push({
                 "a sense of humour was valued as highly as intelligence.",
                 "a habit of joking was taken as evidence of a warm character."
               ],
-              answer: "B"
+              answer: "B", evidence: "humour was more often regarded as a talent belonging to professional performers than as a virtue everyone should cultivate"
             },
             {
               n: 36,
@@ -276,7 +276,7 @@ window.READING_TESTS.push({
                 "They are justified in subtitles but not in other kinds of translation.",
                 "They are proving that humour cannot cross between languages."
               ],
-              answer: "B"
+              answer: "B", evidence: "A translator who keeps the words of a pun and loses the laugh has preserved the one feature of the line that did not matter."
             }
           ]
         },
@@ -300,10 +300,10 @@ window.READING_TESTS.push({
             { letter: "H", text: "time" }
           ],
           questions: [
-            { n: 37, answer: "D" },
-            { n: 38, answer: "G" },
-            { n: 39, answer: "A" },
-            { n: 40, answer: "H" }
+            { n: 37, answer: "D", evidence: "were almost never rendered literally; a literal version preserves the meaning of the words and loses the joke" },
+            { n: 38, answer: "G", evidence: "Far more often translators used substitution, replacing the pun with an unrelated one that worked in the target language" },
+            { n: 39, answer: "A", evidence: "or compensation, dropping a joke that could not be saved and inserting a new one a few lines later" },
+            { n: 40, answer: "H", evidence: "The overriding constraint, Quintero found, was not linguistic but physical: a subtitle has to be read in the few seconds its line is on screen" }
           ]
         }
       ]

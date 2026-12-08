@@ -32,11 +32,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "A pencil can be used in conditions in which a pen would not work.", answer: "TRUE" },
-            { n: 2, text: "The name 'plumbago' was given to the mineral because of a mistaken belief about what it was.", answer: "TRUE" },
-            { n: 3, text: "Borrowdale graphite was harder than graphite found elsewhere.", answer: "NOT GIVEN" },
-            { n: 4, text: "The pencils made in Keswick were sold throughout Europe.", answer: "NOT GIVEN" },
-            { n: 5, text: "The measures taken to protect the Borrowdale mine put an end to the illegal trade in graphite.", answer: "FALSE" }
+            { n: 1, text: "A pencil can be used in conditions in which a pen would not work.", answer: "TRUE", evidence: "it writes on damp paper, upside down and in freezing temperatures" },
+            { n: 2, text: "The name 'plumbago' was given to the mineral because of a mistaken belief about what it was.", answer: "TRUE", evidence: "Scholars who examined the material took it to be a type of lead and called it plumbago, from the Latin word for lead." },
+            { n: 3, text: "Borrowdale graphite was harder than graphite found elsewhere.", answer: "NOT GIVEN", evidence: "It was exceptionally pure, so that pieces could be sawn into thin sticks and used directly" },
+            { n: 4, text: "The pencils made in Keswick were sold throughout Europe.", answer: "NOT GIVEN", evidence: "craftsmen in the nearby town of Keswick began gluing the sticks between two grooved pieces of wood, and the cased pencil was born" },
+            { n: 5, text: "The measures taken to protect the Borrowdale mine put an end to the illegal trade in graphite.", answer: "FALSE", evidence: "the theft of graphite was made a serious crime, though a thriving illegal trade in it continued regardless" }
           ]
         },
         {
@@ -155,10 +155,10 @@ window.READING_TESTS.push({
             { letter: "F", text: "are too costly for most cities to afford." }
           ],
           questions: [
-            { n: 24, text: "The soil under city parks and gardens", answer: "A" },
-            { n: 25, text: "The combined sewers of the nineteenth century", answer: "B" },
-            { n: 26, text: "Streams that have been enclosed in pipes", answer: "C" },
-            { n: 27, text: "Rain gardens and permeable pavements", answer: "D" }
+            { n: 24, text: "The soil under city parks and gardens", answer: "A", evidence: "Even the soil that survives beneath parks and gardens is often so compacted by construction that it behaves much like concrete." },
+            { n: 25, text: "The combined sewers of the nineteenth century", answer: "B", evidence: "They were sized for the city and the climate that existed when they were laid." },
+            { n: 26, text: "Streams that have been enclosed in pipes", answer: "C", evidence: "have meanwhile been buried in pipes, where they can neither spread into a floodplain nor be seen until they burst out" },
+            { n: 27, text: "Rain gardens and permeable pavements", answer: "D", evidence: "a rain garden choked with litter or a permeable pavement clogged with silt soon stops working" }
           ]
         }
       ]
@@ -196,7 +196,8 @@ window.READING_TESTS.push({
                 "They are supported by experiments that have been repeated.",
                 "They have recently come under criticism from the industry."
               ],
-              answer: "C"
+              answer: "C",
+              evidence: "The principles are real, in the sense that each rests on experiments that have been repeated many times."
             },
             {
               n: 29,
@@ -207,7 +208,8 @@ window.READING_TESTS.push({
                 "increase sales by up to twelve per cent.",
                 "make customers more cautious about other websites."
               ],
-              answer: "B"
+              answer: "B",
+              evidence: "Scarcity that is seen to be manufactured, she argues, does not merely stop working; it damages trust in everything else on the page."
             },
             {
               n: 30,
@@ -218,7 +220,8 @@ window.READING_TESTS.push({
                 "telling people about the behaviour of others can discourage recycling.",
                 "people are influenced by groups they feel they belong to."
               ],
-              answer: "D"
+              answer: "D",
+              evidence: "The reference group must be one the audience identifies with, and advertisers rarely know their audience well enough to choose it correctly."
             },
             {
               n: 31,
@@ -229,7 +232,8 @@ window.READING_TESTS.push({
                 "frames about health are stronger than other frames.",
                 "the experiments have used too few participants."
               ],
-              answer: "A"
+              answer: "A",
+              evidence: "it is also the hardest to avoid, since every description is a frame of some kind"
             }
           ]
         },
@@ -246,11 +250,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 32, text: "Most of the basic research on persuasion involved people making real purchases.", answer: "NO" },
-            { n: 33, text: "Consumers today see more advertising than at any time in the past.", answer: "NOT GIVEN" },
-            { n: 34, text: "Published research gives a more favourable picture of persuasion techniques than is justified.", answer: "YES" },
-            { n: 35, text: "Companies would usually do better to spend their advertising budget on reducing prices.", answer: "NOT GIVEN" },
-            { n: 36, text: "The findings of persuasion research should make us less worried about the power of advertising.", answer: "YES" }
+            { n: 32, text: "Most of the basic research on persuasion involved people making real purchases.", answer: "NO", evidence: "Most of the foundational experiments were conducted on university students, making a single hypothetical choice, with nothing at stake" },
+            { n: 33, text: "Consumers today see more advertising than at any time in the past.", answer: "NOT GIVEN", evidence: "Real consumers are distracted, sceptical, exposed to thousands of competing messages a day, and spending their own money." },
+            { n: 34, text: "Published research gives a more favourable picture of persuasion techniques than is justified.", answer: "YES", evidence: "so that the published record overstates the success of every technique it describes" },
+            { n: 35, text: "Companies would usually do better to spend their advertising budget on reducing prices.", answer: "NOT GIVEN", evidence: "whether the same money, spent on a lower price, a better product or simply more advertisements, would have done better" },
+            { n: 36, text: "The findings of persuasion research should make us less worried about the power of advertising.", answer: "YES", evidence: "That is, in its way, a reassuring finding about human beings, if a disappointing one for anyone who has paid for a countdown clock." }
           ]
         },
         {
@@ -273,10 +277,10 @@ window.READING_TESTS.push({
             { letter: "H", text: "rejected" }
           ],
           questions: [
-            { n: 37, answer: "A" },
-            { n: 38, answer: "E" },
-            { n: 39, answer: "C" },
-            { n: 40, answer: "D" }
+            { n: 37, answer: "A", evidence: "those run in real commercial settings reported effects on average one third the size of those run in laboratories" },
+            { n: 38, answer: "E", evidence: "the effects faded within weeks as audiences became used to them" },
+            { n: 39, answer: "C", evidence: "experiments that found a technique worked were far more likely to appear in print than those that found it did not" },
+            { n: 40, answer: "D", evidence: "a modest, perishable and expensive advantage that is routinely described as a large, permanent and free one" }
           ]
         }
       ]

@@ -57,11 +57,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 6, text: "European glasshouse vanilla plants failed to produce pods because they were kept at the wrong temperature.", answer: "FALSE" },
-            { n: 7, text: "Edmond Albius received a reward for his discovery.", answer: "NOT GIVEN" },
-            { n: 8, text: "A vanilla vine produces flowers in its first year of growth.", answer: "FALSE" },
-            { n: 9, text: "Growers limit the number of pods on each vine in order to maintain quality.", answer: "TRUE" },
-            { n: 10, text: "Freshly harvested vanilla pods have no smell.", answer: "TRUE" }
+            { n: 6, text: "European glasshouse vanilla plants failed to produce pods because they were kept at the wrong temperature.", answer: "FALSE", evidence: "The reason, it turned out, was that the orchid depends on a small Mexican bee to carry pollen from one part of the flower to another" },
+            { n: 7, text: "Edmond Albius received a reward for his discovery.", answer: "NOT GIVEN", evidence: "an enslaved child named Edmond Albius worked out that the thin membrane separating the male and female parts of the flower could be lifted aside with a wooden needle" },
+            { n: 8, text: "A vanilla vine produces flowers in its first year of growth.", answer: "FALSE", evidence: "The vine takes three years to flower for the first time, and when the flowers do appear they open for a single morning only." },
+            { n: 9, text: "Growers limit the number of pods on each vine in order to maintain quality.", answer: "TRUE", evidence: "a vine should carry no more than about a dozen pods if the quality is to be good" },
+            { n: 10, text: "Freshly harvested vanilla pods have no smell.", answer: "TRUE", evidence: "at this stage they are green, odourless and worth nothing. The famous fragrance does not exist in the living plant." }
           ]
         },
         {
@@ -192,7 +192,7 @@ window.READING_TESTS.push({
                 "It was opposed by most teachers.",
                 "It was reversed within a few years."
               ],
-              answer: "B"
+              answer: "B", evidence: "The decision provoked a reaction out of all proportion to its practical significance."
             },
             {
               n: 28,
@@ -203,7 +203,7 @@ window.READING_TESTS.push({
                 "acknowledge a reason for doubting current concerns.",
                 "explain why the ballpoint pen was slow to be accepted."
               ],
-              answer: "C"
+              answer: "C", evidence: "It is a fair warning. But the fact that earlier fears proved exaggerated does not mean the present ones are."
             },
             {
               n: 29,
@@ -214,7 +214,7 @@ window.READING_TESTS.push({
                 "could not read their notes clearly afterwards.",
                 "copied the lecture rather than processing it."
               ],
-              answer: "D"
+              answer: "D", evidence: "The typists wrote far more, often transcribing the lecturer almost word for word."
             }
           ]
         },
@@ -267,11 +267,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "Mbeki's comparison with horse-shoeing is a persuasive argument against teaching handwriting.", answer: "NO" },
-            { n: 37, text: "National test scores are not sensitive enough to detect the benefits of handwriting.", answer: "YES" },
-            { n: 38, text: "Joined-up writing is more beneficial to children's thinking than printed letters.", answer: "NO" },
-            { n: 39, text: "Teachers generally prefer to use keyboards in their own work.", answer: "NOT GIVEN" },
-            { n: 40, text: "Schools should ensure that children continue to practise handwriting.", answer: "YES" }
+            { n: 36, text: "Mbeki's comparison with horse-shoeing is a persuasive argument against teaching handwriting.", answer: "NO", evidence: "Mbeki's comparison is memorable, but it misses the point. Nobody teaches horse-shoeing because nobody needs a shod horse." },
+            { n: 37, text: "National test scores are not sensitive enough to detect the benefits of handwriting.", answer: "YES", evidence: "here Raman's national test scores are too blunt an instrument. They measure whether children can read and write at twelve." },
+            { n: 38, text: "Joined-up writing is more beneficial to children's thinking than printed letters.", answer: "NO", evidence: "there is no evidence whatever that cursive script has any cognitive advantage over printed letters" },
+            { n: 39, text: "Teachers generally prefer to use keyboards in their own work.", answer: "NOT GIVEN", evidence: "The question for schools, then, is not whether to choose between the pen and the keyboard, since children will certainly need both" },
+            { n: 40, text: "Schools should ensure that children continue to practise handwriting.", answer: "YES", evidence: "but whether to protect the slower tool long enough for it to do its work. On the evidence so far, they should." }
           ]
         }
       ]

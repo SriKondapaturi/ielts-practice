@@ -58,12 +58,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 5, text: "The people who run Hollowfell approve of the name 'doomsday vault'.", answer: "FALSE" },
-            { n: 6, text: "Crop varieties lost during the twentieth century may have had characteristics that future plant breeders will need.", answer: "TRUE" },
-            { n: 7, text: "The collection destroyed in Southeast Asia in 2006 was the largest in the region.", answer: "NOT GIVEN" },
-            { n: 8, text: "Gene banks have to pay a fee to store duplicates of their seed at Hollowfell.", answer: "FALSE" },
-            { n: 9, text: "Staff at Hollowfell test the stored seed regularly to check that it can still germinate.", answer: "FALSE" },
-            { n: 10, text: "The research centre that withdrew seed in 2015 later sent fresh seed back to the vault.", answer: "TRUE" }
+            { n: 5, text: "The people who run Hollowfell approve of the name 'doomsday vault'.", answer: "FALSE", evidence: "The people who run it dislike the name, and with good reason" },
+            { n: 6, text: "Crop varieties lost during the twentieth century may have had characteristics that future plant breeders will need.", answer: "TRUE", evidence: "This matters because the old varieties carry traits that plant breeders may one day need, such as tolerance of drought or salty soil" },
+            { n: 7, text: "The collection destroyed in Southeast Asia in 2006 was the largest in the region.", answer: "NOT GIVEN", evidence: "In 2006 a national collection in Southeast Asia was destroyed when a typhoon flooded the building that housed it" },
+            { n: 8, text: "Gene banks have to pay a fee to store duplicates of their seed at Hollowfell.", answer: "FALSE", evidence: "a single secure place where every gene bank in the world could deposit a duplicate of its collection free of charge" },
+            { n: 9, text: "Staff at Hollowfell test the stored seed regularly to check that it can still germinate.", answer: "FALSE", evidence: "The depositors are responsible for testing their own copies and, when necessary, growing a new generation and sending fresh seed to replace the old." },
+            { n: 10, text: "The research centre that withdrew seed in 2015 later sent fresh seed back to the vault.", answer: "TRUE", evidence: "By 2019 the centre had grown enough fresh seed to begin sending duplicates back to the vault." }
           ]
         },
         {
@@ -193,7 +193,8 @@ window.READING_TESTS.push({
                 "It is based on research that is less straightforward than it is made to appear.",
                 "It is most popular among people who write about management."
               ],
-              answer: "C"
+              answer: "C",
+              evidence: "Like many confident claims, it rests on a body of research that is more interesting, and more divided, than the slogan suggests."
             },
             {
               n: 28,
@@ -204,7 +205,8 @@ window.READING_TESTS.push({
                 "introduce a theory that has recently been disproved.",
                 "illustrate the difficulty of designing experiments on attention."
               ],
-              answer: "A"
+              answer: "A",
+              evidence: "Psychologists call this the psychological refractory period, and it has been demonstrated so often, with so many tasks, that few doubt it."
             },
             {
               n: 29,
@@ -215,7 +217,8 @@ window.READING_TESTS.push({
                 "They have a weakness which they interpret as a strength.",
                 "They perform well in simulators but poorly in everyday life."
               ],
-              answer: "C"
+              answer: "C",
+              evidence: "frequent multitaskers have not an unusual ability but an unusual difficulty in resisting distraction, which they have mistaken for a talent"
             }
           ]
         },
@@ -252,10 +255,10 @@ window.READING_TESTS.push({
             { letter: "E", text: "problem" }, { letter: "F", text: "decision" }, { letter: "G", text: "skill" }, { letter: "H", text: "instrument" }
           ],
           questions: [
-            { n: 32, answer: "A" },
-            { n: 33, answer: "D" },
-            { n: 34, answer: "B" },
-            { n: 35, answer: "E" }
+            { n: 32, answer: "A", evidence: "observes that the word 'multitasking' is applied to activities that have little in common" },
+            { n: 33, answer: "D", evidence: "Some of these involve switching between tasks; some involve dividing attention across a single scene" },
+            { n: 34, answer: "B", evidence: "some involve one task that has become automatic running beneath another that has not" },
+            { n: 35, answer: "E", evidence: "She is particularly critical of the claim that constant partial attention is a modern disorder." }
           ]
         },
         {
@@ -271,11 +274,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "The experiments demonstrating the bottleneck are convincing.", answer: "YES" },
-            { n: 37, text: "Demirci's estimate of the proportion of supertaskers is probably too high.", answer: "NOT GIVEN" },
-            { n: 38, text: "Individuals can reliably judge for themselves whether they are supertaskers.", answer: "NO" },
-            { n: 39, text: "Ferrer's study of office workers used a larger sample than Sørensen's study.", answer: "NOT GIVEN" },
-            { n: 40, text: "The popular slogan about multitasking offers sensible practical guidance.", answer: "YES" }
+            { n: 36, text: "The experiments demonstrating the bottleneck are convincing.", answer: "YES", evidence: "the bottleneck experiments are too robust for that" },
+            { n: 37, text: "Demirci's estimate of the proportion of supertaskers is probably too high.", answer: "NOT GIVEN", evidence: "even if Demirci's figure is correct, 97 per cent of people are not among them" },
+            { n: 38, text: "Individuals can reliably judge for themselves whether they are supertaskers.", answer: "NO", evidence: "there is no reliable way for an individual to know whether they belong to the exceptional minority" },
+            { n: 39, text: "Ferrer's study of office workers used a larger sample than Sørensen's study.", answer: "NOT GIVEN", evidence: "When Ferrer's team gave office workers a writing task while messages arrived on their screens" },
+            { n: 40, text: "The popular slogan about multitasking offers sensible practical guidance.", answer: "YES", evidence: "The slogan, then, is wrong in detail but right in its practical advice." }
           ]
         }
       ]

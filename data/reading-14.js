@@ -67,12 +67,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 8, text: "Human activity is responsible for more cable faults than natural events are.", answer: "TRUE" },
-            { n: 9, text: "The 2006 earthquake off Taiwan broke all the affected cables at the same moment.", answer: "FALSE" },
-            { n: 10, text: "Damage to cables caused by sharks is becoming more frequent.", answer: "NOT GIVEN" },
-            { n: 11, text: "A repair ship has to be at the site of a fault before the fault can be located.", answer: "FALSE" },
-            { n: 12, text: "The piece of cable fitted during a repair is longer than the damaged piece it replaces.", answer: "TRUE" },
-            { n: 13, text: "Most of the ships that carry out cable repairs belong to internet companies.", answer: "NOT GIVEN" }
+            { n: 8, text: "Human activity is responsible for more cable faults than natural events are.", answer: "TRUE", evidence: "Roughly two thirds of all faults are caused by people: trawlers dragging their nets across the bottom, and ships dropping anchors in the shallows" },
+            { n: 9, text: "The 2006 earthquake off Taiwan broke all the affected cables at the same moment.", answer: "FALSE", evidence: "severed nine cables one after another over several hours and cut off much of East Asia's internet traffic for weeks." },
+            { n: 10, text: "Damage to cables caused by sharks is becoming more frequent.", answer: "NOT GIVEN", evidence: "a handful of such bites have been recorded, but they account for a tiny fraction of damage." },
+            { n: 11, text: "A repair ship has to be at the site of a fault before the fault can be located.", answer: "FALSE", evidence: "Engineers at the shore station send a pulse of light into the damaged fibre and time its reflection, which places the fault to within a few hundred metres" },
+            { n: 12, text: "The piece of cable fitted during a repair is longer than the damaged piece it replaces.", answer: "TRUE", evidence: "A new section of cable, necessarily longer than the gap it replaces because the join must reach up to the ship and back down again" },
+            { n: 13, text: "Most of the ships that carry out cable repairs belong to internet companies.", answer: "NOT GIVEN", evidence: "Only around 60 ships worldwide are equipped for the work, and many are decades old." }
           ]
         }
       ]
@@ -128,10 +128,10 @@ window.READING_TESTS.push({
             { letter: "E", text: "Dominic Ferrer" }
           ],
           questions: [
-            { n: 19, text: "Releasing animals on a single occasion is not enough to establish a population.", answer: "A" },
-            { n: 20, text: "Any benefits that the lynx brings will be a long time in appearing.", answer: "B" },
-            { n: 21, text: "The financial case for the lynx should not be exaggerated.", answer: "D" },
-            { n: 22, text: "The attitude of local people matters more than the suitability of the landscape.", answer: "E" }
+            { n: 19, text: "Releasing animals on a single occasion is not enough to establish a population.", answer: "A", evidence: "'A reintroduction is not an event,' she says. 'It is a commitment to keep adding animals for decades.'" },
+            { n: 20, text: "Any benefits that the lynx brings will be a long time in appearing.", answer: "B", evidence: "'If anyone expects the forest to be transformed within five years, they will be disappointed,' she says. 'The changes may take a generation of trees to become visible.'" },
+            { n: 21, text: "The financial case for the lynx should not be exaggerated.", answer: "D", evidence: "The economic argument for reintroduction is real, in her view, but it should be made honestly: the lynx sells a region, it does not perform for its guests." },
+            { n: 22, text: "The attitude of local people matters more than the suitability of the landscape.", answer: "E", evidence: "what decides the fate of a project is whether the people who live and work there feel that it was imposed on them." }
           ]
         },
         {
@@ -155,10 +155,10 @@ window.READING_TESTS.push({
             { letter: "I", text: "mountains" }
           ],
           questions: [
-            { n: 23, answer: "C" },
-            { n: 24, answer: "A" },
-            { n: 25, answer: "B" },
-            { n: 26, answer: "E" }
+            { n: 23, answer: "C", evidence: "the region has some of the largest conifer plantations in Europe and more deer than at any time on record." },
+            { n: 24, answer: "A", evidence: "the region has some of the largest conifer plantations in Europe and more deer than at any time on record." },
+            { n: 25, answer: "B", evidence: "But it also has sheep in large numbers, a dense road network and no living memory of sharing the land with a large predator." },
+            { n: 26, answer: "E", evidence: "about three quarters of city residents support reintroduction, while in the rural districts where the animals would live, support falls to well under half." }
           ]
         }
       ]
@@ -192,12 +192,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 27, text: "In traditional economic thinking, an extra option can never put a person in a worse position.", answer: "YES" },
-            { n: 28, text: "More shoppers stopped at the small tea display than at the large one.", answer: "NO" },
-            { n: 29, text: "Most of those who referred to the choice overload research had studied it closely.", answer: "NO" },
-            { n: 30, text: "Engelsen began her analysis intending to make the finding easier to use.", answer: "YES" },
-            { n: 31, text: "Engelsen's analysis was more carefully conducted than Marchbank's original experiment.", answer: "NOT GIVEN" },
-            { n: 32, text: "Most retailers who reduced their ranges have since reversed the decision.", answer: "NOT GIVEN" }
+            { n: 27, text: "In traditional economic thinking, an extra option can never put a person in a worse position.", answer: "YES", evidence: "An additional option can always be ignored, so adding one can never leave a chooser worse off, and may leave them better off." },
+            { n: 28, text: "More shoppers stopped at the small tea display than at the large one.", answer: "NO", evidence: "The larger display was the better draw: around 60 per cent of passing shoppers stopped at it, against 40 per cent at the smaller one." },
+            { n: 29, text: "Most of those who referred to the choice overload research had studied it closely.", answer: "NO", evidence: "Few of those who cited the research had read beyond its most striking result." },
+            { n: 30, text: "Engelsen began her analysis intending to make the finding easier to use.", answer: "YES", evidence: "a psychologist who had set out to measure the size of the effect so that it could be applied with more precision" },
+            { n: 31, text: "Engelsen's analysis was more carefully conducted than Marchbank's original experiment.", answer: "NOT GIVEN", evidence: "collected 63 experiments in which the number of options had been varied, covering more than 5,000 participants." },
+            { n: 32, text: "Most retailers who reduced their ranges have since reversed the decision.", answer: "NOT GIVEN", evidence: "Retailers trimmed their ranges; software companies hid their settings menus; policymakers spoke of 'simplifying' choices on behalf of the public." }
           ]
         },
         {
@@ -217,7 +217,7 @@ window.READING_TESTS.push({
                 "took longer to decide on a title.",
                 "were less satisfied with their choice of title."
               ],
-              answer: "B"
+              answer: "B", evidence: "students given six possible essay titles were more likely to submit an essay, and wrote better ones, than those given thirty."
             },
             {
               n: 34,
@@ -228,7 +228,7 @@ window.READING_TESTS.push({
                 "They were the reason retailers began to reduce their ranges.",
                 "They were first investigated by Hal Doverton."
               ],
-              answer: "B"
+              answer: "B", evidence: "The idea's appeal lay partly in its wide application."
             },
             {
               n: 35,
@@ -239,7 +239,7 @@ window.READING_TESTS.push({
                 "most studies of choice had been badly designed.",
                 "choice overload occurred only in shops."
               ],
-              answer: "B"
+              answer: "B", evidence: "Engelsen did not conclude that Marchbank's result was false, only that whatever had produced it was not the number of options by itself."
             },
             {
               n: 36,
@@ -250,7 +250,7 @@ window.READING_TESTS.push({
                 "misunderstood what it was actually saying.",
                 "preferred to rely on their own studies instead."
               ],
-              answer: "C"
+              answer: "C", evidence: "argues that the research was widely misread as a mandate to remove options, when its real message concerned how options are organised."
             }
           ]
         },
@@ -271,10 +271,10 @@ window.READING_TESTS.push({
             { letter: "G", text: "was caused by an error in Marchbank's data." }
           ],
           questions: [
-            { n: 37, text: "Trent's work on wine suggests that choice overload", answer: "D" },
-            { n: 38, text: "Kessler's studies indicate that satisfaction with a range of products", answer: "F" },
-            { n: 39, text: "The supermarket chain that reduced its range", answer: "A" },
-            { n: 40, text: "The writer thinks that the story of the paradox of choice", answer: "B" }
+            { n: 37, text: "Trent's work on wine suggests that choice overload", answer: "D", evidence: "has shown that this last condition reverses the effect entirely for people who know a product well." },
+            { n: 38, text: "Kessler's studies indicate that satisfaction with a range of products", answer: "F", evidence: "the number of categories into which a range is divided predicts satisfaction far better than the number of items it contains" },
+            { n: 39, text: "The supermarket chain that reduced its range", answer: "A", evidence: "saw sales fall, as regular customers failed to find the products they had come for, and quietly restored most of them within two years." },
+            { n: 40, text: "The writer thinks that the story of the paradox of choice", answer: "B", evidence: "The history of the paradox of choice is, in the end, a familiar one in the behavioural sciences" }
           ]
         }
       ]

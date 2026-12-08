@@ -291,6 +291,7 @@
       <p class="muted" style="margin-top:14px">Band 8 needs 35 of 40 on a full test. Band 7 needs 30. Spelling and word limits count.</p>
     </div>`);
     { const wc = IELTS.weakTypeCard && IELTS.weakTypeCard(bt); if (wc) $("#weak", wrap).appendChild(wc); }
+    if (t) { const rows = $$("table.rtable tr", wrap).slice(1); rows.forEach((tr, i) => { const r = a.results[i]; if (!r) return; const td = document.createElement("td"); if (r.type !== "mcq-multi") { const b = el(`<button class="btn small">${r.correct ? "See in passage" : "Show me the answer"}</button>`); b.onclick = () => { state.reviewData = a; go("reading-review", { id: a.id, q: r.n }); }; td.appendChild(b); } tr.appendChild(td); }); const th = document.createElement("th"); th.textContent = ""; $("table.rtable tr", wrap).appendChild(th); }
     $("#again", wrap).onclick = () => go("reading-instr", { testId: a.testId, scope: a.scope });
     $("#review", wrap).onclick = () => {
       if (!t) return toast("Test content not found");
@@ -315,11 +316,46 @@
     $$(".mobile-switch button", partbar).forEach(b => b.onclick = () => { app.classList.remove("mob-passage", "mob-questions"); app.classList.add(b.dataset.m === "passage" ? "mob-passage" : "mob-questions"); });
     const nav = el(`<div class="navbar"><div class="parts"></div></div>`); app.appendChild(nav);
     const ctx = { answers, review: true, results: a.results, onChange() { }, onFocus() { } };
+    const NOEV = { "mcq-multi": 1 };
+    // Where in the passage the answer to question n is justified: { para: index, frag: text|null }
+    function locate(ps, n) {
+      const g = ps.questionGroups.find(g => n >= g.range[0] && n <= g.range[1]); if (!g || NOEV[g.type]) return null;
+      const q = (g.questions || []).find(x => x.n === n); if (!q) return null;
+      const paras = ps.paragraphs; const lower = paras.map(t => t.toLowerCase());
+      const find = (frag) => { if (!frag) return null; const f = String(frag).toLowerCase().replace(/\s+/g, " ").trim(); for (let i = 0; i < lower.length; i++) { const k = lower[i].replace(/\s+/g, " ").indexOf(f); if (k >= 0) return { para: i, frag: paras[i].replace(/\s+/g, " ").substr(k, f.length) }; } return null; };
+      if (q.evidence) { const r = find(q.evidence); if (r) return r; }
+      if (g.type === "headings" && q.paragraph) return { para: q.paragraph.charCodeAt(0) - 65, frag: null };
+      if (g.type === "matchinfo" && /^[A-Z]$/.test(String(q.answer))) return { para: String(q.answer).charCodeAt(0) - 65, frag: null };
+      const answers = Array.isArray(q.answer) ? q.answer : [q.answer];
+      for (const a of answers) { if (/^[A-Z]$/.test(String(a)) || /^(TRUE|FALSE|NOT GIVEN|YES|NO|[ivx]+)$/i.test(String(a))) continue; const r = find(a); if (r) { const txt = paras[r.para]; const k = txt.toLowerCase().indexOf(String(a).toLowerCase()); const s = Math.max(txt.lastIndexOf(". ", k) + 1, 0); let e = txt.indexOf(". ", k); e = e < 0 ? txt.length : e + 1; return { para: r.para, frag: txt.slice(s, e).trim(), word: String(a) }; } }
+      return null;
+    }
+    let current = null;
+    function highlight(n) {
+      $$(".passage mark.ev, .passage p.ev", body).forEach(m => { if (m.tagName === "P") m.classList.remove("ev"); else m.replaceWith(document.createTextNode(m.textContent)); });
+      $$(".passage p", body).forEach(p => p.normalize());
+      $$(".pane.right .q.ev", body).forEach(q => q.classList.remove("ev"));
+      const loc = locate(current, n); const qel = $(`.pane.right .q[data-q="${n}"]`, body); if (qel) { qel.classList.add("ev"); qel.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      if (!loc) { toast("No passage reference is marked for this question yet."); return; }
+      const p = $$(".passage p", body)[loc.para]; if (!p) return;
+      if (loc.frag) {
+        const html = p.innerHTML; const f = esc(loc.frag); const k = html.indexOf(f);
+        if (k >= 0) { let inner = f; if (loc.word) { const w = esc(loc.word); const kw = inner.toLowerCase().indexOf(w.toLowerCase()); if (kw >= 0) inner = inner.slice(0, kw) + `<b>${inner.substr(kw, w.length)}</b>` + inner.slice(kw + w.length); } p.innerHTML = html.slice(0, k) + `<mark class="ev">${inner}</mark>` + html.slice(k + f.length); }
+        else p.classList.add("ev");
+      } else p.classList.add("ev");
+      app.classList.remove("mob-questions"); app.classList.add("mob-passage");
+      const target = $("mark.ev", p) || p; target.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
     function show(ps) {
+      current = ps;
       $(".passage", body).innerHTML = `<h2>${esc(ps.title)}</h2>${ps.subtitle ? `<div class="subtitle">${esc(ps.subtitle)}</div>` : ""}${ps.paragraphs.map((txt, i) => `<p>${ps.lettered ? `<span class="pl">${String.fromCharCode(65 + i)}</span>` : ""}${esc(txt)}</p>`).join("")}`;
       const right = $(".pane.right", body); right.innerHTML = ""; ps.questionGroups.forEach(g => right.appendChild(Questions.renderGroup(g, ctx)));
+      $$(".q[data-q]", right).forEach(qd => { const n = +qd.dataset.q; const g = ps.questionGroups.find(g => n >= g.range[0] && n <= g.range[1]); if (!g || NOEV[g.type]) return; const b = el(`<button class="btn small showev" title="Show where the answer is in the passage">Show in passage</button>`); b.onclick = () => highlight(n); qd.appendChild(b); });
       $(".parts", nav).innerHTML = ""; passages.forEach(x => { const b = el(`<button class="btn small ${x === ps ? "primary" : ""}">Part ${x.number}</button>`); b.onclick = () => show(x); $(".parts", nav).appendChild(b); });
     }
-    show(passages[0]);
+    const startN = p.q ? +p.q : null;
+    const startPs = startN ? passages.find(ps => ps.questionGroups.some(g => startN >= g.range[0] && startN <= g.range[1])) : null;
+    show(startPs || passages[0]);
+    if (startN && startPs) setTimeout(() => highlight(startN), 150);
   });
 })();

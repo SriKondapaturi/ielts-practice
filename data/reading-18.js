@@ -63,13 +63,13 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 7, text: "Taking a single measurement with a lead line in deep water was a lengthy process.", answer: "TRUE" },
-            { n: 8, text: "Echo sounding was invented in order to chart the ocean floor.", answer: "FALSE" },
-            { n: 9, text: "Multibeam sonar gives more accurate results in shallow water than in deep water.", answer: "NOT GIVEN" },
-            { n: 10, text: "Satellite maps of the seabed are largely based on direct observation of the floor.", answer: "FALSE" },
-            { n: 11, text: "The Ocean Floor Initiative is funded mainly by national governments.", answer: "NOT GIVEN" },
-            { n: 12, text: "Navies hold more seabed data than commercial companies do.", answer: "NOT GIVEN" },
-            { n: 13, text: "Rybak compares the cost of mapping the oceans with the cost of space exploration.", answer: "TRUE" }
+            { n: 7, text: "Taking a single measurement with a lead line in deep water was a lengthy process.", answer: "TRUE", evidence: "found that paying out and hauling back the line could occupy the crew for the better part of a morning" },
+            { n: 8, text: "Echo sounding was invented in order to chart the ocean floor.", answer: "FALSE", evidence: "The technology that finally opened the deep sea to measurement was not developed with the seabed in mind." },
+            { n: 9, text: "Multibeam sonar gives more accurate results in shallow water than in deep water.", answer: "NOT GIVEN", evidence: "Multibeam systems produce maps of remarkable detail, but they are slow." },
+            { n: 10, text: "Satellite maps of the seabed are largely based on direct observation of the floor.", answer: "FALSE", evidence: "The smooth blue relief maps in atlases are therefore, for the most part, prediction rather than measurement." },
+            { n: 11, text: "The Ocean Floor Initiative is funded mainly by national governments.", answer: "NOT GIVEN", evidence: "When the Ocean Floor Initiative, an international programme aiming to produce a complete map of the seabed, was launched in 2017" },
+            { n: 12, text: "Navies hold more seabed data than commercial companies do.", answer: "NOT GIVEN", evidence: "Enormous archives of seabed data are held by navies, which have surveyed wide areas for their own purposes and release only a fraction of the results." },
+            { n: 13, text: "Rybak compares the cost of mapping the oceans with the cost of space exploration.", answer: "TRUE", evidence: "puts the total bill for mapping the entire ocean floor at between three and five billion dollars, which he points out is roughly what a single mission to Mars costs." }
           ]
         }
       ]
@@ -121,10 +121,10 @@ window.READING_TESTS.push({
             { letter: "E", text: "rainfall" }, { letter: "F", text: "heat" }, { letter: "G", text: "cheap" }, { letter: "H", text: "labour" }
           ],
           questions: [
-            { n: 19, answer: "D" },
-            { n: 20, answer: "C" },
-            { n: 21, answer: "B" },
-            { n: 22, answer: "F" }
+            { n: 19, answer: "D", evidence: "Ordinary garden soil, however, is far too heavy: a layer thirty centimetres deep, once saturated with rain, weighs around 400 kilograms per square metre" },
+            { n: 20, answer: "C", evidence: "in which plants grow with their roots in channels of circulating water to which nutrients have been added." },
+            { n: 21, answer: "B", evidence: "but they rely on pumps and therefore on a continuous supply of electricity." },
+            { n: 22, answer: "F", evidence: "which allows production all year round and can capture heat that would otherwise escape through the roof of the building beneath." }
           ]
         },
         {
@@ -143,10 +143,10 @@ window.READING_TESTS.push({
             { letter: "D", text: "Rafael Ortega" }
           ],
           questions: [
-            { n: 23, text: "Rooftop farms could only ever meet a small fraction of a city's demand for food.", answer: "D" },
-            { n: 24, text: "Supporting rooftop farms costs less than enlarging underground pipes.", answer: "C" },
-            { n: 25, text: "Only a minority of rooftop farms make enough from their produce to cover their costs.", answer: "A" },
-            { n: 26, text: "A rooftop farm should be assessed as part of the building rather than as agriculture.", answer: "B" }
+            { n: 23, text: "Rooftop farms could only ever meet a small fraction of a city's demand for food.", answer: "D", evidence: "the roofs would supply under three per cent of the vegetables its residents eat, and none of their grain, oil or protein." },
+            { n: 24, text: "Supporting rooftop farms costs less than enlarging underground pipes.", answer: "C", evidence: "The payments are a cheaper way of reducing the load on the drainage network than digging up the streets to lay larger pipes." },
+            { n: 25, text: "Only a minority of rooftop farms make enough from their produce to cover their costs.", answer: "A", evidence: "examined the accounts of forty rooftop farms in Europe and North America and found that fewer than half covered their costs from the sale of produce alone." },
+            { n: 26, text: "A rooftop farm should be assessed as part of the building rather than as agriculture.", answer: "B", evidence: "the fairest way to judge such a farm is as a piece of building infrastructure that happens to grow food" }
           ]
         }
       ]
@@ -179,12 +179,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 27, text: "Discussion of autonomous vehicles has focused on the issues that matter most.", answer: "NO" },
-            { n: 28, text: "Most people surveyed would be prepared to own a car designed to sacrifice its passengers.", answer: "NO" },
-            { n: 29, text: "The debate about the trolley problem produced at least one worthwhile result.", answer: "YES" },
-            { n: 30, text: "Autonomous vehicles should be kept off public roads until the question of responsibility is resolved.", answer: "NO" },
-            { n: 31, text: "Holding manufacturers liable for crashes will increase the price of autonomous vehicles.", answer: "NOT GIVEN" },
-            { n: 32, text: "Some countries will adopt autonomous vehicles more quickly than others.", answer: "NOT GIVEN" }
+            { n: 27, text: "Discussion of autonomous vehicles has focused on the issues that matter most.", answer: "NO", evidence: "has concentrated on a question that is vivid but misleading, while the questions that will actually determine whether these vehicles do more good than harm have been neglected." },
+            { n: 28, text: "Most people surveyed would be prepared to own a car designed to sacrifice its passengers.", answer: "NO", evidence: "most said they would not buy a car programmed to sacrifice its passengers." },
+            { n: 29, text: "The debate about the trolley problem produced at least one worthwhile result.", answer: "YES", evidence: "the trolley debate, for all its unreality, forced them to concede that they do." },
+            { n: 30, text: "Autonomous vehicles should be kept off public roads until the question of responsibility is resolved.", answer: "NO", evidence: "Some writers conclude that autonomous vehicles should not be allowed on public roads until this gap is closed. I think this exaggerates the novelty of the problem." },
+            { n: 31, text: "Holding manufacturers liable for crashes will increase the price of autonomous vehicles.", answer: "NOT GIVEN", evidence: "A company that bears the cost of every crash has a powerful incentive to prevent crashes" },
+            { n: 32, text: "Some countries will adopt autonomous vehicles more quickly than others.", answer: "NOT GIVEN", evidence: "Several countries have applied the same logic, making the manufacturer liable for whatever happens while the car is driving itself." }
           ]
         },
         {
@@ -204,7 +204,7 @@ window.READING_TESTS.push({
                 "human drivers are never faced with such a choice.",
                 "no manufacturer would programme a car to harm its occupant."
               ],
-              answer: "B"
+              answer: "B", evidence: "The morally significant decisions are not the dramatic ones but the routine ones: how fast to take a blind corner, how much distance to leave behind a cyclist."
             },
             {
               n: 34,
@@ -215,7 +215,7 @@ window.READING_TESTS.push({
                 "gives technical staff a decision that belongs to society.",
                 "ignores the differences between national legal systems."
               ],
-              answer: "C"
+              answer: "C", evidence: "when the prior question is who has the authority to choose. It turns a collective decision into a technical specification."
             },
             {
               n: 35,
@@ -226,7 +226,7 @@ window.READING_TESTS.push({
                 "resembles problems that other complex systems already raise.",
                 "will disappear once the public understands how the vehicles work."
               ],
-              answer: "C"
+              answer: "C", evidence: "Societies already live with harms caused by systems too complex for any individual to oversee: aircraft, medicines, power grids."
             },
             {
               n: 36,
@@ -237,7 +237,7 @@ window.READING_TESTS.push({
                 "Average human drivers are safer than the figures suggest.",
                 "Manufacturers refuse to release their safety data."
               ],
-              answer: "B"
+              answer: "B", evidence: "because deaths caused by machines are not counted in the same ledger as deaths caused by people."
             }
           ]
         },
@@ -258,10 +258,10 @@ window.READING_TESTS.push({
             { letter: "G", text: "would satisfy the public's wish to find someone at fault." }
           ],
           questions: [
-            { n: 37, text: "Making the manufacturer answerable for crashes", answer: "D" },
-            { n: 38, text: "Opening a vehicle's decision rules to independent inspection", answer: "B" },
-            { n: 39, text: "A system designed to give priority to its own passengers", answer: "F" },
-            { n: 40, text: "The choice of how much risk is acceptable", answer: "C" }
+            { n: 37, text: "Making the manufacturer answerable for crashes", answer: "D", evidence: "A company that bears the cost of every crash has a powerful incentive to prevent crashes" },
+            { n: 38, text: "Opening a vehicle's decision rules to independent inspection", answer: "B", evidence: "as the trial data for a new medicine are, which does not require that the code itself be published." },
+            { n: 39, text: "A system designed to give priority to its own passengers", answer: "F", evidence: "A system tuned to protect its occupants transfers risk to pedestrians and cyclists, who have not consented to it and gain nothing from it." },
+            { n: 40, text: "The choice of how much risk is acceptable", answer: "C", evidence: "Those are not engineering questions, and legislatures, not laboratories, are where they belong." }
           ]
         }
       ]

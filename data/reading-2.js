@@ -33,13 +33,13 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "In the 1950s, the handling of cargo in port could account for half the cost of sending goods abroad.", answer: "TRUE" },
-            { n: 2, text: "McLean was working in the shipping industry when he first had the idea for the container.", answer: "FALSE" },
-            { n: 3, text: "McLean's company charged other manufacturers for the use of its twist-lock design.", answer: "FALSE" },
-            { n: 4, text: "The boxes carried on the Ideal X were shorter than the lengths later fixed by the international standard.", answer: "TRUE" },
-            { n: 5, text: "Dockworkers' unions opposed the introduction of containers.", answer: "NOT GIVEN" },
-            { n: 6, text: "Felixstowe was already a major port before containers were introduced.", answer: "NOT GIVEN" },
-            { n: 7, text: "Economists believe that trade agreements did more than containerisation to increase trade in the late twentieth century.", answer: "FALSE" }
+            { n: 1, text: "In the 1950s, the handling of cargo in port could account for half the cost of sending goods abroad.", answer: "TRUE", evidence: "surveys carried out in the 1950s suggested that the handling of goods in port accounted for as much as half of the total cost of sending them abroad" },
+            { n: 2, text: "McLean was working in the shipping industry when he first had the idea for the container.", answer: "FALSE", evidence: "The man usually credited with changing this was not a shipowner but a road haulier." },
+            { n: 3, text: "McLean's company charged other manufacturers for the use of its twist-lock design.", answer: "FALSE", evidence: "it allowed any manufacturer to use the design without paying a fee" },
+            { n: 4, text: "The boxes carried on the Ideal X were shorter than the lengths later fixed by the international standard.", answer: "TRUE", evidence: "carrying fifty-eight metal boxes, each thirty-five feet long" },
+            { n: 5, text: "Dockworkers' unions opposed the introduction of containers.", answer: "NOT GIVEN", evidence: "In London, the number of registered dockworkers fell from more than 30,000 in 1960 to a few thousand by the end of the 1970s." },
+            { n: 6, text: "Felixstowe was already a major port before containers were introduced.", answer: "NOT GIVEN", evidence: "new terminals were built on open land at places such as Felixstowe in England and Rotterdam in the Netherlands" },
+            { n: 7, text: "Economists believe that trade agreements did more than containerisation to increase trade in the late twentieth century.", answer: "FALSE", evidence: "it did more to increase international trade in the late twentieth century than all the trade agreements of the same period combined" }
           ]
         },
         {
@@ -191,7 +191,7 @@ window.READING_TESTS.push({
                 "Its designer was unhappy with what it later became.",
                 "It was adopted mainly by technology companies."
               ],
-              answer: "C"
+              answer: "C", evidence: "by the 1970s had hardened into the cubicle, a compromise that its original designer came to regard with dismay"
             },
             {
               n: 28,
@@ -202,7 +202,7 @@ window.READING_TESTS.push({
                 "prove that distance has little effect on communication.",
                 "criticise the advice Helena Strand has given to companies."
               ],
-              answer: "B"
+              answer: "B", evidence: "If proximity drives communication, the argument runs, then an office without barriers should produce more of it."
             },
             {
               n: 29,
@@ -213,7 +213,7 @@ window.READING_TESTS.push({
                 "They concentrated only on electronic communication.",
                 "They measured behaviour directly rather than asking about it."
               ],
-              answer: "D"
+              answer: "D", evidence: "Rather than relying on what people said about their behaviour, the researchers fitted volunteers with badges that recorded when they were face to face with a colleague"
             },
             {
               n: 30,
@@ -224,7 +224,7 @@ window.READING_TESTS.push({
                 "They are more productive in the early stages of a project.",
                 "They are generally younger than those who oppose them."
               ],
-              answer: "A"
+              answer: "A", evidence: "the people who champion open offices are disproportionately senior, extroverted and able to escape to a meeting room when they choose"
             }
           ]
         },
@@ -245,11 +245,11 @@ window.READING_TESTS.push({
             { letter: "G", text: "has frequently been introduced alongside a practice that employees dislike." }
           ],
           questions: [
-            { n: 31, text: "Lindqvist's study of a Swedish company showed that", answer: "A" },
-            { n: 32, text: "Mercer and Okafor found that employees who moved to open offices", answer: "C" },
-            { n: 33, text: "Delacroix's experiments demonstrated that", answer: "F" },
-            { n: 34, text: "The authors of the Danish survey suggested that", answer: "D" },
-            { n: 35, text: "The writer points out that activity-based working", answer: "G" }
+            { n: 31, text: "Lindqvist's study of a Swedish company showed that", answer: "A", evidence: "people sitting more than about fifty metres apart were almost as unlikely to talk to each other as people in different buildings" },
+            { n: 32, text: "Mercer and Okafor found that employees who moved to open offices", answer: "C", evidence: "face-to-face interaction fell by roughly seventy per cent after the move, while electronic messaging rose by between twenty and fifty per cent" },
+            { n: 33, text: "Delacroix's experiments demonstrated that", answer: "F", evidence: "intermittent speech, a conversation that starts and stops, impairs performance on reading and memory tasks far more than continuous noise of the same volume" },
+            { n: 34, text: "The authors of the Danish survey suggested that", answer: "D", evidence: "a difference the authors attributed to stress and the spread of infection in roughly equal measure" },
+            { n: 35, text: "The writer points out that activity-based working", answer: "G", evidence: "In practice it has often been combined with hot-desking, in which nobody has a permanent desk, and employees resent losing a desk of their own more than almost anything else." }
           ]
         },
         {
@@ -265,11 +265,11 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 36, text: "Most companies adopted open offices mainly because of research on collaboration.", answer: "NO" },
-            { n: 37, text: "Frequent brief exchanges between colleagues are a reliable sign of a productive team.", answer: "NO" },
-            { n: 38, text: "Employees should be allowed to decide for themselves where in the office they work.", answer: "YES" },
-            { n: 39, text: "Hot-desking is more common in Europe than in the United States.", answer: "NOT GIVEN" },
-            { n: 40, text: "Removing walls is an inexpensive way of appearing to encourage collaboration.", answer: "YES" }
+            { n: 36, text: "Most companies adopted open offices mainly because of research on collaboration.", answer: "NO", evidence: "The wave of wall demolition that began in the 1990s was not, for most companies, a considered response to research on collaboration." },
+            { n: 37, text: "Frequent brief exchanges between colleagues are a reliable sign of a productive team.", answer: "NO", evidence: "A team that exchanges a hundred brief remarks a day may be less productive than one that meets properly twice a week" },
+            { n: 38, text: "Employees should be allowed to decide for themselves where in the office they work.", answer: "YES", evidence: "the person doing the work is better placed than the architect to decide where it should be done, is surely the right one" },
+            { n: 39, text: "Hot-desking is more common in Europe than in the United States.", answer: "NOT GIVEN", evidence: "In practice it has often been combined with hot-desking, in which nobody has a permanent desk" },
+            { n: 40, text: "Removing walls is an inexpensive way of appearing to encourage collaboration.", answer: "YES", evidence: "Tearing down a wall is a cheap way of appearing to do that." }
           ]
         }
       ]

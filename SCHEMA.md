@@ -218,3 +218,7 @@ WRITING_DRILLS: `{ intro: [ {topic, prompt, background:[...]} ], body: [ {topic,
   part3: { topics: [ { name: "Public spaces", questions: ["...", "..."] }, { name:"Cities of the future", questions:[...] } ] }  // 2 topics, 3 questions each
 }
 ```
+
+
+## Evidence (Reading, added 8 Dec 2026)
+Every question of type tfng, ynng, mcq, endings, matchfeatures and summary-box carries `evidence: "..."`: a verbatim fragment of the passage (6 to 30 words, exact characters including punctuation and quotes) that justifies the answer. Review mode highlights it when the candidate clicks "Show me the answer". For NOT GIVEN answers, quote the sentence a candidate would wrongly use as support (the closest sentence on the topic). Completion types locate the answer word automatically; headings and matchinfo highlight the paragraph; no evidence field needed. Check with `node tools/evidencecheck.js data/reading-*.js`.

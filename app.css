@@ -314,3 +314,10 @@ html.cs-wb .exam .dragopt:hover, html.cs-yb .exam .dragopt:hover { background: #
 .tag.diff-easy { background: #e6f4ea; color: #1e6b35; }
 .tag.diff-standard { background: #eef1f6; color: #334; }
 .tag.diff-harder { background: #fdecea; color: #8a1c1c; }
+
+/* review: evidence highlight */
+.exam .passage mark.ev { background: #fff3a8; padding: 1px 2px; border-radius: 2px; box-shadow: 0 0 0 2px #fff3a8; }
+.exam .passage mark.ev b { background: #ffd54a; }
+.exam .passage p.ev { background: #fff8d6; outline: 2px solid #f2d35b; border-radius: 4px; padding: 4px 6px; }
+.exam .pane.right .q.ev { background: #fff8d6; border-radius: 6px; outline: 2px solid #f2d35b; }
+.exam .pane.right .q .showev { margin-left: auto; align-self: flex-start; font-size: 12px; padding: 3px 8px; white-space: nowrap; }

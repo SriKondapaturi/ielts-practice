@@ -33,12 +33,12 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if there is no information on this"]
           ],
           questions: [
-            { n: 1, text: "By the eighteenth century, an ice house was a normal part of a large British estate.", answer: "TRUE" },
-            { n: 2, text: "Ice houses were generally positioned so that the entrance caught the sun.", answer: "FALSE" },
-            { n: 3, text: "Estates sometimes sold surplus ice from their lakes to nearby villages.", answer: "NOT GIVEN" },
-            { n: 4, text: "Tudor's first shipment of ice to the Caribbean earned him a profit.", answer: "FALSE" },
-            { n: 5, text: "Wyeth's machine produced blocks of a standard size.", answer: "TRUE" },
-            { n: 6, text: "Norwegian ice was regarded as purer than ice harvested in America.", answer: "NOT GIVEN" }
+            { n: 1, text: "By the eighteenth century, an ice house was a normal part of a large British estate.", answer: "TRUE", evidence: "within a century the structure had become a standard feature of the great landed estates." },
+            { n: 2, text: "Ice houses were generally positioned so that the entrance caught the sun.", answer: "FALSE", evidence: "Builders preferred a slope that faced north, so that the entrance was shaded for most of the day" },
+            { n: 3, text: "Estates sometimes sold surplus ice from their lakes to nearby villages.", answer: "NOT GIVEN", evidence: "a mild winter meant an empty ice house, and by the early nineteenth century wealthy households in London were already buying ice shipped in from Norway" },
+            { n: 4, text: "Tudor's first shipment of ice to the Caribbean earned him a profit.", answer: "FALSE", evidence: "Most of the cargo melted on the dock and the venture lost a great deal of money." },
+            { n: 5, text: "Wyeth's machine produced blocks of a standard size.", answer: "TRUE", evidence: "so that the ice could be split along the grooves into blocks of a regular size" },
+            { n: 6, text: "Norwegian ice was regarded as purer than ice harvested in America.", answer: "NOT GIVEN", evidence: "Norway developed a parallel trade with Britain, cutting ice from mountain lakes and sliding it down wooden chutes to waiting ships" }
           ]
         },
         {
@@ -184,10 +184,10 @@ window.READING_TESTS.push({
             { letter: "E", text: "Felix Mbatha" }
           ],
           questions: [
-            { n: 24, text: "A proportion of the saving produced by one measure persisted for years.", answer: "D" },
-            { n: 25, text: "The effect of a measure disappeared quickly unless people were told exactly what to do.", answer: "A" },
-            { n: 26, text: "An exceptional outcome was explained by anxiety combined with collective action that everyone could observe.", answer: "E" },
-            { n: 27, text: "Raising the cost of water produces a proportionally much smaller fall in use.", answer: "C" }
+            { n: 24, text: "A proportion of the saving produced by one measure persisted for years.", answer: "D", evidence: "Half of that reduction was still evident five years later." },
+            { n: 25, text: "The effect of a measure disappeared quickly unless people were told exactly what to do.", answer: "A", evidence: "Campaigns that gave people specific instructions, such as a precise time for a shower or a method for checking a toilet for leaks, performed considerably better" },
+            { n: 26, text: "An exceptional outcome was explained by anxiety combined with collective action that everyone could observe.", answer: "E", evidence: "attributes the result to the combination of genuine alarm and a visible, shared effort in which every resident could see what the others were doing." },
+            { n: 27, text: "Raising the cost of water produces a proportionally much smaller fall in use.", answer: "C", evidence: "found that a ten per cent increase in price typically reduced consumption by only three to four per cent." }
           ]
         }
       ]
@@ -226,7 +226,7 @@ window.READING_TESTS.push({
                 "overestimate how much people can know in advance.",
                 "concentrate on failures rather than successes."
               ],
-              answer: "A"
+              answer: "A", evidence: "almost all begin by collecting examples of success and working backwards, which is precisely the error they claim to correct."
             },
             {
               n: 29,
@@ -237,7 +237,7 @@ window.READING_TESTS.push({
                 "It can be relied on only where results quickly reveal whether a judgement was right.",
                 "It is generally superior to statistical rules in complex situations."
               ],
-              answer: "C"
+              answer: "C", evidence: "Intuition is trustworthy, Weiss maintains, where the environment is regular and feedback is rapid and unambiguous"
             },
             {
               n: 30,
@@ -248,7 +248,7 @@ window.READING_TESTS.push({
                 "analysis takes too long to be useful in most real situations.",
                 "the two traditions define intuition in incompatible ways."
               ],
-              answer: "B"
+              answer: "B", evidence: "Nothing in the experience of being sure distinguishes the expert whose intuition has been trained by reliable feedback from one whose intuition has merely been rehearsed."
             },
             {
               n: 31,
@@ -259,7 +259,7 @@ window.READING_TESTS.push({
                 "The breaks between sessions were too short to be meaningful.",
                 "The order in which cases were heard could explain her results."
               ],
-              answer: "D"
+              answer: "D", evidence: "cases are not presented in random order, so a decline across a session may reflect how the day was scheduled rather than any change in the officials"
             }
           ]
         },
@@ -294,10 +294,10 @@ window.READING_TESTS.push({
             ["NOT GIVEN", "if it is impossible to say what the writer thinks about this"]
           ],
           questions: [
-            { n: 37, text: "The strength of an expert's confidence is a useful indicator of how far their intuition can be trusted.", answer: "NO" },
-            { n: 38, text: "It is sensible to deal with hard decisions early in the day even though the research behind the advice is disputed.", answer: "YES" },
-            { n: 39, text: "Decisions reached by groups are generally better than those made by individuals.", answer: "NOT GIVEN" },
-            { n: 40, text: "Looking for one rule that applies to every decision is itself a mistake.", answer: "YES" }
+            { n: 37, text: "The strength of an expert's confidence is a useful indicator of how far their intuition can be trusted.", answer: "NO", evidence: "The confidence that accompanies an intuitive judgement is produced by the fluency with which the answer arrived, not by its accuracy." },
+            { n: 38, text: "It is sensible to deal with hard decisions early in the day even though the research behind the advice is disputed.", answer: "YES", evidence: "the advice that follows, to take difficult decisions early and to be wary of one's defaults when tired, costs so little that there is no reason not to follow it." },
+            { n: 39, text: "Decisions reached by groups are generally better than those made by individuals.", answer: "NOT GIVEN", evidence: "yet the decisions that matter most are made by groups, over months, through negotiation in which the options keep changing" },
+            { n: 40, text: "Looking for one rule that applies to every decision is itself a mistake.", answer: "YES", evidence: "The search for a single rule that makes decisions good, in every setting and for every person, is itself an example of the kind of decision the evidence warns against." }
           ]
         }
       ]

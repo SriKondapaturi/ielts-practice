@@ -106,12 +106,12 @@ window.READING_TESTS.push({
             "Why a larger drain is not the solution",
             "A programme that failed to meet its targets",
             "How built surfaces change the journey of rainwater",
-            "Learning to make room for water rather than remove it",
+            "Accepting that some flooding cannot be prevented",
             "The rising cost of insuring city property",
             "Systems built for conditions that no longer apply",
             "The same storm, two very different outcomes",
             "Making the city behave more like a forest",
-            "Where absorbing water where it falls reaches its limits"
+            "The limits of absorbing water where it falls"
           ],
           example: { paragraph: "A", answer: "vii" },
           questions: [

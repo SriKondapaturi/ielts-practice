@@ -81,7 +81,7 @@ window.READING_TESTS.push({
             "Write your answers in boxes 11-13 on your answer sheet."
           ],
           questions: [
-            { n: 11, text: "Bright light in the evening slows the body's production of ______.", answer: ["melatonin"] },
+            { n: 11, text: "Bright light in the evening postpones the release of ______ in the body.", answer: ["melatonin"] },
             { n: 12, text: "The Elderfield reserve is situated in a sparsely inhabited area of ______.", answer: ["moorland"] },
             { n: 13, text: "Accommodation providers near Elderfield now find that ______ is their busiest time of year.", answer: ["winter"] }
           ]
@@ -120,7 +120,7 @@ window.READING_TESTS.push({
             "A fixed sequence of steps towards full understanding",
             "The influence of family income on mathematical ability",
             "An inexact ability shared with other species",
-            "Why early counting predicts later success"
+            "The lasting significance of early counting ability"
           ],
           example: { paragraph: "A", answer: "i" },
           questions: [

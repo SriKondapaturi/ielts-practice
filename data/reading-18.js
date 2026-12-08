@@ -8,7 +8,7 @@ window.READING_TESTS.push({
       number: 1,
       title: "Charting the deep",
       subtitle: "Why we know the surface of Mars in more detail than the floor of our own oceans",
-      wordCount: 880,
+      wordCount: 895,
       lettered: false,
       paragraphs: [
         "The sea covers a little over seventy per cent of the Earth, yet for most of human history nobody knew what lay beneath it. Sailors needed to know the depth of water in harbours and along coasts, and for that they used the lead line: a weighted rope, marked at intervals, that was lowered over the side until it touched the bottom. A hollow in the base of the lead was filled with tallow, so that when the line came back up it carried a sample of whatever the seabed was made of, and a navigator could tell sand from shell or mud. The method worked well in shallow water. In the open ocean it was another matter. The first ships to attempt soundings in several thousand metres of water, in the mid-nineteenth century, found that paying out and hauling back the line could occupy the crew for the better part of a morning, and that currents dragged the weight sideways, so that even these laborious readings could not be trusted.",
@@ -31,7 +31,7 @@ window.READING_TESTS.push({
           lines: [
             "Lead line",
             "• a weighted [[1]] with marks along its length",
-            "• [[2]] in the base of the lead brought up a sample of the seabed",
+            "• a hollow in the lead was filled with [[2]], which brought up a sample of the seabed",
             "• unreliable in deep water because of currents",
             "Echo sounding",
             "• depth calculated from the time an echo takes to return; sound moves at about [[3]] metres per second in seawater",
@@ -78,7 +78,7 @@ window.READING_TESTS.push({
       number: 2,
       title: "Farming above the street",
       subtitle: "What growing food on city roofs can and cannot achieve",
-      wordCount: 920,
+      wordCount: 941,
       lettered: true,
       paragraphs: [
         "Most of the food eaten in a modern city has travelled a long way to get there, and most of the city's own surface is sealed under concrete and asphalt. Yet one surface remains largely unused. In a densely built city, flat roofs account for between a fifth and a quarter of the land area. The idea is not new; what is new is scale. Over the past fifteen years commercial farms have opened on the roofs of supermarkets, warehouses and exhibition halls in Montreal, Paris, Singapore and elsewhere.",

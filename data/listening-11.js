@@ -102,7 +102,7 @@ window.LISTENING_TESTS.push({
         { cue: "continue", range: [15, 20] },
         { s: "P", t: "Right, let me talk you round the map, which you can download from the council website. Westbrook Town Hall is at the bottom, with High Street running north from it up to the bridge over the river, which is at the top. Victoria Park is the big green area on the left of High Street, with the boating lake in the middle of it, and the church is on the right of High Street, about halfway up." },
         { s: "P", t: "The start line is not at the Town Hall itself, as people sometimes assume. It's a little way up High Street, on the left hand side of the road, directly opposite the church. That's where you need to gather by twenty past nine." },
-        { s: "P", t: "If you've got a bag or a coat, there's a bag drop. That's in the car park beside the Town Hall, the one on the left as you face the building from High Street. Leave your things there before you walk up to the start, and collect them afterwards with your race number." },
+        { s: "P", t: "If you've got a bag or a coat, there's a bag drop. That's in the car park beside the Town Hall, on the park side of the building, so to the left of it as you look at the map. Leave your things there before you walk up to the start, and collect them afterwards with your race number." },
         { s: "P", t: "From the start, the route goes north up High Street towards the river. Just before you reach the bridge there's the first aid tent, on the left hand side of the street, so if anyone has a problem in the first part of the run, that's where to go. There'll be a tent on the right as well, but that one's for the marshals." },
         { s: "P", t: "You then cross the bridge, and on the far bank of the river, straight ahead of you as you come off the bridge, there's a small stage where a local band will be playing for the whole morning. Give them a wave. The route loops round on the north bank and comes back over the same bridge." },
         { s: "P", t: "Once you're back on the south side you turn right into the park through the north entrance, and the route follows the main path round the boating lake. The water station is on the path just beside the lake, on its right hand side as you look at the map, so about halfway round the park." },
@@ -271,7 +271,7 @@ window.LISTENING_TESTS.push({
           lines: [
             "China",
             "• Tang dynasty: a merchant left his coins with an agent and received a [[31]] in exchange",
-            "• Sichuan, 11th century: coins were made of [[32]] and very heavy, so printed notes were introduced",
+            "• Sichuan, 11th century: the local coinage was [[32]], which was very heavy, so printed notes were introduced",
             "• Mongol period: too much paper was issued, causing [[33]]",
             "Europe",
             "• Sweden, 1661: notes replaced heavy plates made of [[34]]",

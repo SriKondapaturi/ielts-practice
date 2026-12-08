@@ -74,7 +74,7 @@ window.LISTENING_TESTS.push({
           questions: [
             { n: 1, answer: ["renwick"] },
             { n: 2, answer: ["408271"] },
-            { n: 3, answer: ["561908", "561 908"] },
+            { n: 3, answer: ["561908"] },
             { n: 4, answer: ["14", "14th", "fourteenth"] },
             { n: 5, answer: ["8.30", "8:30", "830"] },
             { n: 6, answer: ["library"] },
@@ -259,7 +259,7 @@ window.LISTENING_TESTS.push({
             { letter: "A", text: "It is too long." },
             { letter: "B", text: "It needs references to other work." },
             { letter: "C", text: "It should include a drawing." },
-            { letter: "D", text: "It is very well written." },
+            { letter: "D", text: "It uses too much technical language." },
             { letter: "E", text: "It repeats material from another section." },
             { letter: "F", text: "It contains a numerical error." }
           ],

@@ -272,7 +272,7 @@ window.LISTENING_TESTS.push({
           lines: [
             "Origins",
             "• first used in China as a [[31]], not as a pleasant drink",
-            "• 8th century: first book about tea; leaves pressed into [[32]] – sometimes used as money",
+            "• 8th century: first book about tea; leaves compressed into solid [[32]], which could serve as currency",
             "Trade",
             "• first brought to Europe by sea by the [[33]] in the early 17th century",
             "• Britain: high taxes led to large-scale [[34]] until 1784",

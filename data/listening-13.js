@@ -73,13 +73,13 @@ window.LISTENING_TESTS.push({
             { n: 1, answer: ["garside"] },
             { n: 2, answer: ["kestrel"] },
             { n: 3, answer: ["intermediate"] },
-            { n: 4, answer: ["14 March", "14th March", "March 14", "March 14th", "14 mar"] },
+            { n: 4, answer: ["14 March", "14th March", "14th of March", "March 14", "March 14th"] },
             { n: 5, answer: ["185"] },
             { n: 6, answer: ["lunch"] },
             { n: 7, answer: ["tripod"] },
             { n: 8, answer: ["mill"] },
             { n: 9, answer: ["9.15", "9:15", "9.15 am", "9.15am"] },
-            { n: 10, answer: ["449770", "449 770"] }
+            { n: 10, answer: ["449770"] }
           ]
         }
       ]
@@ -277,8 +277,8 @@ window.LISTENING_TESTS.push({
             "• first passenger lifts were usually powered by [[33]] pressure – limited to about ten storeys",
             "• electric lifts from the 1880s",
             "Effect on buildings",
-            "• previously, height limited by people's unwillingness to climb more than five flights of [[34]]",
-            "• before lifts, the top floor was cheap and lived in by [[35]] and the poor",
+            "• previously, height limited because people refused to walk up more than five flights of [[34]]",
+            "• before lifts, the top floor was cheap and occupied by [[35]], students and the poor",
             "• after lifts, the top floor became the most expensive – the [[36]]",
             "Inside the lift",
             "• 1950s: automatic lifts replaced attendants",

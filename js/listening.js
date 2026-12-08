@@ -112,7 +112,8 @@
   const sleep = (ms, signal) => new Promise(res => { const h = setTimeout(res, ms); if (signal) signal.addEventListener("abort", () => { clearTimeout(h); res(); }, { once: true }); });
 
   // ---------- menu ----------
-  route("listening", (app) => {
+  route("listening", (app, p) => {
+    const view = (p && p.view) || (state.menuView && state.menuView.listening) || "full"; state.menuView = Object.assign({}, state.menuView, { listening: view });
     app.appendChild(topbar({ title: "Listening", buttons: [homeBtn()] }));
     const wrap = el(`<div class="home"><div class="breadcrumb"><a href="#home">Home</a> › Listening</div>
       <h1>Listening</h1>
@@ -121,9 +122,11 @@
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="realistic" ${settings.realisticPauses ? "checked" : ""}> Realistic pauses (reading time before each part, 2 minutes to check at the end)</label></div>
       <div class="row" style="margin-top:8px"><label>Speed <input type="range" id="rate" min="0.8" max="1.1" step="0.05" value="${settings.ttsRate}"> <span id="ratev">${settings.ttsRate}</span></label></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="allv" ${settings.allVoices ? "checked" : ""}> Use every installed voice (only if "Test the voices" plays all three)</label></div></div>
-      <div class="section"><h2>Full tests</h2><div class="testlist" id="full"></div></div>
-      <div class="section"><h2>Practise one part</h2><p class="muted">In single-part practice you may pause and replay the recording.</p><div class="testlist" id="single"></div></div>
+      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by part</button></div>
+      <div class="section ${view === "full" ? "" : "hidden"}"><h2>Full tests</h2><p class="muted">Four parts, 40 questions, played once, about 30 minutes plus checking time. Newest tests are at the top.</p><div class="testlist" id="full"></div></div>
+      <div class="section ${view === "parts" ? "" : "hidden"}"><h2>Practice by part</h2><p class="muted">One part at a time, about 8 minutes. You may pause and replay the recording in part practice. Pick the part you want to train, then the test.</p><div class="partpick" id="partpick"></div><div class="testlist" id="single"></div></div>
     </div>`);
+    $$(".viewswitch button", wrap).forEach(b => b.onclick = () => go("listening", { view: b.dataset.view }));
     $("#realistic", wrap).onchange = e => { settings.realisticPauses = e.target.checked; IELTS.saveSettings(); };
     $("#allv", wrap).onchange = e => { settings.allVoices = e.target.checked; IELTS.saveSettings(); IELTS.render(); };
     $("#rate", wrap).oninput = e => { settings.ttsRate = +e.target.value; $("#ratev", wrap).textContent = e.target.value; IELTS.saveSettings(); };
@@ -134,17 +137,26 @@
     });
     $("#voicetest", wrap).onclick = async () => { await Speech.init(); Speech.onStall = (resume) => { $("#voiceinfo", wrap).textContent = "No sound came out. Close other tabs of this site, check the tab is not muted, or type chrome://restart in the address bar and try again."; Speech.onStall = null; resume(); }; const sp = { W: { name: "Speaker 1", gender: "female" }, M: { name: "Speaker 2", gender: "male" }, X: { name: "Speaker 3", gender: "female" } }; const a = Speech.assign(sp); $("#voiceinfo", wrap).textContent = "Voices for this test: " + Speech.describe(a, sp); await Speech.speak("Hello, this is the first speaker. My name is S-M-I-T-H.", a.W); await Speech.speak("And this is the second speaker. My number is 0-7-7-0-0, 9-0-0, 1-2-3.", a.M); await Speech.speak("And I am the third speaker. The meeting is at 9.30 on Tuesday.", a.X); };
     const done = IELTS.getAttempts("listening");
-    tests().forEach(t => {
+    tests().slice().reverse().forEach(t => {
       const prev = done.filter(a => a.testId === t.id && a.scope === "full"); const last = prev[prev.length - 1];
       const card = el(`<div class="t"><b>${esc(t.title)}</b> ${IELTS.diffTag(t)}<div class="meta">${t.parts.map(p => esc(p.intro.replace(/^You will hear /, "").replace(/\.$/, ""))).join(" · ")}</div><div class="meta">${last ? `Last: ${last.raw}/40, Band ${last.band} (${IELTS.fmtDate(last.date)})` : "Not attempted"}</div><button class="btn primary">Start full test</button></div>`);
       $("button", card).onclick = () => go("listening-instr", { testId: t.id, scope: "full" });
       $("#full", wrap).appendChild(card);
-      t.parts.forEach(p => {
-        const pc = el(`<div class="t"><b>${esc(t.title)} · Part ${p.number}</b> ${IELTS.diffTag(t)}<div class="meta">${esc(p.intro)}</div><button class="btn">Practise this part</button></div>`);
-        $("button", pc).onclick = () => go("listening-instr", { testId: t.id, scope: "P" + p.number });
-        $("#single", wrap).appendChild(pc);
-      });
     });
+    // practice by part: choose the part first (the four parts train different skills), then any test
+    const partNames = { 1: "Part 1 · everyday conversation, form filling", 2: "Part 2 · monologue, map or plan", 3: "Part 3 · academic discussion", 4: "Part 4 · lecture, note completion" };
+    let partSel = (p && p.part) || (state.menuView && state.menuView.listeningPart) || 1;
+    const pick = $("#partpick", wrap);
+    function paintParts() {
+      state.menuView = Object.assign({}, state.menuView, { listeningPart: partSel });
+      pick.innerHTML = [1, 2, 3, 4].map(n => `<button class="pp ${+partSel === n ? "on" : ""}" data-n="${n}"><b>Part ${n}</b><span>${partNames[n].split(" · ")[1]}</span></button>`).join("");
+      $$(".pp", pick).forEach(b => b.onclick = () => { partSel = +b.dataset.n; paintParts(); });
+      const list = $("#single", wrap); list.innerHTML = "";
+      tests().forEach(t => { const pt = t.parts.find(x => x.number === +partSel); if (!pt) return; const prev = done.filter(a => a.testId === t.id && a.scope === "P" + pt.number); const last = prev[prev.length - 1];
+        const pc = el(`<div class="t"><b>${esc(t.title)} · Part ${pt.number}</b> ${IELTS.diffTag(t)}<div class="meta">${esc(pt.intro.replace(/^You will hear /, ""))}</div><div class="meta">${last ? `Last: ${last.raw}/10 (${IELTS.fmtDate(last.date)})` : "Not attempted"}</div><button class="btn primary">Practise this part</button></div>`);
+        $("button", pc).onclick = () => go("listening-instr", { testId: t.id, scope: "P" + pt.number }); list.appendChild(pc); });
+    }
+    paintParts();
     app.appendChild(wrap);
   });
   function homeBtn() { const b = el(`<button class="tbtn">Home</button>`); b.onclick = () => go("home"); return b; }

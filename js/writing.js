@@ -2,6 +2,11 @@
 (function () {
   const { $, $$, esc, el, toast, modal, Timer, topbar, timerElement, updateTimerEl, showTimeWarning, saveAttempt, route, go, state, guardLeave, fmtTime, wordCount, copyText, getSample } = IELTS;
   const tests = () => window.WRITING_TESTS || [];
+  // A planned essay from the Structures page can use a question that is not in a test ("CUSTOM"); the question travels in the params / attempt
+  function getTest(p) {
+    if (p && p.testId === "CUSTOM") { const plan = IELTS.activePlan && IELTS.activePlan(); const prompt = p.prompt || (plan && plan.q) || p.customPrompt; const type = p.type || (plan && plan.type) || p.customType || "opinion"; if (!prompt) return null; return { id: "CUSTOM", title: "Planned essay", task1: null, task2: { topic: "Planned essay", type, prompt, ideas: [] } }; }
+    return tests().find(x => x.id === (p && p.testId));
+  }
   const drills = () => window.WRITING_DRILLS || { intro: [], body: [], overview: [] };
   function homeBtn() { const b = el(`<button class="tbtn">Home</button>`); b.onclick = () => go("home"); return b; }
   const round5 = x => Math.round(x * 2) / 2;
@@ -13,11 +18,16 @@
     const wrap = el(`<div class="home"><div class="breadcrumb"><a href="#home">Home</a> › Writing</div>
       <h1>Academic Writing</h1>
       <p class="muted">Task 1 (a report on a chart, table, map or process, at least 150 words, about 20 minutes) and Task 2 (an essay, at least 250 words, about 40 minutes). 60 minutes in total, one clock, no extra time. Task 2 counts twice as much as Task 1.</p>
+      <div class="section"><h2>Structures</h2><p class="muted">The five Task 2 essay types from your IELTS Advantage guide: blank structure, worked example, flowchart, checklist, and a planner that fills the structure before you write.</p><div class="testlist" id="structs"></div></div>
       <div class="section"><h2>Full tests (60 minutes)</h2><div class="testlist" id="full"></div></div>
       <div class="section"><h2>Single task</h2><div class="testlist" id="single"></div></div>
       <div class="section"><h2>Quick drills</h2><p class="muted">Short, focused practice marked against the same criteria. Introductions follow the two-sentence method from your study plan.</p><div class="testlist" id="drills"></div></div>
       <div class="section"><h2>Idea bank</h2><p class="muted">Your own topic notes, condensed, for planning body paragraphs.</p><button class="btn" id="ideas">Open idea bank</button></div>
     </div>`);
+    [["opinion", "Opinion", "Agree or disagree; one clear side, two reasons."], ["discussion", "Discuss both views", "Both sides, each with an example; your view in intro and conclusion."], ["advantages", "Advantages and disadvantages", "Two of each; outweigh if asked."], ["problem-solution", "Problem and solution", "Two problems, two matching solutions."], ["two-part", "Two-part question", "Answer both questions, one per paragraph."]].forEach(([k, n, d]) => {
+      const c = el(`<div class="t"><b>${n}</b><div class="meta">${d}</div><button class="btn primary">Structure and example</button><button class="btn">Plan an essay</button></div>`);
+      $$("button", c)[0].onclick = () => go("writing-structures", { type: k, tab: "structure" }); $$("button", c)[1].onclick = () => go("writing-structures", { type: k, tab: "plan" }); $("#structs", wrap).appendChild(c);
+    });
     tests().forEach(t => {
       const prev = done.filter(a => a.testId === t.id && a.scope === "full"); const last = prev[prev.length - 1];
       const c = el(`<div class="t"><b>${esc(t.title)}</b> ${IELTS.diffTag(t)}<div class="meta">Task 1: ${esc(t.task1.kind)} · Task 2: ${esc(t.task2.topic)} (${esc(t.task2.type)})</div><div class="meta">${last && last.band ? `Last: Band ${last.band} (${IELTS.fmtDate(last.date)})` : "Not attempted"}</div><button class="btn primary">Start full test</button></div>`);
@@ -46,7 +56,7 @@
 
   // ---------- instructions ----------
   route("writing-instr", (app, p) => {
-    const t = tests().find(x => x.id === p.testId); if (!t) return go("writing");
+    const t = getTest(p); if (!t) return go("writing");
     const minutes = p.scope === "T1" ? 20 : p.scope === "T2" ? 40 : 60;
     app.appendChild(topbar({ title: t.title, buttons: [homeBtn()] }));
     const box = el(`<div class="instr"><div class="box">
@@ -64,7 +74,7 @@
 
   // ---------- exam ----------
   route("writing-exam", (app, p) => {
-    const t = tests().find(x => x.id === p.testId); if (!t) return go("writing");
+    const t = getTest(p); if (!t) return go("writing");
     const scope = p.scope; const seconds = (scope === "T1" ? 20 : scope === "T2" ? 40 : 60) * 60;
     const taskKeys = scope === "T1" ? ["task1"] : scope === "T2" ? ["task2"] : ["task1", "task2"];
     const draft = p.resume ? IELTS.loadDraft("writing", t.id, scope) : null;
@@ -73,7 +83,10 @@
     function persist(force) { if (finished) return; const now = Date.now(); if (!force && now - lastSave < 4000) return; lastSave = now; if (inited) texts[curKey] = ta.value; IELTS.saveDraft({ module: "writing", testId: t.id, testTitle: t.title, scope, texts, cur: curKey, remaining: timer ? timer.remaining : seconds }); }
     app.className = "exam writing";
     const tel = timerElement(); const finishBtn = el(`<button class="tbtn">Finish</button>`); const hideBtn = el(`<button class="tbtn">Hide</button>`);
-    app.appendChild(topbar({ title: t.title, timerEl: tel, buttons: [IELTS.displayButton(), hideBtn, finishBtn] }));
+    const plan = IELTS.activePlan && IELTS.activePlan(); const hasPlan = plan && (t.id === "CUSTOM" || plan.q === t.task2.prompt);
+    const planBtn = hasPlan ? el(`<button class="tbtn">Plan</button>`) : null;
+    app.appendChild(topbar({ title: t.title, timerEl: tel, buttons: [IELTS.displayButton(), hideBtn].concat(planBtn ? [planBtn] : []).concat([finishBtn]) }));
+    if (planBtn) planBtn.onclick = () => modal(`<h2>Your plan</h2><pre style="white-space:pre-wrap;font:13px/1.5 Arial,sans-serif;max-height:60vh;overflow:auto">${esc(IELTS.planText(plan))}</pre>`, [{ label: "Back to the essay", value: true, cls: "primary" }]);
     hideBtn.onclick = () => { tel.style.visibility = tel.style.visibility === "hidden" ? "visible" : "hidden"; hideBtn.textContent = tel.style.visibility === "hidden" ? "Show" : "Hide"; };
     const partbar = el(`<div class="partbar"><div class="wtabs">${taskKeys.map(k => `<button data-k="${k}">${k === "task1" ? "Task 1" : "Task 2"}</button>`).join("")}</div><span class="pb-text muted"></span></div>`);
     app.appendChild(partbar);
@@ -103,7 +116,9 @@
     };
     async function finish(auto) {
       if (finished) return; finished = true; timer.pause(); guardLeave(false); texts[curKey] = ta.value; IELTS.clearDraft(); state.examActive = null;
-      const attempt = { module: "writing", testId: t.id, testTitle: t.title, scope, texts: { ...texts }, timeUsed: Math.round(seconds - timer.remaining), auto: !!auto, band: null, criteria: null };
+      const plan = IELTS.activePlan && IELTS.activePlan(); const planMatches = plan && (t.id === "CUSTOM" || plan.q === t.task2.prompt);
+      const attempt = { module: "writing", testId: t.id, testTitle: t.title, scope, texts: { ...texts }, timeUsed: Math.round(seconds - timer.remaining), auto: !!auto, band: null, criteria: null, customPrompt: t.id === "CUSTOM" ? t.task2.prompt : undefined, customType: t.id === "CUSTOM" ? t.task2.type : undefined, plan: planMatches ? { type: plan.type, fills: plan.fills } : undefined };
+      if (planMatches) sessionStorage.removeItem("ielts_active_plan");
       await saveAttempt(attempt);
       go("writing-mark", { id: attempt.id });
     }
@@ -141,7 +156,7 @@
 
   // ---------- marking ----------
   function buildPrompt(a) {
-    const t = tests().find(x => x.id === a.testId);
+    const t = getTest({ testId: a.testId, customPrompt: a.customPrompt, customType: a.customType }) || tests().find(x => x.id === a.testId);
     let intro = `You are a senior IELTS Academic Writing examiner. Mark strictly and honestly against the official public band descriptors, calibrated so that a Band 8 answer would satisfy a real examiner. The candidate's target: Writing ${IELTS.TARGETS.writing} in every criterion. Do not inflate bands to be kind. Half bands are allowed for each criterion.\n\nThe method she is now following (from her IELTS Advantage study plan), which you should reinforce explicitly in the feedback:\n- Task 2 introduction = TWO sentences: paraphrase of the question, then a clear opinion or outline. A generic background sentence ("In today's world…", "Education plays a fundamental role…") or a "This essay will discuss/elucidate…" sentence costs marks: say so and show the two-sentence version.\n- Body paragraphs = topic sentence → explanation of why → example (→ link). Two fully developed ideas beat several thin ones.\n- Accurate simple vocabulary beats imprecise complex phrases. Memorised linkers and phrases ("To commence with", "To expound", "vividly substantiates", "To recapitulate", "in this contemporary epoch") used mechanically lower Lexical Resource at 7+: quote them and give the natural alternative.\n- Her known grammar patterns: missing or wrong articles, dangling modifiers, subject-verb agreement, repetition. Check for each and quote instances.\n- Task 1 must have an overview paragraph (main features, no data) after a one-sentence paraphrased introduction, then detail paragraphs with figures.\n\nRules: under-length answers (fewer than 150/250 words) lose marks in Task Achievement/Response. Off-topic or partially addressed prompts cap TA/TR at 5. Quote her actual words in corrections. Be specific, not generic.\n\n`;
     const tasks = [];
     if (a.scope === "full" || a.scope === "T1") tasks.push({ n: 1, key: "task1", task: t.task1, text: a.texts.task1 });
@@ -156,7 +171,7 @@
     tasks.forEach(tk => {
       body += `=== WRITING TASK ${tk.n} ===\nPROMPT:\n${tk.task.prompt}\n`;
       if (tk.n === 1) body += `FIGURE TYPE: ${tk.task.kind}. KEY FEATURES an examiner expects to see covered (candidate could not see this list):\n- ${tk.task.keyFeatures.join("\n- ")}\n${tk.task.tableHtml ? "DATA TABLE (HTML): " + tk.task.tableHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") + "\n" : ""}`;
-      else body += `ESSAY TYPE: ${tk.task.type}. Relevant ideas (examiner reference, not required): ${tk.task.ideas.join(" | ")}\n`;
+      else { body += `ESSAY TYPE: ${tk.task.type}. Relevant ideas (examiner reference, not required): ${(tk.task.ideas || []).join(" | ") || "none supplied"}\n`; body += `EXPECTED STRUCTURE for this essay type (from her IELTS Advantage structures guide; check she followed it and say precisely where she did not): ${IELTS.structureSummary ? IELTS.structureSummary(tk.task.type) : ""}\n`; if (a.plan && a.plan.fills) body += `HER PLAN written before the essay (compare: did the essay deliver the plan?):\n${Object.entries(a.plan.fills).filter(([k, v]) => v).map(([k, v]) => "- " + k + ": " + v).join("\n")}\n`; }
       body += `\nCANDIDATE'S ANSWER (${wordCount(tk.text)} words):\n"""\n${tk.text || "(no answer written)"}\n"""\n\n`;
     });
     body += `For EACH task give: a band (to the nearest 0.5) for each of the four criteria (Task 1: Task Achievement; Task 2: Task Response; then Coherence and Cohesion; Lexical Resource; Grammatical Range and Accuracy), an overall task band (average of the four, rounded down to the nearest 0.5 as examiners do), a 2-3 sentence summary, one specific comment per criterion that quotes her words, 2-3 genuine strengths, 6-10 specific corrections (original → corrected → why; cover grammar, word choice and cohesion), and the weakest paragraph quoted in full with an improved Band 8 rewrite of it (same ideas, similar length) and a short explanation of what changed. Finish with the overall Writing band (Task 2 weighted double: (T1 + 2*T2)/3, rounded to the nearest 0.5${tasks.length === 1 ? "; with one task only, the overall equals that task's band" : ""}) and the single highest-priority fix.\n\nReturn ONLY valid JSON of this exact shape (no markdown, no commentary):\n{"tasks":[{"task":1,"bands":{"TA":0,"CC":0,"LR":0,"GRA":0},"overall":0,"summary":"...","criteria":{"TA":"...","CC":"...","LR":"...","GRA":"..."},"strengths":["..."],"corrections":[{"original":"...","corrected":"...","note":"..."}],"weakestParagraph":{"original":"...","improved":"...","why":"..."}}],"overall":0,"priority":"..."}`;

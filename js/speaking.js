@@ -5,6 +5,16 @@
   function homeBtn() { const b = el(`<button class="tbtn">Home</button>`); b.onclick = () => go("home"); return b; }
   const round5 = x => Math.round(x * 2) / 2;
 
+  function questionsText(s) {
+    return `IELTS SPEAKING · ${s.theme}\n\nPART 1 (4-5 minutes)\n` + s.part1.topics.map(t => `${t.name}:\n` + t.questions.map(q => "- " + q).join("\n")).join("\n") +
+      `\n\nPART 2 (1 minute to prepare, then speak for 1-2 minutes)\n${s.part2.cue}\nYou should say:\n` + s.part2.bullets.map(b => "- " + b).join("\n") + `\n${s.part2.andLine}\nRounding-off: ${s.part2.roundingOff.join(" / ")}` +
+      `\n\nPART 3 (4-5 minutes)\n` + s.part3.topics.map(t => `${t.name}:\n` + t.questions.map(q => "- " + q).join("\n")).join("\n");
+  }
+  function openInClaude(text) {
+    const url = "https://claude.ai/new?q=" + encodeURIComponent(text);
+    if (url.length > 7500) { copyText(text); toast("Prompt copied. Claude is opening: paste it there, then switch to voice mode."); window.open("https://claude.ai/new", "_blank"); return; }
+    window.open(url, "_blank");
+  }
   function examinerPrompt(s) {
     return `You are a strict, certified IELTS Speaking examiner conducting a full Academic Speaking test with me in voice mode. Stay completely in the examiner role from start to finish. Do not give feedback, corrections, encouragement or comments on my answers during the test; respond only as a real examiner would ("Thank you.", "Let's move on to...", "Why is that?", "Can you tell me more?"). Keep your own turns short. Follow the timings and announce each part.
 
@@ -35,18 +45,18 @@ Begin the test now.`;
     app.appendChild(topbar({ title: "Speaking", buttons: [homeBtn()] }));
     const wrap = el(`<div class="speaking"><div class="breadcrumb"><a href="#home">Home</a> › Speaking</div>
       <h1>Speaking</h1>
-      <p class="muted">Two ways to practise. <b>Examiner on this page</b>: the page asks the questions aloud, runs the official timings (Part 1: 4–5 min; Part 2: 1 min preparation, 2 min talk; Part 3: 4–5 min), records you, transcribes your answers and marks Fluency, Vocabulary and Grammar. <b>Claude in voice mode</b>: a full interactive interview with follow-up questions and a Pronunciation band; one button copies the strict-examiner prompt.</p>
-      <div class="card" style="margin-bottom:16px"><b>Recommended weekly mix</b> (from your study plan): two sets with the examiner on this page for fluency and timing, one full mock with Claude in voice mode for pronunciation and follow-up questions. Use headphones so the examiner's voice is not picked up by the microphone.</div>
+      <p class="muted">Speaking happens with Claude as the examiner, in voice mode. Open a set: <b>Start in Claude</b> opens a new chat with the strict-examiner prompt already typed in (send it, switch to voice mode, begin); or copy the prompt or just the questions and paste them where you like. The page keeps the cue card and the Part 2 timer if you want them on screen. An on-page examiner (spoken questions, transcript, marking of three criteria) remains available as a second option.</p>
+      <div class="card" style="margin-bottom:16px"><b>Daily hour</b> (from your plan): Parts 1 and 2 with Claude in week 1, Part 3 in week 2, full mocks on alternate days from week 3. At the end Claude gives a band for each criterion and corrections: write them down, they are tomorrow's drill. Use headphones.</div>
             <div class="testlist" id="sets"></div>
       <div class="section"><button class="btn" id="random">Random set</button></div>
     </div>`);
     const done = IELTS.getAttempts("speaking");
     sets().forEach(s => {
       const prev = done.filter(a => a.testId === s.id); const last = prev[prev.length - 1];
-      const c = el(`<div class="t"><b>${esc(s.theme)}</b> ${IELTS.diffTag(s)}<div class="meta">Part 2: ${esc(s.part2.cue)}</div><div class="meta">${last && last.band ? `Last: Band ${last.band} (${IELTS.fmtDate(last.date)})` : "Not attempted"}</div><button class="btn primary" data-live>Examiner on this page</button><button class="btn" data-set>Cue card, timers and Claude prompt</button></div>`);
+      const c = el(`<div class="t"><b>${esc(s.theme)}</b> ${IELTS.diffTag(s)}<div class="meta">Part 2: ${esc(s.part2.cue)}</div><div class="meta">${last && last.band ? `Last: Band ${last.band} (${IELTS.fmtDate(last.date)})` : "Not attempted"}</div><button class="btn primary" data-set>Open set: start in Claude</button><button class="btn" data-live>Examiner on this page</button></div>`);
       $("[data-live]", c).onclick = () => go("speaking-live-instr", { id: s.id }); $("[data-set]", c).onclick = () => go("speaking-set", { id: s.id }); $("#sets", wrap).appendChild(c);
     });
-    $("#random", wrap).onclick = () => go("speaking-live-instr", { id: sets()[Math.floor(Math.random() * sets().length)].id });
+    $("#random", wrap).onclick = () => go("speaking-set", { id: sets()[Math.floor(Math.random() * sets().length)].id });
     app.appendChild(wrap);
   });
 
@@ -55,11 +65,16 @@ Begin the test now.`;
     app.appendChild(topbar({ title: "Speaking · " + s.theme, buttons: [homeBtn()] }));
     let step = 0; let timerH = null; let remaining = 0;
     const wrap = el(`<div class="speaking"><div class="breadcrumb"><a href="#home">Home</a> › <a href="#speaking">Speaking</a> › ${esc(s.theme)}</div>
-      <div class="row" style="justify-content:space-between"><h1 style="margin:0">${esc(s.theme)}</h1><button class="btn primary" id="copy">Copy examiner prompt for Claude</button></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-start"><h1 style="margin:0">${esc(s.theme)}</h1></div>
+      <div class="card claude-launch"><div><b>Do this set with Claude as the examiner</b><div class="muted">Start in Claude opens a new chat with the strict-examiner prompt already in it; press send, switch to voice mode and begin. Or copy what you prefer and paste it yourself.</div></div>
+        <div class="row"><button class="btn primary" id="start-claude">Start in Claude</button><button class="btn" id="copy">Copy examiner prompt</button><button class="btn" id="copyq">Copy the questions only</button><button class="btn" id="onpage">Examiner on this page instead</button></div></div>
       <div class="steps" id="steps"></div>
       <div id="stage"></div>
     </div>`);
     $("#copy", wrap).onclick = () => copyText(examinerPrompt(s));
+    $("#copyq", wrap).onclick = () => copyText(questionsText(s));
+    $("#start-claude", wrap).onclick = () => openInClaude(examinerPrompt(s));
+    $("#onpage", wrap).onclick = () => go("speaking-live-instr", { id: s.id });
     const stage = $("#stage", wrap);
     const names = ["Introduction", "Part 1", "Part 2", "Part 3", "Finish"];
     function paintSteps() { $("#steps", wrap).innerHTML = names.map((n, i) => `<span class="${i === step ? "on" : ""}" data-i="${i}">${n}</span>`).join(""); $$("#steps span", wrap).forEach(sp => sp.onclick = () => { stopTimer(); step = +sp.dataset.i; render(); }); }

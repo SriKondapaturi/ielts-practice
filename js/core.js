@@ -1,7 +1,7 @@
 /* Core: utilities, storage, timer, routing, marking helpers */
 window.IELTS = (function () {
-  const EXAM_DATE = new Date("2026-12-29T09:00:00");
-  const DEFAULT_TARGETS = { listening: 8, reading: 8, writing: 7.5, speaking: 7.5 };
+  const EXAM_DATE = new Date("2027-01-04T09:00:00");
+  const DEFAULT_TARGETS = { listening: 7.5, reading: 7.5, writing: 7.5, speaking: 7.5 };
   // Per-account targets live in settings.targets (synced); until set, the defaults apply
   const TARGETS = { get listening() { return (settings.targets || DEFAULT_TARGETS).listening; }, get reading() { return (settings.targets || DEFAULT_TARGETS).reading; }, get writing() { return (settings.targets || DEFAULT_TARGETS).writing; }, get speaking() { return (settings.targets || DEFAULT_TARGETS).speaking; } };
   const targetsText = () => `Listening ${TARGETS.listening.toFixed(1)}, Reading ${TARGETS.reading.toFixed(1)}, Writing ${TARGETS.writing.toFixed(1)}, Speaking ${TARGETS.speaking.toFixed(1)}`;

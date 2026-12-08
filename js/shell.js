@@ -1,7 +1,7 @@
 /* Band 8 shell: sidebar + main column for every screen outside the exam hall */
 (function () {
   const { $, $$, esc, el, go, settings, saveSettings, getAttempts, modal } = IELTS;
-  const SHELL = new Set(["home", "targets", "plan", "progress", "listening", "reading", "writing", "speaking", "speaking-set", "ideas", "listening-results", "reading-results", "reading-review", "writing-mark", "speaking-live-results"]);
+  const SHELL = new Set(["home", "targets", "writing-structures", "plan", "progress", "listening", "reading", "writing", "speaking", "speaking-set", "ideas", "listening-results", "reading-results", "reading-review", "writing-mark", "speaking-live-results"]);
   const MARK = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="blg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2A2D8F"/><stop offset="1" stop-color="#5A5EE0"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#blg)"/><g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 10v20"/><path d="M8.5 10h7a4.6 4.6 0 0 1 0 9.2h-7"/><path d="M8.5 19.2h8a5.2 5.2 0 0 1 0 10.4h-8"/><circle cx="30" cy="14.4" r="4.3"/><circle cx="30" cy="25.1" r="4.9"/></g></svg>`;
   const ICON = {
     home: `<svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg>`,
@@ -48,7 +48,7 @@
       <button class="collapse" title="Collapse the sidebar">${ICON.chev}</button>
       <nav>${NAV.map(([r, t]) => { const m = ["listening", "reading", "writing", "speaking"].includes(r) ? latest(r) : null; return `<a class="nav ${cur === r ? "on" : ""}" href="#${r}">${ICON[r]}<span class="t">${t}</span>${m ? `<span class="k">${m}</span>` : ""}</a>`; }).join("")}</nav>
       <div class="grow"></div>
-      <div class="exam-chip"><b>${days > 0 ? days : "Today"}</b><span>${days > 0 ? "days to the exam · 29 Dec" : "is exam day"}</span></div>
+      <div class="exam-chip"><b>${days > 0 ? days : "Today"}</b><span>${days > 0 ? "days to the exam · 4 Jan" : "is exam day"}</span></div>
       <div class="me"><div class="avatar">${esc(initials(settings.name))}</div><div class="who"><b>${esc(settings.name)}</b><span class="${syncCls}">${syncTxt}</span></div></div>
       <div class="foot"><button class="nav" id="bl-settings">${ICON.settings}<span class="t">Settings</span></button>${IELTS.auth.enabled ? `<button class="nav" id="bl-auth">${ICON.signout}<span class="t">${IELTS.userId ? "Sign out" : "Sign in"}</span></button>` : ""}</div>
     </aside>`);

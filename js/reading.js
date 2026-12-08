@@ -6,27 +6,38 @@
   const PASSAGE_WORDS = { 1: "Reading Passage 1", 2: "Reading Passage 2", 3: "Reading Passage 3" };
 
   // ---------- menu ----------
-  route("reading", (app) => {
+  route("reading", (app, p) => {
+    const view = (p && p.view) || (state.menuView && state.menuView.reading) || "full"; state.menuView = Object.assign({}, state.menuView, { reading: view });
     app.appendChild(topbar({ title: "Academic Reading", buttons: [homeBtn()] }));
     const wrap = el(`<div class="home"><div class="breadcrumb"><a href="#home">Home</a> › Reading</div>
       <h1>Academic Reading</h1>
-      <p class="muted">Three passages, 40 questions, 60 minutes. The real test gives no extra time to transfer answers. Choose a full test, or practise one passage with 20 minutes.</p>
-      <div class="section"><h2>Full tests</h2><div class="testlist" id="full"></div></div>
-      <div class="section"><h2>Practise one passage (20 minutes)</h2><div class="testlist" id="single"></div></div>
+      <p class="muted">Three passages, 40 questions, 60 minutes. The real test gives no extra time to transfer answers.</p>
+      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by passage</button></div>
+      <div class="section ${view === "full" ? "" : "hidden"}"><h2>Full tests</h2><p class="muted">Newest tests are at the top.</p><div class="testlist" id="full"></div></div>
+      <div class="section ${view === "parts" ? "" : "hidden"}"><h2>Practice by passage</h2><p class="muted">One passage, 20 minutes. Passage 1 is the easiest, Passage 3 the hardest; pick the one you want to train, then the test.</p><div class="partpick" id="partpick"></div><div class="testlist" id="single"></div></div>
     </div>`);
+    $$(".viewswitch button", wrap).forEach(b => b.onclick = () => go("reading", { view: b.dataset.view }));
     const done = IELTS.getAttempts("reading");
-    tests().forEach(t => {
+    tests().slice().reverse().forEach(t => {
       const prev = done.filter(a => a.testId === t.id && a.scope === "full");
       const last = prev[prev.length - 1];
       const card = el(`<div class="t"><b>${esc(t.title)}</b> ${IELTS.diffTag(t)}<div class="meta">${t.passages.map(p => esc(p.title)).join(" · ")}</div><div class="meta">${last ? `Last: ${last.raw}/40, Band ${last.band} (${IELTS.fmtDate(last.date)})` : "Not attempted"}</div><button class="btn primary">Start full test</button></div>`);
       $("button", card).onclick = () => go("reading-instr", { testId: t.id, scope: "full" });
       $("#full", wrap).appendChild(card);
-      t.passages.forEach(p => {
-        const pc = el(`<div class="t"><b>${esc(t.title)} · Passage ${p.number}</b> ${IELTS.diffTag(t)}<div class="meta">${esc(p.title)} · ${p.questionGroups.map(g => Questions.TYPE_LABEL[g.type]).filter((v, i, a) => a.indexOf(v) === i).join(", ")}</div><button class="btn">Practise this passage</button></div>`);
-        $("button", pc).onclick = () => go("reading-instr", { testId: t.id, scope: "P" + p.number });
-        $("#single", wrap).appendChild(pc);
-      });
     });
+    const passNames = { 1: "descriptive, factual", 2: "lettered paragraphs, headings", 3: "argument, Yes/No/Not Given" };
+    let partSel = (p && p.part) || (state.menuView && state.menuView.readingPart) || 1;
+    const pick = $("#partpick", wrap);
+    function paintParts() {
+      state.menuView = Object.assign({}, state.menuView, { readingPart: partSel });
+      pick.innerHTML = [1, 2, 3].map(n => `<button class="pp ${+partSel === n ? "on" : ""}" data-n="${n}"><b>Passage ${n}</b><span>${passNames[n]}</span></button>`).join("");
+      $$(".pp", pick).forEach(b => b.onclick = () => { partSel = +b.dataset.n; paintParts(); });
+      const list = $("#single", wrap); list.innerHTML = "";
+      tests().forEach(t => { const ps = t.passages.find(x => x.number === +partSel); if (!ps) return; const prev = done.filter(a => a.testId === t.id && a.scope === "P" + ps.number); const last = prev[prev.length - 1];
+        const pc = el(`<div class="t"><b>${esc(t.title)} · Passage ${ps.number}</b> ${IELTS.diffTag(t)}<div class="meta">${esc(ps.title)} · ${ps.questionGroups.map(g => Questions.TYPE_LABEL[g.type]).filter((v, i, a) => a.indexOf(v) === i).join(", ")}</div><div class="meta">${last ? `Last: ${last.raw}/${last.results ? last.results.length : 13} (${IELTS.fmtDate(last.date)})` : "Not attempted"}</div><button class="btn primary">Practise this passage</button></div>`);
+        $("button", pc).onclick = () => go("reading-instr", { testId: t.id, scope: "P" + ps.number }); list.appendChild(pc); });
+    }
+    paintParts();
     app.appendChild(wrap);
   });
 

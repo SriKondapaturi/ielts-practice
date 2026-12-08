@@ -47,8 +47,35 @@
     // error log
     const settings = IELTS.settings; settings.reviewed = settings.reviewed || {};
     const errs = [];
+    // Why a mark was lost: the passage sentence (Reading) or script line (Listening) that gives the answer.
+    function whyText(a, r) {
+      if (r.given && r.expected && IELTS.norm(r.given) === IELTS.norm(r.expected)) return "Right words, too many of them or a spelling slip";
+      const exp = String(r.expected || ""); const expL = exp.toLowerCase();
+      if (a.module === "reading") {
+        const t = (window.READING_TESTS || []).find(x => x.id === a.testId); if (!t) return "";
+        for (const ps of t.passages) for (const g of ps.questionGroups) for (const q of g.questions || []) if (q.n === r.n) {
+          if (q.evidence) return "Passage: “" + q.evidence + "”";
+          if (g.type === "headings") return `Paragraph ${q.paragraph}: read its first and last sentence; the heading must cover the whole paragraph.`;
+          if (g.type === "matchinfo") return `The information is in paragraph ${exp}.`;
+          for (const para of ps.paragraphs) { const k = para.toLowerCase().indexOf(expL); if (k >= 0 && !/^[A-Z]$/.test(exp)) { const s = Math.max(para.lastIndexOf(". ", k) + 1, 0); let e = para.indexOf(". ", k); e = e < 0 ? para.length : e + 1; return "Passage: “" + para.slice(s, e).trim() + "”"; } }
+          return "";
+        }
+      }
+      if (a.module === "listening") {
+        const t = (window.LISTENING_TESTS || []).find(x => x.id === a.testId); if (!t) return "";
+        for (const pt of t.parts) for (const g of pt.questionGroups) for (const q of g.questions || []) if (q.n === r.n) {
+          const answers = Array.isArray(q.answer) ? q.answer : [q.answer];
+          const optList = q.options || g.options; const optText = (L) => { if (!optList) return null; const o = Array.isArray(optList) ? (typeof optList[0] === "string" ? optList["ABCDEFGH".indexOf(L)] : (optList.find(x => x.letter === L) || {}).text) : optList[L]; return o || null; };
+          if (/^[A-Z]$/.test(exp)) { const o = optText(exp); if (o) return `The speaker's words matched option ${exp}: “${o}”. Listen for the paraphrase, and for the option that is raised and then rejected.`; if (g.type === "diagram" || g.type === "map") return `Position ${exp} on the plan: follow the directions from the fixed landmarks (entrance, path, building names) in the order the speaker gives them.`; return ""; }
+          const sentenceWith = (text, needle) => { const k = text.toLowerCase().replace(/-/g, "").indexOf(needle); if (k < 0) return null; const plain = text.replace(/-/g, ""); const s = Math.max(plain.lastIndexOf(". ", k) + 1, plain.lastIndexOf("? ", k) + 1, 0); let e = plain.indexOf(". ", k); const e2 = plain.indexOf("? ", k); if (e2 >= 0 && (e < 0 || e2 < e)) e = e2; e = e < 0 ? plain.length : e + 1; return plain.slice(s, e).trim(); };
+          for (const u of pt.script) if (u.t) for (const an of answers) { const al = String(an).toLowerCase().replace(/-/g, ""); const sen = sentenceWith(u.t, al); if (sen) return `Recording (${(pt.speakers[u.s] || {}).name || u.s}): “${sen}”`; }
+          return "The answer is spoken in a different form (for example a date or time said in words). Open the transcript from the result page.";
+        }
+      }
+      return "";
+    }
     all.forEach(a => {
-      if ((a.module === "reading" || a.module === "listening") && a.results) a.results.filter(r => !r.correct).forEach(r => errs.push({ key: `${a.id}:${r.n}`, date: a.date, module: a.module, test: a.testTitle, what: `Q${r.n} · ${esc(Questions.TYPE_LABEL[r.type] || r.type)}`, wrong: r.given || "(blank)", right: r.expected, note: r.given && r.expected && IELTS.norm(r.given) === IELTS.norm(r.expected) ? "Right words, too many of them or a spelling slip" : "" }));
+      if ((a.module === "reading" || a.module === "listening") && a.results) a.results.filter(r => !r.correct).forEach(r => errs.push({ key: `${a.id}:${r.n}`, date: a.date, module: a.module, test: a.testTitle, what: `Q${r.n} · ${esc(Questions.TYPE_LABEL[r.type] || r.type)}`, wrong: r.given || "(blank)", right: r.expected, note: whyText(a, r), attempt: a, n: r.n }));
       if (a.module === "writing" && a.marking && a.marking.tasks) a.marking.tasks.forEach(tk => (tk.corrections || []).forEach((c, i) => errs.push({ key: `${a.id}:w${tk.task}:${i}`, date: a.date, module: "writing", test: a.testTitle, what: tk.task === "drill" ? "Drill" : "Task " + tk.task, wrong: c.original, right: c.corrected, note: c.note })));
       if (a.module === "speaking" && a.marking && a.marking.corrections) a.marking.corrections.forEach((c, i) => errs.push({ key: `${a.id}:s:${i}`, date: a.date, module: "speaking", test: a.testTitle, what: "Spoken", wrong: c.original, right: c.corrected, note: c.note }));
     });
@@ -59,7 +86,7 @@
       $("#errcount", wrap).textContent = `${errs.filter(e => !settings.reviewed[e.key]).length} to review · ${errs.length} total`;
       if (!vis.length) { errlog.innerHTML = `<p class="muted">${errs.length ? "Everything is reviewed." : "No errors recorded yet."}</p>`; return; }
       const tbl = el(`<table class="rtable"><tr><th></th><th>Date</th><th>Module</th><th>Where</th><th>You wrote / said</th><th>Correct</th><th>Why</th></tr></table>`);
-      vis.slice(0, 200).forEach(e => { const tr = el(`<tr class="${settings.reviewed[e.key] ? "muted" : ""}"><td><input type="checkbox" ${settings.reviewed[e.key] ? "checked" : ""}></td><td>${fmtDate(e.date)}</td><td>${esc(e.module)}</td><td>${esc(e.test || "")}<br><span class="muted">${e.what}</span></td><td class="bad">${esc(e.wrong)}</td><td class="ok">${esc(e.right)}</td><td class="muted">${esc(e.note || "")}</td></tr>`); $("input", tr).onchange = ev => { if (ev.target.checked) settings.reviewed[e.key] = Date.now(); else delete settings.reviewed[e.key]; IELTS.saveSettings(); paintErrors(); }; tbl.appendChild(tr); });
+      vis.slice(0, 200).forEach(e => { const tr = el(`<tr class="${settings.reviewed[e.key] ? "muted" : ""}"><td><input type="checkbox" ${settings.reviewed[e.key] ? "checked" : ""}></td><td>${fmtDate(e.date)}</td><td>${esc(e.module)}</td><td>${esc(e.test || "")}<br><span class="muted">${e.what}</span></td><td class="bad">${esc(e.wrong)}</td><td class="ok">${esc(e.right)}</td><td class="muted why">${esc(e.note || "")}${e.module === "reading" && e.attempt ? ` <button class="btn small" data-show>Show in passage</button>` : ""}</td></tr>`); const sb = $("[data-show]", tr); if (sb) sb.onclick = () => { IELTS.state.reviewData = e.attempt; go("reading-review", { id: e.attempt.id, q: e.n }); }; $("input", tr).onchange = ev => { if (ev.target.checked) settings.reviewed[e.key] = Date.now(); else delete settings.reviewed[e.key]; IELTS.saveSettings(); paintErrors(); }; tbl.appendChild(tr); });
       errlog.innerHTML = ""; errlog.appendChild(tbl);
     }
     showrev.onchange = paintErrors; paintErrors();

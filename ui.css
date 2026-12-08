@@ -322,3 +322,5 @@
 .shell .skills .transcript { background: #fff; border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); padding: 10px 14px; margin-top: 8px; } .shell .skills .transcript p { margin: 4px 0; }
 .shell .weakcard { border-color: var(--bl-teal); background: var(--bl-teal-soft); margin: 12px 0 4px; }
 .shell .skills .small { font-size: 13px; }
+
+.shell .rtable td.why { max-width: 420px; font-size: 13px; line-height: 1.45; } .shell .rtable td.why .btn { margin-top: 6px; }

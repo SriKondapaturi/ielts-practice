@@ -70,23 +70,23 @@
       <ul><li>Answer ${p.scope === "full" ? "<b>both</b> tasks" : "the task"}.</li>${p.scope === "full" ? "<li>Write at least 150 words for Task 1.</li><li>Write at least 250 words for Task 2.</li>" : p.scope === "T1" ? "<li>Write at least 150 words.</li>" : "<li>Write at least 250 words.</li>"}<li>Write your answers in the answer boxes. A word count is shown under each box.</li></ul>
       <h3>INFORMATION FOR CANDIDATES</h3>
       <ul>${p.scope === "full" ? "<li>Task 2 contributes twice as much as Task 1 to the Writing score.</li><li>You can move between the tasks at any time; the clock does not stop.</li>" : ""}<li>Your writing is locked when the time ends and is then marked against the four assessment criteria.</li><li>There is no spell-checker, as in the real test.</li></ul>
-      <div class="start"><button class="btn primary" id="start">Start test</button><button class="btn" id="back">Back</button></div></div></div>`);
+      <div class="start"><button class="btn primary" id="start">Start with the timer</button><button class="btn" id="startu">Start without a timer</button><button class="btn" id="back">Back</button></div><p class="muted" style="margin-top:8px">Without a timer you can take as long as you need; the clock only records how long you took and the marking notes that it was untimed. Use the timer when you want exam conditions.</p></div></div>`);
     if (IELTS.models) { const ks = IELTS.models.keysFor({ testId: t.id, scope: p.scope, customPrompt: t.id === "CUSTOM" ? t.task2.prompt : undefined }); if (ks.length) { const row = el(`<div class="opts modelrow"><b>Stuck?</b> <span class="muted">A Band 8 model answer is available: a single paragraph any time, the whole answer twice a day.</span></div>`); ks.forEach(([k, l]) => { const b = IELTS.models.button(k, {}, ks.length > 1 ? `Model answer · ${l}` : "See a Band 8 model answer"); if (b) row.appendChild(b); }); $(".start", box).before(row); } }
     const draft = IELTS.loadDraft("writing", t.id, p.scope);
     if (draft) { const n = Object.values(draft.texts || {}).reduce((s, x) => s + wordCount(x || ""), 0); const res = el(`<div class="opts" style="border-color:var(--accent)"><b>Unfinished attempt found</b> · ${n} words written · ${IELTS.fmtTime(Math.max(0, Math.round(draft.remaining)))} left on the clock <button class="btn primary small" id="resume">Resume</button> <button class="btn small" id="discard">Start again</button></div>`); $(".start", box).before(res); $("#resume", res).onclick = () => go("writing-exam", Object.assign({}, p, { resume: 1 })); $("#discard", res).onclick = () => { IELTS.clearDraft(); res.remove(); }; }
-    $("#start", box).onclick = () => { IELTS.clearDraft(); go("writing-exam", p); }; $("#back", box).onclick = () => go("writing");
+    $("#start", box).onclick = () => { IELTS.clearDraft(); go("writing-exam", Object.assign({}, p, { untimed: false })); }; $("#startu", box).onclick = () => { IELTS.clearDraft(); go("writing-exam", Object.assign({}, p, { untimed: true })); }; $("#back", box).onclick = () => go("writing");
     app.appendChild(box);
   });
 
   // ---------- exam ----------
   route("writing-exam", (app, p) => {
     const t = getTest(p); if (!t) return go("writing");
-    const scope = p.scope; const seconds = (scope === "T1" ? 20 : scope === "T2" ? 40 : 60) * 60;
+    const scope = p.scope; const untimed = !!p.untimed; const seconds = untimed ? IELTS.UNTIMED_SECONDS : (scope === "T1" ? 20 : scope === "T2" ? 40 : 60) * 60;
     const taskKeys = scope === "T1" ? ["task1"] : scope === "T2" ? ["task2"] : ["task1", "task2"];
     const draft = p.resume ? IELTS.loadDraft("writing", t.id, scope) : null;
     const texts = Object.assign({ task1: "", task2: "" }, draft ? draft.texts : {}); let curKey = (draft && draft.cur) || taskKeys[0]; let finished = false;
     let lastSave = 0; let timer = null; let inited = false;
-    function persist(force) { if (finished) return; const now = Date.now(); if (!force && now - lastSave < 4000) return; lastSave = now; if (inited) texts[curKey] = ta.value; IELTS.saveDraft({ module: "writing", testId: t.id, testTitle: t.title, scope, texts, cur: curKey, remaining: timer ? timer.remaining : seconds }); }
+    function persist(force) { if (finished) return; const now = Date.now(); if (!force && now - lastSave < 4000) return; lastSave = now; if (inited) texts[curKey] = ta.value; IELTS.saveDraft({ module: "writing", testId: t.id, testTitle: t.title, scope, untimed, texts, cur: curKey, remaining: timer ? timer.remaining : seconds }); }
     app.className = "exam writing";
     const tel = timerElement(); const finishBtn = el(`<button class="tbtn">Finish</button>`); const hideBtn = el(`<button class="tbtn">Hide</button>`);
     const plan = IELTS.activePlan && IELTS.activePlan(); const hasPlan = plan && (t.id === "CUSTOM" || plan.q === t.task2.prompt);
@@ -111,19 +111,19 @@
     function updateWc() { const n = wordCount(ta.value); wc.textContent = `Words: ${n}`; wc.style.color = n >= (curKey === "task1" ? 150 : 250) ? "var(--ok)" : ""; }
     ta.addEventListener("input", () => { updateWc(); persist(); });
     $$(".wtabs button", partbar).forEach(b => b.onclick = () => { showTask(b.dataset.k); persist(true); });
-    timer = new Timer(seconds, { onTick: r => { updateTimerEl(tel, r); if (r % 5 === 0) persist(true); }, onWarn: w => showTimeWarning(w), onEnd: () => { ta.disabled = true; toast("Time is up. Your writing has been locked and sent for marking."); finish(true); } });
+    timer = new Timer(seconds, { onTick: r => { if (untimed) IELTS.updateElapsedEl(tel, timer.remaining); else updateTimerEl(tel, r); if (r % 5 === 0) persist(true); }, onWarn: w => { if (!untimed) showTimeWarning(w); }, onEnd: () => { ta.disabled = true; toast("Time is up. Your writing has been locked and sent for marking."); finish(true); } });
     if (draft && draft.remaining != null) timer.remaining = Math.max(5, draft.remaining);
     timer.start(); guardLeave(true); state.examActive = "writing-exam"; state.cleanup = () => { timer.pause(); guardLeave(false); };
     finishBtn.onclick = async () => {
       texts[curKey] = ta.value;
       const short = taskKeys.filter(k => wordCount(texts[k]) < (k === "task1" ? 150 : 250));
-      const ok = await modal(`<h2>Finish and submit for marking?</h2>${short.length ? `<p><b>${short.map(k => k === "task1" ? "Task 1" : "Task 2").join(" and ")}</b> ${short.length > 1 ? "are" : "is"} under the minimum word count. Under-length answers are penalised.</p>` : ""}<p>Time remaining: ${fmtTime(timer.remaining)}.</p>`, [{ label: "Keep writing", value: false }, { label: "Submit", value: true, cls: "primary" }]);
+      const ok = await modal(`<h2>Finish and submit for marking?</h2>${short.length ? `<p><b>${short.map(k => k === "task1" ? "Task 1" : "Task 2").join(" and ")}</b> ${short.length > 1 ? "are" : "is"} under the minimum word count. Under-length answers are penalised.</p>` : ""}<p>${untimed ? "Time taken: " + fmtTime(Math.round(seconds - timer.remaining)) : "Time remaining: " + fmtTime(timer.remaining)}.</p>`, [{ label: "Keep writing", value: false }, { label: "Submit", value: true, cls: "primary" }]);
       if (ok) finish(false);
     };
     async function finish(auto) {
       if (finished) return; finished = true; timer.pause(); guardLeave(false); texts[curKey] = ta.value; IELTS.clearDraft(); state.examActive = null;
       const plan = IELTS.activePlan && IELTS.activePlan(); const planMatches = plan && (t.id === "CUSTOM" || plan.q === t.task2.prompt);
-      const attempt = { module: "writing", testId: t.id, testTitle: t.title, scope, texts: { ...texts }, timeUsed: Math.round(seconds - timer.remaining), auto: !!auto, band: null, criteria: null, customPrompt: t.id === "CUSTOM" ? t.task2.prompt : undefined, customType: t.id === "CUSTOM" ? t.task2.type : undefined, plan: planMatches ? { type: plan.type, fills: plan.fills } : undefined };
+      const attempt = { module: "writing", testId: t.id, testTitle: t.title, scope, texts: { ...texts }, timeUsed: Math.round(seconds - timer.remaining), untimed, auto: !!auto, band: null, criteria: null, customPrompt: t.id === "CUSTOM" ? t.task2.prompt : undefined, customType: t.id === "CUSTOM" ? t.task2.type : undefined, plan: planMatches ? { type: plan.type, fills: plan.fills } : undefined };
       if (planMatches) sessionStorage.removeItem("ielts_active_plan");
       await saveAttempt(attempt);
       go("writing-mark", { id: attempt.id });
@@ -137,12 +137,14 @@
     const list = drills()[p.kind] || []; if (!list.length) return go("writing");
     const item = p.item || list[Math.floor(Math.random() * list.length)];
     const minutes = p.kind === "intro" ? 8 : p.kind === "body" ? 10 : 6;
+    if (p.untimed == null) { app.appendChild(el(`<div class="instr"><div class="box"><h1>${esc({ intro: "Introduction drill", body: "Body paragraph drill", overview: "Overview drill" }[p.kind])}</h1><p>${minutes} minutes with the timer.</p></div></div>`)); IELTS.askTimer(minutes).then(u => { if (u === null) return go("writing"); go("writing-drill", Object.assign({}, p, { item, untimed: u })); }); return; }
+    const untimed = !!p.untimed;
     app.className = "exam writing";
     const tel = timerElement(); const finishBtn = el(`<button class="tbtn">Finish</button>`); const skip = el(`<button class="tbtn">Another prompt</button>`);
     const names = { intro: "Introduction drill", body: "Body paragraph drill", overview: "Overview drill" };
     app.appendChild(topbar({ title: names[p.kind], timerEl: tel, buttons: [skip, finishBtn, homeBtn()] }));
     skip.onclick = () => { state.params = { kind: p.kind }; IELTS.render(); };
-    const partbar = el(`<div class="partbar"><b>${names[p.kind]}</b><span class="muted">${minutes} minutes</span></div>`); app.appendChild(partbar);
+    const partbar = el(`<div class="partbar"><b>${names[p.kind]}</b><span class="muted">${untimed ? "no timer" : minutes + " minutes"}</span></div>`); app.appendChild(partbar);
     let taskHtml = "";
     if (p.kind === "intro") taskHtml = `<h3>Write the introduction only</h3><div class="prompt">${esc(item.prompt)}</div><div class="card" style="margin-top:14px;background:#fafafa"><b>Two sentences only</b><ol style="margin:6px 0 0 18px"><li>Paraphrase the question in your own words (change the words, keep the meaning).</li><li>State your opinion clearly, or say what the two sides are and which you support. For a problem/solution or two-part question, say what the essay covers in one sentence.</li></ol><p class="muted" style="margin-top:8px">No background sentence ("In today's world…"). No "This essay will discuss…". Target: 35–55 words.</p><details style="margin-top:8px"><summary class="muted">Old background statements for ${esc(item.topic)} (from your earlier notes; the new plan says to leave these out)</summary><ul>${item.background.map(b => `<li>${esc(b)}</li>`).join("")}</ul></details></div>`;
     else if (p.kind === "body") taskHtml = `<h3>Write one body paragraph</h3><div class="prompt">${esc(item.prompt)}</div><p style="margin-top:10px"><b>${esc(item.side)}</b></p><div class="card" style="margin-top:10px;background:#fafafa"><b>Structure</b>: topic sentence → explanation of why → example → link back. Target: 90–120 words.<p class="muted" style="margin-top:6px">Idea hint (optional): ${esc(item.ideaHint)}</p></div>`;
@@ -150,12 +152,12 @@
     const body = el(`<div class="body"><div class="task">${taskHtml}</div><div class="editor"><textarea spellcheck="false" placeholder="Type here."></textarea><div class="edbar"><span class="wc">Words: 0</span></div></div></div>`); app.appendChild(body);
     const ta = $("textarea", body), wc = $(".wc", body); ta.addEventListener("input", () => wc.textContent = `Words: ${wordCount(ta.value)}`);
     let finished = false;
-    const timer = new Timer(minutes * 60, { onTick: r => updateTimerEl(tel, r), onWarn: () => { }, onEnd: () => { ta.disabled = true; finish(true); } });
+    const timer = new Timer(untimed ? IELTS.UNTIMED_SECONDS : minutes * 60, { onTick: r => untimed ? IELTS.updateElapsedEl(tel, timer.remaining) : updateTimerEl(tel, r), onWarn: () => { }, onEnd: () => { ta.disabled = true; finish(true); } });
     timer.start(); state.cleanup = () => timer.pause();
     finishBtn.onclick = () => finish(false);
     async function finish(auto) {
       if (finished) return; finished = true; timer.pause();
-      const attempt = { module: "writing", scope: "drill-" + p.kind, testTitle: names[p.kind] + ": " + (item.topic || item.kind || ""), drill: { kind: p.kind, item }, texts: { drill: ta.value }, timeUsed: Math.round(minutes * 60 - timer.remaining), auto: !!auto, band: null, criteria: null };
+      const attempt = { module: "writing", scope: "drill-" + p.kind, testTitle: names[p.kind] + ": " + (item.topic || item.kind || ""), drill: { kind: p.kind, item }, texts: { drill: ta.value }, timeUsed: Math.round((untimed ? IELTS.UNTIMED_SECONDS : minutes * 60) - timer.remaining), untimed, auto: !!auto, band: null, criteria: null };
       await saveAttempt(attempt); go("writing-mark", { id: attempt.id });
     }
   });
@@ -164,6 +166,7 @@
   function buildPrompt(a) {
     const t = getTest({ testId: a.testId, customPrompt: a.customPrompt, customType: a.customType }) || tests().find(x => x.id === a.testId);
     let intro = `You are a senior IELTS Academic Writing examiner. Mark strictly and honestly against the official public band descriptors, calibrated so that a Band 8 answer would satisfy a real examiner. The candidate's target: Writing ${IELTS.TARGETS.writing} in every criterion. Do not inflate bands to be kind. Half bands are allowed for each criterion.\n\nThe method she is now following (from her IELTS Advantage study plan), which you should reinforce explicitly in the feedback:\n- Task 2 introduction = TWO sentences: paraphrase of the question, then a clear opinion or outline. A generic background sentence ("In today's world…", "Education plays a fundamental role…") or a "This essay will discuss/elucidate…" sentence costs marks: say so and show the two-sentence version.\n- Body paragraphs = topic sentence → explanation of why → example (→ link). Two fully developed ideas beat several thin ones.\n- Accurate simple vocabulary beats imprecise complex phrases. Memorised linkers and phrases ("To commence with", "To expound", "vividly substantiates", "To recapitulate", "in this contemporary epoch") used mechanically lower Lexical Resource at 7+: quote them and give the natural alternative.\n- Her known grammar patterns: missing or wrong articles, dangling modifiers, subject-verb agreement, repetition. Check for each and quote instances.\n- Task 1 must have an overview paragraph (main features, no data) after a one-sentence paraphrased introduction, then detail paragraphs with figures.\n\nRules: under-length answers (fewer than 150/250 words) lose marks in Task Achievement/Response. Off-topic or partially addressed prompts cap TA/TR at 5. Quote her actual words in corrections. Be specific, not generic.\n\n`;
+    if (a.untimed) intro += ` NOTE: this piece was written in learning mode with no time limit (she took ${IELTS.fmtTime(a.timeUsed || 0)}); mark it to the same standard, and if the time taken is well over the exam allowance, say so in the priority line.`;
     const tasks = [];
     if (a.scope === "full" || a.scope === "T1") tasks.push({ n: 1, key: "task1", task: t.task1, text: a.texts.task1 });
     if (a.scope === "full" || a.scope === "T2") tasks.push({ n: 2, key: "task2", task: t.task2, text: a.texts.task2 });
@@ -220,7 +223,7 @@
     app.appendChild(topbar({ title: "Writing marking", buttons: [homeBtn()] }));
     const wrap = el(`<div class="results"><div class="breadcrumb"><a href="#home">Home</a> › <a href="#writing">Writing</a> › Marking</div>
       <h1>${esc(a.testTitle || "")}</h1>
-      <div class="row" style="margin-bottom:14px"><span class="tag">${esc(a.scope)}</span><span class="tag">Time used ${fmtTime(a.timeUsed || 0)}</span>${a.auto ? '<span class="tag">Auto-submitted</span>' : ""}</div>
+      <div class="row" style="margin-bottom:14px"><span class="tag">${esc(a.scope)}</span><span class="tag">${a.untimed ? "No timer · took " : "Time used "}${fmtTime(a.timeUsed || 0)}</span>${a.auto ? '<span class="tag">Auto-submitted</span>' : ""}</div>
       <div id="essays"></div>
       <div id="markarea" class="marking"><p class="status">Preparing marking…</p></div>
       <div class="row" id="modelrow" style="margin-top:12px"></div>

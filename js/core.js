@@ -257,6 +257,14 @@ const sb = (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) ? window.
   }
   applyDisplay();
   function updateTimerEl(tel, r) { tel.textContent = fmtTime(r) + " left"; tel.classList.toggle("warn", r <= 600 && r > 300); tel.classList.toggle("crit", r <= 300); }
+  const UNTIMED_SECONDS = 24 * 3600;
+  function updateElapsedEl(tel, remaining) { tel.textContent = "No timer · " + fmtTime(Math.round(UNTIMED_SECONDS - remaining)); tel.classList.remove("warn", "crit"); }
+  // Writing is a learning stage for her: ask before every piece of writing whether the clock should run.
+  async function askTimer(minutes) {
+    const last = sessionStorage.getItem("ielts_timer_pref");
+    const v = await modal(`<h2>Timer on or off?</h2><p>With the timer you get ${minutes} minutes, the 10- and 5-minute warnings, and the answer locks at zero, as in the exam. Without it you can take as long as you need; the clock only counts how long you took, and the marking notes that it was untimed.</p>`, [{ label: "No timer: learning mode", value: "off", cls: last === "off" ? "primary" : "" }, { label: `Timer on: ${minutes} minutes`, value: "on", cls: last === "on" || !last ? "primary" : "" }]);
+    if (v === null || v === false) return null; sessionStorage.setItem("ielts_timer_pref", v); return v === "off";
+  }
 
   // ---------- Drafts: a running test is saved locally so a refresh, Back or a dropped tab can resume it ----------
   const DRAFT_KEY = "ielts_draft";
@@ -301,5 +309,5 @@ const sb = (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) ? window.
   // leave-guard
   function guardLeave(active) { window.onbeforeunload = active ? (e => { e.preventDefault(); e.returnValue = ""; }) : null; }
 
-  return { EXAM_DATE, TARGETS, DEFAULT_TARGETS, targetsText, overallTarget, CANDIDATE, auth, backendMode, get syncState() { return syncState; }, get userId() { return userId; }, $, $$, esc, el, toast, modal, copyText, fmtTime, fmtDate, uid, roman, wordCount, settings, saveSettings, saveAttempt, deleteAttempt, getAttempts, dbReady, getSample, bandFor, indicativeBand, norm, isCorrect, Timer, showTimeWarning, beep, topbar, timerElement, updateTimerEl, displayButton, applyDisplay, diffTag, route, go, render, state, guardLeave, saveDraft, loadDraft, clearDraft, draftSummary };
+  return { EXAM_DATE, TARGETS, DEFAULT_TARGETS, targetsText, overallTarget, CANDIDATE, auth, backendMode, get syncState() { return syncState; }, get userId() { return userId; }, $, $$, esc, el, toast, modal, copyText, fmtTime, fmtDate, uid, roman, wordCount, settings, saveSettings, saveAttempt, deleteAttempt, getAttempts, dbReady, getSample, bandFor, indicativeBand, norm, isCorrect, Timer, showTimeWarning, beep, topbar, timerElement, updateTimerEl, displayButton, applyDisplay, diffTag, updateElapsedEl, askTimer, UNTIMED_SECONDS, route, go, render, state, guardLeave, saveDraft, loadDraft, clearDraft, draftSummary };
 })();

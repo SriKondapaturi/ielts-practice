@@ -11,7 +11,7 @@
     const M = WB().method, W = WB().words;
     if (tab === "method") return `
       <div class="card"><h3>The four paragraphs</h3><p class="muted">Every Task 1 question uses the same four paragraphs and the same five steps, whatever the chart shows.</p>
-        <div class="t1paras">${M.paragraphs.map(([n, len, d], i) => `<div class="para-row"><div class="pname p${i}">${esc(n)}<small>${esc(len)}</small></div><div class="pdesc">${esc(d)}</div></div>`).join("")}</div>
+        <div class="t1paras">${M.paragraphs.map(([n, len, d], i) => `<div class="para-row"><div class="pname p${i}">${IELTS.paraIcon(n)}${esc(n)}<small>${esc(len)}</small></div><div class="pdesc">${esc(d)}</div></div>`).join("")}</div>
         <p class="muted">${esc(M.paragraphsNote)}</p></div>
       <div class="card"><h3>The 5 steps</h3><ol class="method">${M.steps.map(s => `<li><b>${esc(s)}</b></li>`).join("")}</ol><p class="muted">Practice 1 walks through all five, one screen at a time.</p></div>
       <div class="card"><h3>Your 20 minutes</h3><div class="minutes">${M.minutes.map(([m, t], i) => `<div class="m${i}"><b>${esc(m)}</b><span>${esc(t)}</span></div>`).join("")}</div><p class="muted">${esc(M.minutesNote)}</p></div>
@@ -73,7 +73,7 @@
     const written = IELTS.getAttempts("writing").filter(a => a.testId === pr.id);
     if (step === "model" || String(step) === "model") {
       const ok = written.length || Object.keys(st).some(k => /^s\d/.test(k));
-      pane.innerHTML = ok ? `<div class="card"><h3>Model answer <span class="muted">${pr.model.words} words</span></h3><p class="muted">Every model answer has four paragraphs and 150–200 words. This is a possible answer, so your wording can be different: check that you found the same main features and followed the method.</p>${pr.model.paras.map((pg, i) => `<div class="para-row"><div class="pname p${i}">${esc(pg.label)}</div><div class="ptext">${esc(pg.text)}</div></div>`).join("")}
+      pane.innerHTML = ok ? `<div class="card"><h3>Model answer <span class="muted">${pr.model.words} words</span></h3><p class="muted">Every model answer has four paragraphs and 150–200 words. This is a possible answer, so your wording can be different: check that you found the same main features and followed the method.</p>${pr.model.paras.map((pg, i) => `<div class="para-row"><div class="pname p${i}">${IELTS.paraIcon(pg.label)}${esc(pg.label)}</div><div class="ptext">${esc(pg.text)}</div></div>`).join("")}
         ${written.length ? `<h3 style="margin-top:18px">Your latest answer <span class="muted">${IELTS.wordCount(written[written.length - 1].texts.task1 || "")} words${written[written.length - 1].band ? " · Band " + written[written.length - 1].band : ""}</span></h3><div class="essay-view">${esc(written[written.length - 1].texts.task1 || "")}</div><div class="row" style="margin-top:8px"><button class="btn" id="open">Open the marking</button></div>` : ""}
         <div class="row" style="margin-top:12px"><button class="btn" id="copy">Copy model answer</button></div></div>`
         : `<div class="card"><h3>Do the steps first</h3><p>The model answer unlocks after you have done at least one step or written the answer. The workbook's own rule: do the task, then check your work.</p><button class="btn primary" id="go0">Start step 1</button></div>`;

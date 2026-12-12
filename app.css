@@ -321,3 +321,7 @@ html.cs-wb .exam .dragopt:hover, html.cs-yb .exam .dragopt:hover { background: #
 .exam .passage p.ev { background: #fff8d6; outline: 2px solid #f2d35b; border-radius: 4px; padding: 4px 6px; }
 .exam .pane.right .q.ev { background: #fff8d6; border-radius: 6px; outline: 2px solid #f2d35b; }
 .exam .pane.right .q .showev { margin-left: auto; align-self: flex-start; font-size: 12px; padding: 3px 8px; white-space: nowrap; }
+
+.figure .t1-two { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; } .figure .t1-two > div { flex: 0 1 auto; min-width: 0; } .figure .t1-two svg { width: auto; max-width: 100%; height: 330px; }
+
+.instr .modelrow { margin: 12px 0; }

@@ -82,7 +82,7 @@
     ["two-part", "Fewer young people are choosing to learn traditional crafts and skills. Why is this happening? Is this a positive or negative development?"],
     ["two-part", "People are buying more goods than they need. What are the reasons for this? What effects does it have on society?"]
   ];
-  IELTS.STRUCTURES = STRUCTURES;
+  IELTS.STRUCTURES = STRUCTURES; IELTS.PLAN_PROMPTS = PLAN_PROMPTS;
   IELTS.structureFor = type => STRUCTURES[type] || STRUCTURES.opinion;
   IELTS.structureSummary = type => { const s = IELTS.structureFor(type); return s.paragraphs.map(p => p.name + ": " + p.slots.map(x => x[1]).join("; ")).join(" | "); };
 
@@ -126,8 +126,10 @@
         <h3 style="margin-top:16px">2. Fill the structure</h3>${paragraphsHtml(saved.fills || {}, true)}
         <div class="row" style="margin-top:14px"><button class="btn primary" id="write">Write this essay (40 min, timed)</button><button class="btn" id="copy">Copy the plan</button><button class="btn" id="clear">Clear</button><span class="muted" id="st"></span></div>`;
       const src = $("#src", pane), q = $("#q", pane);
+      const mrow = el(`<div class="row" style="margin-top:8px"></div>`); q.after(mrow);
+      const paintModel = () => { mrow.innerHTML = ""; if (!IELTS.models) return; const v = src.value; const key = v.startsWith("t:") ? v.slice(2) + ":T2" : v.startsWith("b:") ? "PLAN:" + (IELTS.PLAN_PROMPTS.findIndex(x => x[1] === bank[+v.slice(2)])) : null; const b = key && IELTS.models.button(key, {}, "See a Band 8 model answer for this question"); if (b) mrow.appendChild(b); };
       const setQ = () => { const v = src.value; if (v.startsWith("t:")) q.value = tests.find(t => t.id === v.slice(2)).task2.prompt; else if (v.startsWith("b:")) q.value = bank[+v.slice(2)]; };
-      if (!saved.q) setQ(); src.onchange = setQ;
+      if (!saved.q) setQ(); src.onchange = () => { setQ(); paintModel(); }; paintModel();
       const collect = () => { const fills = {}; $$("textarea[data-slot]", pane).forEach(t => fills[t.dataset.slot] = t.value); const o = { type, q: q.value, fills, src: src.value, savedAt: Date.now() }; localStorage.setItem("ielts_plan_" + type, JSON.stringify(o)); return o; };
       pane.addEventListener("input", () => { collect(); $("#st", pane).textContent = "Saved"; });
       $("#clear", pane).onclick = () => { localStorage.removeItem("ielts_plan_" + type); go("writing-structures", { type, tab }); };

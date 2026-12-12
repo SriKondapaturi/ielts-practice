@@ -524,4 +524,5 @@
     { q: "Raising fuel prices is the best way to solve environmental problems.", for: "discourages fossil fuel use; pushes public transport and renewables", against: "hurts low-income families; need multi-faceted solutions and regulation" },
     { q: "More people are working from home. Positive or negative?", for: "no commute, flexibility, lower costs, job satisfaction", against: "blurred boundaries, isolation, weaker collaboration; hybrid model" }
   ];
+  window.T1 = { lineGraph, barChart, pieChart, box, arrow, arrowDef, F };
 })();

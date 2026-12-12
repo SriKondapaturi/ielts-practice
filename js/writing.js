@@ -4,6 +4,7 @@
   const tests = () => window.WRITING_TESTS || [];
   // A planned essay from the Structures page can use a question that is not in a test ("CUSTOM"); the question travels in the params / attempt
   function getTest(p) {
+    if (p && /^WB\d+$/.test(p.testId || "") && window.TASK1_WORKBOOK) { const pr = window.TASK1_WORKBOOK.practices.find(x => x.id === p.testId); if (pr) return { id: pr.id, title: `Workbook practice ${pr.n} · ${pr.title}`, task1: { kind: pr.kind, prompt: pr.prompt, svg: pr.svg, tableHtml: pr.tableHtml, keyFeatures: pr.keyFeatures, model: pr.model }, task2: null }; }
     if (p && p.testId === "CUSTOM") { const plan = IELTS.activePlan && IELTS.activePlan(); const prompt = p.prompt || (plan && plan.q) || p.customPrompt; const type = p.type || (plan && plan.type) || p.customType || "opinion"; if (!prompt) return null; return { id: "CUSTOM", title: "Planned essay", task1: null, task2: { topic: "Planned essay", type, prompt, ideas: [] } }; }
     return tests().find(x => x.id === (p && p.testId));
   }
@@ -18,12 +19,16 @@
     const wrap = el(`<div class="home"><div class="breadcrumb"><a href="#home">Home</a> › Writing</div>
       <h1>Academic Writing</h1>
       <p class="muted">Task 1 (a report on a chart, table, map or process, at least 150 words, about 20 minutes) and Task 2 (an essay, at least 250 words, about 40 minutes). 60 minutes in total, one clock, no extra time. Task 2 counts twice as much as Task 1.</p>
+      <div class="section"><h2>Learn</h2><div class="testlist" id="learn"></div></div>
       <div class="section"><h2>Structures</h2><p class="muted">The five Task 2 essay types from your IELTS Advantage guide: blank structure, worked example, flowchart, checklist, and a planner that fills the structure before you write.</p><div class="testlist" id="structs"></div></div>
       <div class="section"><h2>Full tests (60 minutes)</h2><div class="testlist" id="full"></div></div>
       <div class="section"><h2>Single task</h2><div class="testlist" id="single"></div></div>
       <div class="section"><h2>Quick drills</h2><p class="muted">Short, focused practice marked against the same criteria. Introductions follow the two-sentence method from your study plan.</p><div class="testlist" id="drills"></div></div>
       <div class="section"><h2>Idea bank</h2><p class="muted">Your own topic notes, condensed, for planning body paragraphs.</p><button class="btn" id="ideas">Open idea bank</button></div>
     </div>`);
+    [["task1", "Task 1 workbook", "The IELTS Advantage method for charts, tables, processes and maps: 8 guided practices with model answers, the 20-word list, the 6 band-killers.", "Open workbook"], ["my-writing", "My writing", "Every essay you have written with its bands, corrections and the Band 8 rewrite, kept for good. Paste feedback from Claude chat here too.", "Open library"], ["vocab", "Daily words", "Ten new words a day with meaning, example and collocations, and a recap drill of the words from earlier days.", "Today's words"]].forEach(([r, n, d, b]) => {
+      const c = el(`<div class="t"><b>${n}</b><div class="meta">${d}</div><button class="btn primary">${b}</button></div>`); $("button", c).onclick = () => go(r); $("#learn", wrap).appendChild(c);
+    });
     [["opinion", "Opinion", "Agree or disagree; one clear side, two reasons."], ["discussion", "Discuss both views", "Both sides, each with an example; your view in intro and conclusion."], ["advantages", "Advantages and disadvantages", "Two of each; outweigh if asked."], ["problem-solution", "Problem and solution", "Two problems, two matching solutions."], ["two-part", "Two-part question", "Answer both questions, one per paragraph."]].forEach(([k, n, d]) => {
       const c = el(`<div class="t"><b>${n}</b><div class="meta">${d}</div><button class="btn primary">Structure and example</button><button class="btn">Plan an essay</button></div>`);
       $$("button", c)[0].onclick = () => go("writing-structures", { type: k, tab: "structure" }); $$("button", c)[1].onclick = () => go("writing-structures", { type: k, tab: "plan" }); $("#structs", wrap).appendChild(c);
@@ -66,6 +71,7 @@
       <h3>INFORMATION FOR CANDIDATES</h3>
       <ul>${p.scope === "full" ? "<li>Task 2 contributes twice as much as Task 1 to the Writing score.</li><li>You can move between the tasks at any time; the clock does not stop.</li>" : ""}<li>Your writing is locked when the time ends and is then marked against the four assessment criteria.</li><li>There is no spell-checker, as in the real test.</li></ul>
       <div class="start"><button class="btn primary" id="start">Start test</button><button class="btn" id="back">Back</button></div></div></div>`);
+    if (IELTS.models) { const ks = IELTS.models.keysFor({ testId: t.id, scope: p.scope, customPrompt: t.id === "CUSTOM" ? t.task2.prompt : undefined }); if (ks.length) { const row = el(`<div class="opts modelrow"><b>Stuck?</b> <span class="muted">A Band 8 model answer is available: a single paragraph any time, the whole answer twice a day.</span></div>`); ks.forEach(([k, l]) => { const b = IELTS.models.button(k, {}, ks.length > 1 ? `Model answer · ${l}` : "See a Band 8 model answer"); if (b) row.appendChild(b); }); $(".start", box).before(row); } }
     const draft = IELTS.loadDraft("writing", t.id, p.scope);
     if (draft) { const n = Object.values(draft.texts || {}).reduce((s, x) => s + wordCount(x || ""), 0); const res = el(`<div class="opts" style="border-color:var(--accent)"><b>Unfinished attempt found</b> · ${n} words written · ${IELTS.fmtTime(Math.max(0, Math.round(draft.remaining)))} left on the clock <button class="btn primary small" id="resume">Resume</button> <button class="btn small" id="discard">Start again</button></div>`); $(".start", box).before(res); $("#resume", res).onclick = () => go("writing-exam", Object.assign({}, p, { resume: 1 })); $("#discard", res).onclick = () => { IELTS.clearDraft(); res.remove(); }; }
     $("#start", box).onclick = () => { IELTS.clearDraft(); go("writing-exam", p); }; $("#back", box).onclick = () => go("writing");
@@ -170,7 +176,7 @@
     }
     tasks.forEach(tk => {
       body += `=== WRITING TASK ${tk.n} ===\nPROMPT:\n${tk.task.prompt}\n`;
-      if (tk.n === 1) body += `FIGURE TYPE: ${tk.task.kind}. KEY FEATURES an examiner expects to see covered (candidate could not see this list):\n- ${tk.task.keyFeatures.join("\n- ")}\n${tk.task.tableHtml ? "DATA TABLE (HTML): " + tk.task.tableHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") + "\n" : ""}`;
+      if (tk.n === 1) body += `FIGURE TYPE: ${tk.task.kind}. KEY FEATURES an examiner expects to see covered (candidate could not see this list):\n- ${tk.task.keyFeatures.join("\n- ")}\n${tk.task.tableHtml ? "DATA TABLE (HTML): " + tk.task.tableHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") + "\n" : ""}${tk.task.model ? "MODEL ANSWER from her IELTS Advantage workbook (examiner reference only; do not expect her wording to match):\n" + tk.task.model.paras.map(x => x.text).join("\n\n") + "\n" : ""}`;
       else { body += `ESSAY TYPE: ${tk.task.type}. Relevant ideas (examiner reference, not required): ${(tk.task.ideas || []).join(" | ") || "none supplied"}\n`; body += `EXPECTED STRUCTURE for this essay type (from her IELTS Advantage structures guide; check she followed it and say precisely where she did not): ${IELTS.structureSummary ? IELTS.structureSummary(tk.task.type) : ""}\n`; if (a.plan && a.plan.fills) body += `HER PLAN written before the essay (compare: did the essay deliver the plan?):\n${Object.entries(a.plan.fills).filter(([k, v]) => v).map(([k, v]) => "- " + k + ": " + v).join("\n")}\n`; }
       body += `\nCANDIDATE'S ANSWER (${wordCount(tk.text)} words):\n"""\n${tk.text || "(no answer written)"}\n"""\n\n`;
     });
@@ -217,9 +223,11 @@
       <div class="row" style="margin-bottom:14px"><span class="tag">${esc(a.scope)}</span><span class="tag">Time used ${fmtTime(a.timeUsed || 0)}</span>${a.auto ? '<span class="tag">Auto-submitted</span>' : ""}</div>
       <div id="essays"></div>
       <div id="markarea" class="marking"><p class="status">Preparing marking…</p></div>
+      <div class="row" id="modelrow" style="margin-top:12px"></div>
       <div class="row" style="margin-top:16px"><button class="btn" id="copyprompt">Copy marking prompt for Claude chat</button><button class="btn" id="manual">Enter bands manually</button><a class="btn" href="#progress">Progress</a><button class="btn" id="again">Try again</button></div>
     </div>`);
     const essays = $("#essays", wrap);
+    if (IELTS.models) IELTS.models.keysFor(a).forEach(([k, l]) => { const b = IELTS.models.button(k, { attempt: a.id }, `Compare with a Band 8 model · ${l}`); if (b) $("#modelrow", wrap).appendChild(b); });
     Object.entries(a.texts).forEach(([k, v]) => essays.appendChild(el(`<details style="margin-bottom:10px" ${a.drill ? "open" : ""}><summary><b>${k === "task1" ? "Task 1" : k === "task2" ? "Task 2" : "Your text"}</b> · ${wordCount(v)} words</summary><div class="essay-view">${esc(v || "(empty)")}</div></details>`)));
     const area = $("#markarea", wrap);
     $("#again", wrap).onclick = () => a.drill ? go("writing-drill", { kind: a.drill.kind }) : go("writing-instr", { testId: a.testId, scope: a.scope });
@@ -258,4 +266,5 @@
       }
     })();
   });
+  IELTS.writingMark = { renderMarking, parseJson, storeResult, buildPrompt, getTest };
 })();

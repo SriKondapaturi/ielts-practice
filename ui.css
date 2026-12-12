@@ -324,3 +324,40 @@
 .shell .skills .small { font-size: 13px; }
 
 .shell .rtable td.why { max-width: 420px; font-size: 13px; line-height: 1.45; } .shell .rtable td.why .btn { margin-top: 6px; }
+
+/* Task 1 workbook */
+.shell .task1wb .t1paras .para-row .pname small { display: block; font-weight: 500; font-size: 11px; opacity: .8; }
+.shell .task1wb .pdesc, .shell .task1wb .ptext { padding: 10px 14px; line-height: 1.55; }
+.shell .task1wb .minutes { display: flex; gap: 6px; margin: 8px 0; } .shell .task1wb .minutes > div { padding: 12px 14px; border-radius: var(--bl-radius-sm); color: #fff; display: flex; flex-direction: column; } .shell .task1wb .minutes b { font-size: 18px; }
+.shell .task1wb .minutes .m0 { background: #14213D; flex: 5; } .shell .task1wb .minutes .m1 { background: var(--bl-teal); flex: 12; } .shell .task1wb .minutes .m2 { background: #E09F3E; flex: 3; color: #14213D; }
+.shell .task1wb .killers { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; } .shell .task1wb .killers > div { border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); padding: 10px 12px; background: #fff; } .shell .task1wb .killers b { display: block; margin-bottom: 4px; color: #B42318; } .shell .task1wb .killers span { font-size: 13.5px; color: var(--bl-ink-3); }
+.shell .task1wb .wtable { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; } .shell .task1wb .wtable th, .shell .task1wb .wtable td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--bl-hair); vertical-align: top; } .shell .task1wb .wtable td.k { font-weight: 600; white-space: nowrap; }
+.shell .task1wb .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; } @media (max-width: 700px) { .shell .task1wb .twocol { grid-template-columns: 1fr; } }
+.shell .task1wb ul.plain { padding-left: 18px; margin: 6px 0; } .shell .task1wb ul.plain li { margin: 4px 0; }
+.shell .task1wb .qcard .qhead { font-weight: 700; margin-bottom: 6px; } .shell .task1wb .qcard .prompt { background: #fff; border: 1px solid var(--bl-ink); padding: 10px 12px; font-weight: 600; white-space: pre-wrap; }
+.shell .task1wb .qcard .figure { margin-top: 10px; } .shell .task1wb .qcard .figure svg { max-width: 720px; width: 100%; height: auto; } .shell .task1wb .qcard .figure table { font-size: 14px; }
+.shell .task1wb .stepnav { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 10px; } .shell .task1wb .stepnav button { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--bl-hair); background: #fff; cursor: pointer; color: var(--bl-ink); }
+.shell .task1wb .stepnav button.done { border-color: #2E8B57; color: #2E8B57; } .shell .task1wb .stepnav button.on { background: var(--bl-teal); border-color: var(--bl-teal); color: #fff; }
+.shell .task1wb .fields { display: grid; gap: 10px; } .shell .task1wb .fld { display: grid; gap: 4px; } .shell .task1wb .fld span { font-weight: 600; font-size: 14px; } .shell .task1wb .fld input, .shell .task1wb .fld textarea { font: inherit; font-size: 15px; padding: 9px 11px; border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); width: 100%; box-sizing: border-box; }
+.shell .task1wb .akey { padding: 8px 12px; border-left: 3px solid var(--bl-teal); background: var(--bl-teal-soft); margin: 6px 0; border-radius: 0 var(--bl-radius-sm) var(--bl-radius-sm) 0; } .shell .task1wb .akey b { display: block; font-size: 12.5px; color: var(--bl-ink-3); margin-bottom: 2px; }
+
+/* model answers */
+.modal .modelopts { display: grid; gap: 8px; margin-top: 10px; } .modal .modelopts .btn { justify-content: flex-start; text-align: left; white-space: normal; }
+.shell .modelpage .ptext { padding: 10px 14px; } .shell .modelpage .mtext { font-size: 15.5px; line-height: 1.6; } .shell .modelpage .mnote { margin-top: 8px; font-size: 13px; color: var(--bl-ink-3); line-height: 1.45; border-top: 1px dashed var(--bl-hair); padding-top: 6px; } .shell .modelpage .steal { margin-top: 4px; }
+.shell .library .entry .ehead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .shell .library .eband .big { font-size: 28px; font-weight: 700; color: var(--bl-teal); text-align: center; line-height: 1; }
+.shell .library .prompt-line { font-size: 13px; margin-bottom: 8px; } .shell .library details { margin: 6px 0; } .shell .library summary { cursor: pointer; font-weight: 600; } .shell .library textarea.paste { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 8px; border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); }
+.shell .library .essay-view { white-space: pre-wrap; background: #fff; border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); padding: 10px 12px; margin-top: 6px; line-height: 1.55; }
+.exam .instr .modelrow .btn, .instr .modelrow .btn { margin-top: 8px; margin-right: 6px; }
+/* daily words */
+.shell .vocab .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-top: 10px; }
+.shell .vocab .vcard { background: #fff; border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); padding: 12px 14px; }
+.shell .vocab .vhead { display: flex; align-items: center; gap: 8px; } .shell .vocab .vhead b { font-size: 18px; } .shell .vocab .vhead .tag { margin-left: auto; }
+.shell .vocab .vmean { margin: 6px 0 4px; } .shell .vocab .vex { color: var(--bl-ink-3); font-style: italic; line-height: 1.45; }
+.shell .vocab .vrow { display: flex; flex-direction: column; gap: 2px; font-size: 13px; margin-top: 8px; } .shell .vocab .vtrap { font-size: 13px; margin-top: 6px; padding: 6px 8px; background: #FFF4E5; border-radius: 6px; color: #7A4A00; }
+.shell .vocab .vlist { margin-top: 8px; } .shell .vocab .vline { padding: 5px 0; border-bottom: 1px solid var(--bl-hair); font-size: 14px; }
+.shell .vocab .drill-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--bl-ink-3); margin-bottom: 10px; }
+.shell .vocab .feedback { margin-top: 12px; padding: 12px; border-radius: var(--bl-radius-sm); border: 1px solid var(--bl-hair); background: #fff; } .shell .vocab .feedback.ok { border-left: 4px solid #2E8B57; } .shell .vocab .feedback.bad { border-left: 4px solid #C0392B; } .shell .vocab .verdict { font-weight: 600; margin-bottom: 8px; }
+.shell .vocab .done { text-align: center; padding: 10px 0; } .shell .vocab .done .big { font-size: 40px; font-weight: 700; color: var(--bl-teal); } .shell .vocab .done ul { text-align: left; }
+.shell .vocab .fields { display: grid; gap: 8px; } .shell .vocab .fld { display: grid; gap: 3px; font-size: 13px; } .shell .vocab .fld input { font: inherit; padding: 7px 9px; border: 1px solid var(--bl-hair); border-radius: 6px; }
+
+.shell .today .coachrow { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--bl-hair); display: flex; flex-direction: column; gap: 8px; font-size: 13px; }

@@ -48,6 +48,12 @@ window.IELTS = (function () {
   try { Object.assign(settings, JSON.parse(localStorage.getItem(SET_KEY) || "{}")); } catch (e) { }
   function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (e) { } (async () => { try { await dbReady; if (sb && userId) await sb.from("settings").upsert({ user_id: userId, data: JSON.parse(JSON.stringify(settings)) }); else if (db && userId) await userCol().doc("settings").set({ kind: "settings", settings: JSON.parse(JSON.stringify(settings)) }); } catch (e) { } })(); }
   function persistLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(attempts)); } catch (e) { } }
+  function clearLocalData() {
+    attempts = []; try { localStorage.removeItem(LS_KEY); } catch (e) { }
+    const keep = { realisticPauses: settings.realisticPauses, ttsRate: settings.ttsRate, autoNext: settings.autoNext, allVoices: settings.allVoices, display: settings.display };
+    Object.keys(settings).forEach(k => delete settings[k]); Object.assign(settings, { realisticPauses: true, ttsRate: 0.95, name: CANDIDATE, autoNext: true }, keep); saveSettingsLocal();
+    try { Object.keys(localStorage).filter(k => k === "ielts_skills" || k === "ielts_draft" || k.startsWith("ielts_plan_")).forEach(k => localStorage.removeItem(k)); sessionStorage.removeItem("ielts_active_plan"); } catch (e) { }
+  }
 
   // ---------- Backend: Supabase (self-hosted) or claude.ai artifact capabilities ----------
   const cfg = window.APP_CONFIG || {};
@@ -69,6 +75,11 @@ const sb = (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) ? window.
         const { data: { session } } = await withTimeout(sb.auth.getSession(), 6000, "auth timeout");
         if (!session) { syncState = "signed-out"; document.dispatchEvent(new CustomEvent("attempts-changed")); return; }
         authUser = session.user; userId = session.user.id; sessionStorage.removeItem("ielts_signin_reload");
+        // Local data belongs to one account. If a different account used this browser last, drop its local copy
+        // before merging, so one person's attempts never get uploaded into another person's account.
+        const owner = localStorage.getItem("ielts_owner");
+        if (owner && owner !== userId) { clearLocalData(); }
+        localStorage.setItem("ielts_owner", userId);
         const { data: rows, error } = await withTimeout(sb.from("attempts").select("data").eq("user_id", userId), 10000, "load timeout");
         if (error) throw error;
         const remoteIds = mergeRemote((rows || []).map(r => r.data));
@@ -129,7 +140,7 @@ const sb = (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) ? window.
     async signInWithPassword(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; },
     async signUp(email, password, name) { const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: { name: name || "" } } }); if (error) throw error; return data; },
     async signInWithGoogle() { const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }); if (error) throw error; },
-    async signOut() { await sb.auth.signOut(); }
+    async signOut() { try { await sb.auth.signOut(); } catch (e) { } clearLocalData(); try { localStorage.removeItem("ielts_owner"); } catch (e) { } location.hash = "home"; location.reload(); }
   };
 
   // ---------- Marking: Supabase Edge Function or claude.ai sample capability ----------

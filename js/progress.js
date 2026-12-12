@@ -95,6 +95,9 @@
     const list = $("#list", wrap);
     if (!all.length) list.innerHTML = '<p class="muted">Nothing yet. Completed tests appear here automatically.</p>';
     else {
+      const tools = el(`<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn small danger" id="delall">Delete all attempts in this account</button></div>`);
+      $("#delall", tools).onclick = async () => { if (await modal(`<h2>Delete all ${all.length} attempts?</h2><p>This removes every attempt from this account (and this browser). It cannot be undone. Use it if another person's practice ended up here.</p>`, [{ label: "Cancel", value: false }, { label: "Delete everything", value: true, cls: "danger" }])) { for (const a of all) await deleteAttempt(a.id); IELTS.render(); } };
+      list.appendChild(tools);
       const tbl = el(`<table class="rtable"><tr><th>Date</th><th>Module</th><th>Test</th><th>Score</th><th>Band</th><th></th></tr></table>`);
       all.slice().reverse().forEach(a => {
         const tr = el(`<tr><td>${fmtDate(a.date)}</td><td>${esc(a.module)}</td><td>${esc(a.testTitle || "")}${a.scope && a.scope !== "full" ? ` <span class="tag">${esc(a.scope)}</span>` : ""}</td><td>${a.raw != null ? `${a.raw}/${a.total}` : a.criteria ? Object.entries(a.criteria).filter(([k, v]) => v > 0).map(([k, v]) => `${k} ${v}`).join(" · ") : "—"}</td><td><b>${a.band != null ? a.band : "unmarked"}</b></td><td><button class="btn small" data-open>Open</button> <button class="btn small danger" data-del>Delete</button></td></tr>`);

@@ -364,3 +364,21 @@
 
 .shell .pname .pico { width: 30px; height: 30px; display: block; margin: 0 auto 6px; opacity: .95; }
 @media (max-width: 700px) { .shell .para-row .pname { flex-direction: row; gap: 8px; } .shell .pname .pico { width: 22px; height: 22px; margin: 0; } }
+
+/* how to answer */
+.shell .methods .t.done { border-color: #2E8B57; } .shell .methods .tag.ok { background: #E7F5EC; color: #1F6B3A; }
+.shell .methodpage .lead { font-size: 17px; max-width: 72ch; }
+.shell .methodpage .instrline { font-weight: 700; font-family: Arial, sans-serif; border: 1px solid var(--bl-ink); padding: 8px 12px; background: #fff; margin-bottom: 8px; }
+.shell .methodpage ol.method.big li { margin-bottom: 12px; } .shell .methodpage ol.method.big li b { font-size: 15.5px; } .shell .methodpage ol.method.big li div { color: var(--bl-ink-2, #333); margin-top: 2px; line-height: 1.5; }
+.shell .methodpage .example .qbox { white-space: pre-wrap; color: var(--bl-ink); font-weight: 500; background: #fff; border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); padding: 10px 12px; margin: 8px 0; font-family: Arial, sans-serif; }
+.shell .methodpage .example .walk summary { cursor: pointer; font-weight: 600; } .shell .methodpage .example .answer { margin: 8px 0 4px; }
+.shell .methodpage .killers > div { background: #fff; } .shell .methodpage .killers b { color: var(--bl-ink); }
+.shell .methodpage .next { border-color: var(--bl-teal); background: var(--bl-teal-soft); }
+.shell .methodpage .pager { margin: 10px 0 20px; }
+.shell .methods .transcript { background: #fff; border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); padding: 8px 12px; margin: 8px 0; } .shell .methods .transcript p { margin: 4px 0; }
+.instr .methodrow { margin: 12px 0; } .instr .methodrow .row { margin-top: 6px; flex-wrap: wrap; gap: 6px; }
+
+.shell .skills .extract, .shell .methodpage .extract { white-space: pre-wrap; }
+
+.shell .methodpage .killers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; } .shell .methodpage .killers > div { border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); padding: 10px 12px; } .shell .methodpage .killers b { display: block; margin-bottom: 4px; } .shell .methodpage .killers span { font-size: 13.5px; color: var(--bl-ink-3); line-height: 1.45; }
+.shell .methodpage .example, .shell .methodpage .example * { font-style: normal; }

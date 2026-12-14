@@ -122,12 +122,12 @@
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="realistic" ${settings.realisticPauses ? "checked" : ""}> Realistic pauses (reading time before each part, 2 minutes to check at the end)</label></div>
       <div class="row" style="margin-top:8px"><label>Speed <input type="range" id="rate" min="0.8" max="1.1" step="0.05" value="${settings.ttsRate}"> <span id="ratev">${settings.ttsRate}</span></label></div>
       <div class="row" style="margin-top:8px"><label><input type="checkbox" id="allv" ${settings.allVoices ? "checked" : ""}> Use every installed voice (only if "Test the voices" plays all three)</label></div></div>
-      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by part</button><button class="${view === "skills" ? "on" : ""}" data-view="skills">Matching drill</button></div>
+      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by part</button><button class="${view === "skills" ? "on" : ""}" data-view="skills">Matching drill</button><button data-view="methods">How to answer</button></div>
       <div class="section ${view === "skills" ? "" : "hidden"}"><h2>Matching drill</h2><p class="muted">Six short recordings with a matching task and an explanation after each one. Good as a warm-up before Part 3.</p><div class="testlist" id="skills"></div></div>
       <div class="section ${view === "full" ? "" : "hidden"}"><h2>Full tests</h2><p class="muted">Four parts, 40 questions, played once, about 30 minutes plus checking time. Newest tests are at the top.</p><div class="testlist" id="full"></div></div>
       <div class="section ${view === "parts" ? "" : "hidden"}"><h2>Practice by part</h2><p class="muted">One part at a time, about 8 minutes. You may pause and replay the recording in part practice. Pick the part you want to train, then the test.</p><div class="partpick" id="partpick"></div><div class="testlist" id="single"></div></div>
     </div>`);
-    $$(".viewswitch button", wrap).forEach(b => b.onclick = () => go("listening", { view: b.dataset.view }));
+    $$(".viewswitch button", wrap).forEach(b => b.onclick = () => b.dataset.view === "methods" ? go("methods", { m: "listening" }) : go("listening", { view: b.dataset.view }));
     (IELTS.SKILL_DRILLS || []).filter(d => d.id === "lmatch").forEach(d => { const c = el(`<div class="t"><b>${esc(d.title)}</b> <span class="muted">${esc(d.sub)}</span><div class="meta">${esc(d.blurb)}</div><button class="btn primary">Start drill</button></div>`); $("button", c).onclick = () => go("skill-" + d.id); $("#skills", wrap).appendChild(c); });
     $("#realistic", wrap).onchange = e => { settings.realisticPauses = e.target.checked; IELTS.saveSettings(); };
     $("#allv", wrap).onchange = e => { settings.allVoices = e.target.checked; IELTS.saveSettings(); IELTS.render(); };
@@ -181,6 +181,7 @@
     $("#snd", box).onclick = async () => { await Speech.init(); Speech.speak("This is a sound check. If you can hear this, you are ready to begin.", Speech.assign({}).__narrator); };
     const draft = IELTS.loadDraft("listening", t.id, p.scope);
     if (draft) { const n = Object.keys(draft.answers || {}).filter(k => draft.answers[k] !== "" && draft.answers[k] != null).length; const res = el(`<div class="opts" style="border-color:var(--accent)"><b>Unfinished attempt found</b> · ${n} answered · recording will continue from the start of Part ${draft.partNumber || 1} <button class="btn primary small" id="resume">Resume</button> <button class="btn small" id="discard">Start again</button></div>`); $(".start", box).before(res); $("#resume", res).onclick = () => go("listening-exam", Object.assign({}, p, { resume: 1 })); $("#discard", res).onclick = () => { IELTS.clearDraft(); res.remove(); }; }
+    if (IELTS.methodsForTest) { const ts = IELTS.methodsForTest("listening", t); if (ts.length) { const row = el(`<div class="opts methodrow"><b>Question types in this test</b> <span class="muted">Open a method page if one is new to you; it takes two minutes.</span><div class="row"></div></div>`); ts.forEach(([ty, nm]) => { const b = el(`<button class="btn small">${esc(nm)}</button>`); b.onclick = () => go("method", { m: "listening", t: ty }); $(".row", row).appendChild(b); }); $(".start", box).before(row); } }
     $("#start", box).onclick = () => { IELTS.clearDraft(); go("listening-exam", p); };
     $("#back", box).onclick = () => go("listening");
     app.appendChild(box);
@@ -363,7 +364,7 @@
       <div id="tr" class="hidden" style="margin-top:22px"></div>
       <p class="muted" style="margin-top:14px">Band 8 needs 35 of 40. Band 7 needs 30. Check your spelling of names and plurals.</p>
     </div>`);
-    { const wc = IELTS.weakTypeCard && IELTS.weakTypeCard(a.byType || {}); if (wc) $("#weak", wrap).appendChild(wc); }
+    { const wc = IELTS.weakTypeCard && IELTS.weakTypeCard(a.byType || {}, "listening"); if (wc) $("#weak", wrap).appendChild(wc); }
     $("#again", wrap).onclick = () => go("listening-instr", { testId: a.testId, scope: a.scope });
     $("#transcript", wrap).onclick = () => {
       if (!t) return; const parts = single ? t.parts.filter(x => "P" + x.number === a.scope) : t.parts;

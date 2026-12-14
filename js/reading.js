@@ -12,12 +12,12 @@
     const wrap = el(`<div class="home"><div class="breadcrumb"><a href="#home">Home</a> › Reading</div>
       <h1>Academic Reading</h1>
       <p class="muted">Three passages, 40 questions, 60 minutes. The real test gives no extra time to transfer answers.</p>
-      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by passage</button><button class="${view === "skills" ? "on" : ""}" data-view="skills">Question-type clinic</button></div>
+      <div class="viewswitch" role="tablist"><button class="${view === "full" ? "on" : ""}" data-view="full">Full tests</button><button class="${view === "parts" ? "on" : ""}" data-view="parts">Practice by passage</button><button class="${view === "skills" ? "on" : ""}" data-view="skills">Question-type clinic</button><button data-view="methods">How to answer</button></div>
       <div class="section ${view === "skills" ? "" : "hidden"}"><h2>Question-type clinic</h2><p class="muted">Guided drills with an explanation after every answer. Warm up here before a test, or come back when a type costs you marks.</p><div class="testlist" id="skills"></div></div>
       <div class="section ${view === "full" ? "" : "hidden"}"><h2>Full tests</h2><p class="muted">Newest tests are at the top.</p><div class="testlist" id="full"></div></div>
       <div class="section ${view === "parts" ? "" : "hidden"}"><h2>Practice by passage</h2><p class="muted">One passage, 20 minutes. Passage 1 is the easiest, Passage 3 the hardest; pick the one you want to train, then the test.</p><div class="partpick" id="partpick"></div><div class="testlist" id="single"></div></div>
     </div>`);
-    $$(".viewswitch button", wrap).forEach(b => b.onclick = () => go("reading", { view: b.dataset.view }));
+    $$(".viewswitch button", wrap).forEach(b => b.onclick = () => b.dataset.view === "methods" ? go("methods", { m: "reading" }) : go("reading", { view: b.dataset.view }));
     (IELTS.SKILL_DRILLS || []).filter(d => d.id !== "lmatch").forEach(d => { const c = el(`<div class="t"><b>${esc(d.title)}</b> <span class="muted">${esc(d.sub)}</span><div class="meta">${esc(d.blurb)}</div><button class="btn primary">Start drill</button></div>`); $("button", c).onclick = () => go("skill-" + d.id); $("#skills", wrap).appendChild(c); });
     const done = IELTS.getAttempts("reading");
     tests().slice().reverse().forEach(t => {
@@ -73,6 +73,7 @@
     </div></div>`);
     const draft = IELTS.loadDraft("reading", t.id, p.scope);
     if (draft) { const n = Object.keys(draft.answers || {}).filter(k => draft.answers[k] !== "" && draft.answers[k] != null).length; const res = el(`<div class="opts" style="border-color:var(--accent)"><b>Unfinished attempt found</b> · ${n} answered · ${IELTS.fmtTime(Math.max(0, Math.round(draft.remaining)))} left on the clock <button class="btn primary small" id="resume">Resume</button> <button class="btn small" id="discard">Start again</button></div>`); $(".start", box).before(res); $("#resume", res).onclick = () => go("reading-exam", Object.assign({}, p, { resume: 1 })); $("#discard", res).onclick = () => { IELTS.clearDraft(); res.remove(); }; }
+    if (IELTS.methodsForTest) { const ts = IELTS.methodsForTest("reading", t); if (ts.length) { const row = el(`<div class="opts methodrow"><b>Question types in this test</b> <span class="muted">Open a method page if one is new to you; it takes two minutes.</span><div class="row"></div></div>`); ts.forEach(([ty, nm]) => { const b = el(`<button class="btn small">${esc(nm)}</button>`); b.onclick = () => go("method", { m: "reading", t: ty }); $(".row", row).appendChild(b); }); $(".start", box).before(row); } }
     $("#start", box).onclick = () => { IELTS.clearDraft(); go("reading-exam", p); };
     $("#back", box).onclick = () => go("reading");
     app.appendChild(box);
@@ -290,7 +291,7 @@
       <h2 style="margin-top:22px">All answers</h2>${Questions.resultsTable(a.results)}
       <p class="muted" style="margin-top:14px">Band 8 needs 35 of 40 on a full test. Band 7 needs 30. Spelling and word limits count.</p>
     </div>`);
-    { const wc = IELTS.weakTypeCard && IELTS.weakTypeCard(bt); if (wc) $("#weak", wrap).appendChild(wc); }
+    { const wc = IELTS.weakTypeCard && IELTS.weakTypeCard(bt, "reading"); if (wc) $("#weak", wrap).appendChild(wc); }
     if (t) { const rows = $$("table.rtable tr", wrap).slice(1); rows.forEach((tr, i) => { const r = a.results[i]; if (!r) return; const td = document.createElement("td"); if (r.type !== "mcq-multi") { const b = el(`<button class="btn small">${r.correct ? "See in passage" : "Show me the answer"}</button>`); b.onclick = () => { state.reviewData = a; go("reading-review", { id: a.id, q: r.n }); }; td.appendChild(b); } tr.appendChild(td); }); const th = document.createElement("th"); th.textContent = ""; $("table.rtable tr", wrap).appendChild(th); }
     $("#again", wrap).onclick = () => go("reading-instr", { testId: a.testId, scope: a.scope });
     $("#review", wrap).onclick = () => {

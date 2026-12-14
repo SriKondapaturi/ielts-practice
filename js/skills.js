@@ -254,7 +254,7 @@
     const stage = $("#stage", wrap);
     function paint() {
       if (idx >= items.length) {
-        saveScore(cfg.id, score, items.length);
+        saveScore(cfg.id, score, items.length); if (cfg.onDone) cfg.onDone(score, items.length);
         const pct = Math.round(100 * score / items.length);
         stage.innerHTML = `<div class="done"><div class="big">${score} / ${items.length}</div><p>${pct >= 90 ? "Exam-ready on this type. Keep it warm with one run a week." : pct >= 70 ? "Good. Re-run once more and read every explanation you got wrong twice." : "Read the method again, then repeat the drill. The explanations tell you which trap caught you."}</p>
           <div class="row"><button class="btn primary" id="again">Run again (shuffled)</button><a class="btn" href="#skills">All drills</a><a class="btn" href="#${cfg.back}">${esc(cfg.backLabel)}</a></div></div>`;
@@ -357,15 +357,17 @@
   });
 
   // Card for results pages: show when a type under 70% has a drill.
-  function weakTypeCard(byType) {
+  function weakTypeCard(byType, mod) {
     const map = { "True / False / Not Given": "tfng", "Yes / No / Not Given": "tfng", "Matching headings": "headings", "Matching features": "lmatch" };
-    const weak = Object.entries(byType || {}).filter(([k, v]) => map[k] && v.total >= 3 && v.correct / v.total < 0.7);
+    const label2type = {}; Object.entries((window.Questions && Questions.TYPE_LABEL) || {}).forEach(([k, v]) => label2type[v] = k);
+    const weak = Object.entries(byType || {}).filter(([k, v]) => v.total >= 3 && v.correct / v.total < 0.7 && (map[k] || (mod && IELTS.hasMethod && IELTS.hasMethod(mod, label2type[k]))));
     if (!weak.length) return null;
-    const card = el(`<div class="card weakcard"><b>Practise what cost you marks</b><div class="muted">${weak.map(([k, v]) => `${esc(k)}: ${v.correct}/${v.total}`).join(" · ")}</div><div class="row" style="margin-top:8px">${weak.map(([k]) => `<button class="btn primary" data-d="${map[k]}">${esc(k)} drill</button>`).filter((v, i, a) => a.indexOf(v) === i).join("")}</div></div>`);
-    $$("button", card).forEach(b => b.onclick = () => go("skill-" + b.dataset.d));
+    const card = el(`<div class="card weakcard"><b>Practise what cost you marks</b><div class="muted">${weak.map(([k, v]) => `${esc(k)}: ${v.correct}/${v.total}`).join(" · ")}</div><div class="row" style="margin-top:8px"></div></div>`);
+    const row = $(".row", card); const seen = new Set();
+    weak.forEach(([k]) => { const t = label2type[k]; if (mod && t && IELTS.hasMethod && IELTS.hasMethod(mod, t) && !seen.has("m" + t)) { seen.add("m" + t); const b = el(`<button class="btn primary">${esc(k)}: method and drill</button>`); b.onclick = () => go("method", { m: mod, t }); row.appendChild(b); } else if (map[k] && !seen.has(map[k])) { seen.add(map[k]); const b = el(`<button class="btn primary">${esc(k)} drill</button>`); b.onclick = () => go("skill-" + map[k]); row.appendChild(b); } });
     return card;
   }
 
-  IELTS.weakTypeCard = weakTypeCard;
+  IELTS.weakTypeCard = weakTypeCard; IELTS.runDrill = runDrill;
   IELTS.SKILL_DRILLS = DRILLS;
 })();

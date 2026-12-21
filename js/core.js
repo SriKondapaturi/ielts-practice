@@ -1,6 +1,8 @@
 /* Core: utilities, storage, timer, routing, marking helpers */
 window.IELTS = (function () {
-  const EXAM_DATE = new Date("2027-01-04T09:00:00");
+  const EXAM_DATE = new Date("2027-01-09T17:00:00");        // Listening, Reading, Writing: 9 Jan 2027, 5 to 8 pm
+  const SPEAKING_DATE = new Date("2027-01-08T14:40:00");    // Speaking: 8 Jan 2027, 2:40 to 3:00 pm
+  const EXAM_LABEL = "9 Jan", SPEAKING_LABEL = "8 Jan";
   const DEFAULT_TARGETS = { listening: 7.5, reading: 7.5, writing: 7.5, speaking: 7.5 };
   // Per-account targets live in settings.targets (synced); until set, the defaults apply
   const TARGETS = { get listening() { return (settings.targets || DEFAULT_TARGETS).listening; }, get reading() { return (settings.targets || DEFAULT_TARGETS).reading; }, get writing() { return (settings.targets || DEFAULT_TARGETS).writing; }, get speaking() { return (settings.targets || DEFAULT_TARGETS).speaking; } };
@@ -309,5 +311,5 @@ const sb = (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) ? window.
   // leave-guard
   function guardLeave(active) { window.onbeforeunload = active ? (e => { e.preventDefault(); e.returnValue = ""; }) : null; }
 
-  return { EXAM_DATE, TARGETS, DEFAULT_TARGETS, targetsText, overallTarget, CANDIDATE, auth, backendMode, get syncState() { return syncState; }, get userId() { return userId; }, $, $$, esc, el, toast, modal, copyText, fmtTime, fmtDate, uid, roman, wordCount, settings, saveSettings, saveAttempt, deleteAttempt, getAttempts, dbReady, getSample, bandFor, indicativeBand, norm, isCorrect, Timer, showTimeWarning, beep, topbar, timerElement, updateTimerEl, displayButton, applyDisplay, diffTag, updateElapsedEl, askTimer, UNTIMED_SECONDS, route, go, render, state, guardLeave, saveDraft, loadDraft, clearDraft, draftSummary };
+  return { EXAM_DATE, SPEAKING_DATE, EXAM_LABEL, SPEAKING_LABEL, TARGETS, DEFAULT_TARGETS, targetsText, overallTarget, CANDIDATE, auth, backendMode, get syncState() { return syncState; }, get userId() { return userId; }, $, $$, esc, el, toast, modal, copyText, fmtTime, fmtDate, uid, roman, wordCount, settings, saveSettings, saveAttempt, deleteAttempt, getAttempts, dbReady, getSample, bandFor, indicativeBand, norm, isCorrect, Timer, showTimeWarning, beep, topbar, timerElement, updateTimerEl, displayButton, applyDisplay, diffTag, updateElapsedEl, askTimer, UNTIMED_SECONDS, route, go, render, state, guardLeave, saveDraft, loadDraft, clearDraft, draftSummary };
 })();

@@ -62,7 +62,7 @@
     const pr = WB().practices.find(x => x.id === (p && p.id)); if (!pr) return go("task1");
     app.appendChild(topbar({ title: `Practice ${pr.n} · ${pr.title}`, buttons: [homeBtn()] }));
     const st = store()[pr.id] = store()[pr.id] || {};
-    let step = p && p.step != null ? +p.step : (st.cur || 0);
+    let step = p && p.step != null ? (String(p.step) === "model" ? "model" : (+p.step || 0)) : (st.cur || 0);
     const wrap = el(`<div class="home structures task1wb"><div class="breadcrumb"><a href="#home">Home</a> › <a href="#task1">Task 1 workbook</a> › Practice ${pr.n}</div>
       <h1>Practice ${pr.n} · ${esc(pr.title)}</h1><p class="muted">${esc(pr.lead)}</p>
       <div class="card qcard"><div class="qhead">WRITING TASK 1 <span class="muted">You should spend about 20 minutes on this task.</span></div><div class="prompt">${esc(pr.prompt)}</div><div class="muted" style="margin:6px 0">Write at least 150 words.</div><div class="figure">${pr.svg || ""}${pr.tableHtml || ""}</div></div>
@@ -71,7 +71,7 @@
     $$(".stepnav button", wrap).forEach(b => b.onclick = () => go("task1-practice", { id: pr.id, step: b.dataset.i }));
     const pane = $("#pane", wrap);
     const written = IELTS.getAttempts("writing").filter(a => a.testId === pr.id);
-    if (step === "model" || String(step) === "model") {
+    if (step === "model") {
       const ok = written.length || Object.keys(st).some(k => /^s\d/.test(k));
       pane.innerHTML = ok ? `<div class="card"><h3>Model answer <span class="muted">${pr.model.words} words</span></h3><p class="muted">Every model answer has four paragraphs and 150–200 words. This is a possible answer, so your wording can be different: check that you found the same main features and followed the method.</p>${pr.model.paras.map((pg, i) => `<div class="para-row"><div class="pname p${i}">${IELTS.paraIcon(pg.label)}${esc(pg.label)}</div><div class="ptext">${esc(pg.text)}</div></div>`).join("")}
         ${written.length ? `<h3 style="margin-top:18px">Your latest answer <span class="muted">${IELTS.wordCount(written[written.length - 1].texts.task1 || "")} words${written[written.length - 1].band ? " · Band " + written[written.length - 1].band : ""}</span></h3><div class="essay-view">${esc(written[written.length - 1].texts.task1 || "")}</div><div class="row" style="margin-top:8px"><button class="btn" id="open">Open the marking</button></div>` : ""}

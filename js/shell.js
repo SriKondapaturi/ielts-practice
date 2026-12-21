@@ -50,7 +50,7 @@
       <button class="collapse" title="Collapse the sidebar">${ICON.chev}</button>
       <nav>${NAV.map(([r, t]) => { const m = ["listening", "reading", "writing", "speaking"].includes(r) ? latest(r) : null; return `<a class="nav ${cur === r ? "on" : ""}" href="#${r}">${ICON[r]}<span class="t">${t}</span>${m ? `<span class="k">${m}</span>` : ""}</a>`; }).join("")}</nav>
       <div class="grow"></div>
-      <div class="exam-chip"><b>${days > 0 ? days : "Today"}</b><span>${days > 0 ? "days to the exam · 4 Jan" : "is exam day"}</span></div>
+      <div class="exam-chip"><b>${days > 0 ? days : "Today"}</b><span>${days > 0 ? "days to the written exam (9 Jan)" : "is exam day"}</span><small>Speaking 8 Jan, 2:40 pm</small></div>
       <div class="me"><div class="avatar">${esc(initials(settings.name))}</div><div class="who"><b>${esc(settings.name)}</b><span class="${syncCls}">${syncTxt}</span></div></div>
       <div class="foot"><button class="nav" id="bl-settings">${ICON.settings}<span class="t">Settings</span></button>${IELTS.auth.enabled ? `<button class="nav" id="bl-auth">${ICON.signout}<span class="t">${IELTS.userId ? "Sign out" : "Sign in"}</span></button>` : ""}</div>
     </aside>`);

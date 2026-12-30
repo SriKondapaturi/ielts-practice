@@ -16,20 +16,34 @@
     return a;
   }
 
+  function needsRepair() { const have = IELTS.getAttempts(); return items().filter(x => { const a = have.find(y => y.id === x.id); return a && x.testId && !a.testId; }); }
   async function importAll() {
-    const list = pending(); if (!list.length) { toast("Already imported"); return; }
+    const list = pending().concat(needsRepair()); if (!list.length) { toast("Already imported"); return; }
     for (const x of list) await IELTS.saveAttempt(toAttempt(x));
     toast(`Imported ${list.length} attempts`); go("progress");
   }
 
   // Button for the Progress page: shown only while something is left to import.
   IELTS.historyImportButton = function () {
-    if (!pending().length) return null;
+    if (!pending().length && !needsRepair().length) return null;
     const b = el(`<button class="btn">Add practice done in Claude chat (Dec 13 to 29)</button>`); b.onclick = () => go("import-history"); return b;
   };
 
+  // Section for the Speaking page: sessions done in Claude chat.
+  IELTS.chatSpeakingSection = function () {
+    const done = IELTS.getAttempts("speaking").filter(a => a.imported).sort((a, b) => b.date - a.date);
+    if (!done.length) return null;
+    const wrap = el(`<div class="section"><h2>Done in Claude chat</h2><p class="muted">Speaking sessions marked in Claude between 27 and 29 December. Open one to read the corrections.</p><div class="testlist" id="chatsp"></div></div>`);
+    done.forEach(a => {
+      const c = el(`<div class="t"><b>${esc(a.testTitle.replace(" (in Claude)", ""))}</b><div class="meta">${IELTS.fmtDate(a.date)} · Band ${a.band}: ${Object.entries(a.criteria || {}).filter(([k, v]) => v > 0).map(([k, v]) => `${k} ${v}`).join(", ")}</div><button class="btn">Open feedback</button></div>`);
+      $("button", c).onclick = () => IELTS.modal(`<h2>${esc(a.testTitle)}</h2><p>Band ${a.band}</p><div class="essay-view">${esc(a.notes || "")}</div>`);
+      $("#chatsp", wrap).appendChild(c);
+    });
+    return wrap;
+  };
+
   route("import-history", (app) => {
-    const left = pending(), done = importedIds().size, ids = importedIds();
+    const left = pending().concat(needsRepair()), done = importedIds().size, ids = importedIds();
     const by = (m, sc) => items().filter(x => x.module === m && (!sc || x.scope === sc));
     const row = x => `<div class="imp-row"><span>${fmtDate(new Date(x.date).getTime())}</span><b>${esc(x.testTitle)}</b><span>${x.band != null ? "Band " + x.band : ""}</span><span class="muted">${ids.has(x.id) ? "imported" : ""}</span></div>`;
     const block = (title, arr) => `<div class="card"><h3>${title}</h3>${arr.map(row).join("")}</div>`;

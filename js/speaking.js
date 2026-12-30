@@ -50,6 +50,7 @@ Begin the test now.`;
             <div class="testlist" id="sets"></div>
       <div class="section"><button class="btn" id="random">Random set</button></div>
     </div>`);
+    if (IELTS.chatSpeakingSection) { const cs = IELTS.chatSpeakingSection(); if (cs) $("#random", wrap).parentElement.before(cs); }
     const done = IELTS.getAttempts("speaking");
     sets().forEach(s => {
       const prev = done.filter(a => a.testId === s.id); const last = prev[prev.length - 1];

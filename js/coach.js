@@ -29,6 +29,14 @@
       if (corr.length) L.push("Recent writing corrections (last five marked pieces):\n- " + corr.slice(-15).join("\n- "));
       const pri = wr.slice(-3).map(a => a.marking && a.marking.priority).filter(Boolean); if (pri.length) L.push("Examiner priorities from the last marked pieces: " + pri.join(" | "));
     }
+    if (IELTS.writingCats) { // average band per Task 1 figure type and Task 2 essay type
+      const wc = IELTS.writingCats; const wa = all.filter(a => a.module === "writing" && a.band != null);
+      [[1, "Task 1 by figure type"], [2, "Task 2 by essay type"]].forEach(([task, label]) => {
+        const items = task === 1 ? wc.task1Items() : wc.task2Items(); const cats = task === 1 ? wc.T1_CATS : wc.T2_CATS; const key = x => task === 1 ? x.kind : x.cat;
+        const rows = cats.map(([id, name]) => { const bands = []; wa.forEach(a => { if (a.scope === (task === 1 ? "T2" : "T1") || /^drill/.test(a.scope || "")) return; const it = items.find(x => key(x) === id && x.id === a.testId && (x.id !== "CUSTOM" || (x.custom && x.custom.prompt === a.customPrompt))); if (!it) return; const tk = ((a.marking || {}).tasks || []).find(t => String(t.task) === String(task)); const b = tk && tk.overall != null ? tk.overall : (a.scope !== "full" ? a.band : null); if (b != null) bands.push(+b); }); return bands.length ? `${name} ${(bands.reduce((x, y) => x + y, 0) / bands.length).toFixed(1)} (${bands.length})` : null; }).filter(Boolean);
+        if (rows.length) L.push(`Writing ${label} (average band, attempts): ` + rows.join("; ") + ".");
+      });
+    }
     const sp = all.filter(a => a.module === "speaking" && a.criteria);
     if (sp.length) { const crit = {}; ["FC", "LR", "GRA", "P"].forEach(k => crit[k] = avg(sp.map(a => a.criteria[k]).filter(x => x > 0))); L.push(`Speaking criteria averages: FC ${crit.FC}, LR ${crit.LR}, GRA ${crit.GRA}, P ${crit.P || "n/a"}.`); const sc = []; sp.slice(-3).forEach(a => (a.marking && a.marking.corrections || []).forEach(c => sc.push(`"${c.original}" -> "${c.corrected}"`))); if (sc.length) L.push("Recent speaking corrections: " + sc.slice(-10).join("; ")); }
     // error log

@@ -207,6 +207,18 @@
       </div>`;
     });
     container.innerHTML = html;
+    // Where the marks went, and the one thing to practise next.
+    const crit = { TA: 0, CC: 0, LR: 0, GRA: 0 }; let n = 0;
+    (data.tasks || []).forEach(tk => { if (!tk.bands) return; Object.keys(crit).forEach(k => crit[k] += +tk.bands[k] || 0); n++; });
+    if (n) {
+      const low = Object.entries(crit).sort((x, y) => x[1] - y[1])[0][0];
+      const tip = { TA: ["Task Achievement / Response", "Plan before you write: position, two ideas, one example each.", "Open the planner", () => go("writing-structures", { tab: "plan" })],
+        CC: ["Coherence and Cohesion", "Topic sentence first, one idea per paragraph, linkers only where they add meaning.", "See the paragraph structures", () => go("writing-structures")],
+        LR: ["Lexical Resource", "Precise words over long ones; your daily words are built for this.", "Daily words", () => go("vocab")],
+        GRA: ["Grammatical Range and Accuracy", "Three minutes of proofreading at the end: articles, agreement, fragments.", "Open your error log", () => go("progress")] }[low];
+      const box = el(`<div class="opts weak-crit"><b>Lowest criterion: ${esc(tip[0])}</b> <span class="muted">${esc(tip[1])}</span> <button class="btn">${esc(tip[2])}</button></div>`);
+      $("button", box).onclick = tip[3]; container.appendChild(box);
+    }
   }
 
   function parseJson(text) {
@@ -233,11 +245,18 @@
       <div id="essays"></div>
       <div id="markarea" class="marking"><p class="status">Preparing marking…</p></div>
       <div class="row" id="modelrow" style="margin-top:12px"></div>
+      <div id="nextrow"></div>
       <div class="row" style="margin-top:16px"><button class="btn" id="copyprompt">Copy marking prompt for Claude chat</button><button class="btn" id="manual">Enter bands manually</button><a class="btn" href="#progress">Progress</a><button class="btn" id="again">Try again</button></div>
     </div>`);
     const essays = $("#essays", wrap);
+    if (IELTS.writingCats && IELTS.writingCats.nextStep && !a.drill) { const ns = IELTS.writingCats.nextStep(a); if (ns) {
+      const nx = el(`<div class="opts nextstep"><b>Next</b> <span class="muted">This was a ${esc(ns.cat.name.toLowerCase())} question.</span> <span class="row"></span></div>`);
+      const row = $(".row", nx);
+      if (ns.next) { const b = el(`<button class="btn primary">Next ${esc(ns.cat.name.toLowerCase())} question · ${esc(ns.next.title)}</button>`); b.onclick = () => go("writing-instr", ns.next.id === "CUSTOM" ? { testId: "CUSTOM", scope: "T2", prompt: ns.next.custom.prompt, type: ns.next.custom.type } : { testId: ns.next.id, scope: ns.next.scope }); row.appendChild(b); }
+      const all = el(`<button class="btn">All ${esc(ns.cat.name.toLowerCase())} questions</button>`); all.onclick = () => go("writing-cat", { task: ns.task, cat: ns.cat.id }); row.appendChild(all);
+      $("#nextrow", wrap).appendChild(nx); } }
     if (IELTS.models) IELTS.models.keysFor(a).forEach(([k, l]) => { const b = IELTS.models.button(k, { attempt: a.id }, `Compare with a Band 8 model · ${l}`); if (b) $("#modelrow", wrap).appendChild(b); });
-    Object.entries(a.texts).forEach(([k, v]) => essays.appendChild(el(`<details style="margin-bottom:10px" ${a.drill ? "open" : ""}><summary><b>${k === "task1" ? "Task 1" : k === "task2" ? "Task 2" : "Your text"}</b> · ${wordCount(v)} words</summary><div class="essay-view">${esc(v || "(empty)")}</div></details>`)));
+    Object.entries(a.texts).filter(([k]) => a.scope === "full" || a.scope === "live" || !a.scope || k === (a.scope === "T1" ? "task1" : a.scope === "T2" ? "task2" : k)).forEach(([k, v]) => essays.appendChild(el(`<details style="margin-bottom:10px" ${a.drill ? "open" : ""}><summary><b>${k === "task1" ? "Task 1" : k === "task2" ? "Task 2" : "Your text"}</b> · ${!v && a.imported ? "text kept in the Claude chat" : wordCount(v) + " words"}</summary><div class="essay-view">${esc(v || (a.imported ? "Essay text not kept on the site; it stays in the Claude chat." : "(empty)"))}</div></details>`)));
     const area = $("#markarea", wrap);
     $("#again", wrap).onclick = () => a.drill ? go("writing-drill", { kind: a.drill.kind }) : go("writing-instr", { testId: a.testId, scope: a.scope });
     $("#copyprompt", wrap).onclick = () => copyText(buildPrompt(a) + "\n\nAfter the JSON, also write the feedback in plain English so I can read it.");

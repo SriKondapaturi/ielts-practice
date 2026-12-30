@@ -366,6 +366,11 @@
     </div>`);
     { const wc = IELTS.weakTypeCard && IELTS.weakTypeCard(a.byType || {}, "listening"); if (wc) $("#weak", wrap).appendChild(wc); }
     $("#again", wrap).onclick = () => go("listening-instr", { testId: a.testId, scope: a.scope });
+    { // Next test of this module that has not been done yet (full tests only), after the current one.
+      const done = new Set(IELTS.getAttempts("listening").filter(x => x.scope === "full").map(x => x.testId)); const all = tests(); const i = all.findIndex(t => t.id === a.testId);
+      const nxt = all.slice(i + 1).concat(all.slice(0, i)).find(t => !done.has(t.id) && t.id !== a.testId);
+      if (nxt && a.scope === "full") { const b = el(`<button class="btn">Next test · ${esc(nxt.title)}</button>`); b.onclick = () => go("listening-instr", { testId: nxt.id, scope: "full" }); $("#again", wrap).after(b); }
+    }
     $("#transcript", wrap).onclick = () => {
       if (!t) return; const parts = single ? t.parts.filter(x => "P" + x.number === a.scope) : t.parts;
       const tr = $("#tr", wrap); tr.classList.toggle("hidden");

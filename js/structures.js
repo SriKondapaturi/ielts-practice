@@ -135,7 +135,7 @@
       pane.addEventListener("input", () => { collect(); $("#st", pane).textContent = "Saved"; });
       $("#clear", pane).onclick = () => { localStorage.removeItem("ielts_plan_" + type); go("writing-structures", { type, tab }); };
       $("#copy", pane).onclick = () => { const o = collect(); copyText(planText(o)); };
-      $("#write", pane).onclick = () => { const o = collect(); if (!o.q.trim()) return toast("Choose or type a question first"); sessionStorage.setItem("ielts_active_plan", JSON.stringify(o)); if (o.src && o.src.startsWith("t:")) go("writing-instr", { testId: o.src.slice(2), scope: "T2", planned: 1 }); else go("writing-instr", { testId: "CUSTOM", scope: "T2", planned: 1, prompt: o.q, type }); };
+      $("#write", pane).onclick = () => { const o = collect(); if (!o.q.trim()) return toast("Choose or type a question first"); sessionStorage.setItem("ielts_active_plan", JSON.stringify(o)); if (o.src && o.src.startsWith("t:")) go("writing-instr", { testId: o.src.slice(2), scope: "T2", planned: 1 }); else { const bk = (window.TASK2_BANK || []).find(b => b.prompt === o.q); if (bk) go("writing-instr", { testId: bk.id, scope: "T2", planned: 1 }); else go("writing-instr", { testId: "CUSTOM", scope: "T2", planned: 1, prompt: o.q, type }); } };
     }
     app.appendChild(wrap);
   });

@@ -87,5 +87,17 @@
     app.appendChild(wrap);
   });
 
-  IELTS.writingCats = { task1Items, task2Items, T1_CATS, T2_CATS, t2cat };
+  // What to do after a marked attempt: the category it belongs to and the next unattempted question of that kind.
+  function nextStep(a) {
+    const task = a.scope === "T1" ? 1 : a.scope === "T2" ? 2 : (a.marking && a.marking.tasks && a.marking.tasks.length === 1 ? a.marking.tasks[0].task : 2);
+    const items = task === 1 ? task1Items() : task2Items();
+    const it = items.find(x => x.id === a.testId && (x.id !== "CUSTOM" || (x.custom && x.custom.prompt === a.customPrompt)));
+    if (!it) return null;
+    const key = x => task === 1 ? x.kind : x.cat;
+    const cats = task === 1 ? T1_CATS : T2_CATS; const cat = cats.find(c => c[0] === key(it)); if (!cat) return null;
+    const pool = items.filter(x => key(x) === key(it) && x !== it);
+    const next = pool.find(x => !attemptsFor(x).length) || pool[0] || null;
+    return { task, cat: { id: cat[0], name: cat[1] }, item: it, next };
+  }
+  IELTS.writingCats = { task1Items, task2Items, T1_CATS, T2_CATS, t2cat, nextStep };
 })();

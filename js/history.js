@@ -19,6 +19,9 @@
   function needsRepair() { const have = IELTS.getAttempts(); return items().filter(x => { const a = have.find(y => y.id === x.id); return a && x.testId && !a.testId; }); }
   async function importAll() {
     const list = pending().concat(needsRepair()); if (!list.length) { toast("Already imported"); return; }
+    const user = IELTS.auth && IELTS.auth.user();
+    if (!user) { const r = await IELTS.modal(`<h2>Sign in first</h2><p>These attempts should go into the candidate's own account, so that they follow her to any device. Sign in, then come back to this page.</p>`, [{ label: "Sign in", value: true, cls: "primary" }, { label: "Cancel", value: false }]); if (r) { sessionStorage.removeItem("ielts_skip_signin"); go("signin"); } return; }
+    const ok = await IELTS.modal(`<h2>Import into ${esc(user.email || "this account")}?</h2><p>${list.length} attempts will be added to this account. Do this only on the candidate's own account.</p>`, [{ label: "Import", value: true, cls: "primary" }, { label: "Cancel", value: false }]); if (!ok) return;
     for (const x of list) await IELTS.saveAttempt(toAttempt(x));
     toast(`Imported ${list.length} attempts`); go("progress");
   }

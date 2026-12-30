@@ -12,6 +12,7 @@
   // The fixed daily shape: three blocks, 2.5 hours. Content rotates so every essay type, Task 1 kind and skill comes round.
   const ESSAY_TYPES = ["opinion", "discussion", "advantages", "problem-solution", "two-part"];
   const T1_KINDS = ["line graph", "bar chart", "pie charts", "table", "process", "map", "mixed charts"];
+  const T1_CAT = { "line graph": "line", "bar chart": "bar", "pie charts": "pie", table: "table", process: "process", map: "map", "mixed charts": "mixed" };
   function dayPlan(date) {
     const d0 = new Date("2026-12-08T00:00:00"); const n = Math.max(0, Math.floor((date - d0) / 86400000)); const week = Math.min(4, Math.floor(n / 7)); const dow = date.getDay(); // 0 Sunday
     const leave = date >= new Date("2026-12-28T00:00:00"); const final = date >= new Date("2027-01-06T00:00:00");
@@ -158,8 +159,8 @@
           <div class="block"><b>${esc(plan.lr.title)}</b>${plan.lr.steps.length ? `<ul>${plan.lr.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}</div></div>
         <div class="card"><h3>Start now</h3><div class="next" style="margin-top:10px">
           <button class="btn primary" data-go="speaking" data-claude="1">Speaking: start today's set in Claude<span>›</span></button>
-          ${plan.writing.t1 ? `<button class="btn" data-go="task1">Writing: Task 1 workbook practice<span>›</span></button>` : ""}
-          ${plan.writing.essayType ? `<button class="btn" data-go="writing-structures" data-type="${plan.writing.essayType}">Writing: plan ${/^[aeiou]/.test(plan.writing.essayType) ? "an" : "a"} ${esc(plan.writing.essayType.replace("-", " and "))} essay<span>›</span></button>` : `<button class="btn" data-go="writing" data-view="parts">Writing: Task 1 ${esc(plan.writing.t1 || "")}<span>›</span></button>`}
+          ${plan.writing.t1 ? `<button class="btn" data-go="writing-cat" data-task="1" data-cat="${T1_CAT[plan.writing.t1] || "line"}">Writing: Task 1 ${esc(plan.writing.t1)} questions (workbook first, then one under the clock)<span>›</span></button>` : ""}
+          ${plan.writing.essayType ? `<button class="btn" data-go="writing-cat" data-task="2" data-cat="${plan.writing.essayType}">Writing: ${esc(plan.writing.essayType.replace("-", " and "))} essay questions (plan it first, then write)<span>›</span></button>` : (/full test/.test(plan.writing.title) ? `<button class="btn" data-go="writing" data-view="full">Writing: full timed test (Task 1 then Task 2)<span>›</span></button>` : /review|rewrite|re-plan|read your/.test(plan.writing.title) ? `<button class="btn" data-go="my-writing">Writing: your essays, corrections and Band 8 rewrites<span>›</span></button>` : /nothing/.test(plan.writing.title) ? "" : `<button class="btn" data-go="writing" data-view="parts">Writing: single task<span>›</span></button>`)}
           <button class="btn" data-go="vocab">Daily words: ten new + recap drill (10 min)<span>›</span></button>
           <button class="btn" data-go="${plan.lr.module}" data-view="${plan.lr.title.includes("full") ? "full" : "parts"}">${esc(plan.lr.title.split(" · ")[0])}: ${plan.lr.title.includes("full") ? "full test" : "one " + (plan.lr.module === "listening" ? "part" : "passage")}<span>›</span></button></div></div>
       </div>
@@ -173,6 +174,7 @@
       const todaySet = sets.length ? sets[Math.floor((Date.now() / 86400000)) % sets.length] : null;
       if (m === "speaking") return b.dataset.claude && todaySet ? go("speaking-set", { id: todaySet.id }) : go("speaking");
       if (m === "writing-structures") return go("writing-structures", { type: b.dataset.type });
+      if (m === "writing-cat") return go("writing-cat", { task: +b.dataset.task, cat: b.dataset.cat });
       if (b.dataset.view) return go(m, { view: b.dataset.full ? "full" : b.dataset.view });
       go(m, b.dataset.full ? { view: "full" } : (m === "listening" || m === "reading") ? { view: "parts" } : {});
     });

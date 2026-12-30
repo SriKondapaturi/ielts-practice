@@ -46,7 +46,7 @@ Begin the test now.`;
     const wrap = el(`<div class="speaking"><div class="breadcrumb"><a href="#home">Home</a> › Speaking</div>
       <h1>Speaking</h1>
       <p class="muted">Speaking happens with Claude as the examiner, in voice mode. Open a set: <b>Start in Claude</b> opens a new chat with the strict-examiner prompt already typed in (send it, switch to voice mode, begin); or copy the prompt or just the questions and paste them where you like. The page keeps the cue card and the Part 2 timer if you want them on screen. An on-page examiner (spoken questions, transcript, marking of three criteria) remains available as a second option.</p>
-      <div class="card" style="margin-bottom:16px"><b>Daily hour</b> (from your plan): Parts 1 and 2 with Claude in week 1, Part 3 in week 2, full mocks on alternate days from week 3. At the end Claude gives a band for each criterion and corrections: write them down, they are tomorrow's drill. Use headphones.</div>
+      <div class="card" style="margin-bottom:16px"><b>Today</b>: ${esc((IELTS.dayPlan ? IELTS.dayPlan(new Date()).speaking.title : "Full mock with Claude"))}. At the end Claude gives a band for each criterion and corrections: write them down, they are tomorrow's drill. Use headphones.</div>
             <div class="testlist" id="sets"></div>
       <div class="section"><button class="btn" id="random">Random set</button></div>
     </div>`);

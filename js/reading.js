@@ -294,6 +294,11 @@
     { const wc = IELTS.weakTypeCard && IELTS.weakTypeCard(bt, "reading"); if (wc) $("#weak", wrap).appendChild(wc); }
     if (t) { const rows = $$("table.rtable tr", wrap).slice(1); rows.forEach((tr, i) => { const r = a.results[i]; if (!r) return; const td = document.createElement("td"); if (r.type !== "mcq-multi") { const b = el(`<button class="btn small">${r.correct ? "See in passage" : "Show me the answer"}</button>`); b.onclick = () => { state.reviewData = a; go("reading-review", { id: a.id, q: r.n }); }; td.appendChild(b); } tr.appendChild(td); }); const th = document.createElement("th"); th.textContent = ""; $("table.rtable tr", wrap).appendChild(th); }
     $("#again", wrap).onclick = () => go("reading-instr", { testId: a.testId, scope: a.scope });
+    { // Next test of this module that has not been done yet (full tests only), after the current one.
+      const done = new Set(IELTS.getAttempts("reading").filter(x => x.scope === "full").map(x => x.testId)); const all = tests(); const i = all.findIndex(t => t.id === a.testId);
+      const nxt = all.slice(i + 1).concat(all.slice(0, i)).find(t => !done.has(t.id) && t.id !== a.testId);
+      if (nxt && a.scope === "full") { const b = el(`<button class="btn">Next test · ${esc(nxt.title)}</button>`); b.onclick = () => go("reading-instr", { testId: nxt.id, scope: "full" }); $("#again", wrap).after(b); }
+    }
     $("#review", wrap).onclick = () => {
       if (!t) return toast("Test content not found");
       state.reviewData = a; go("reading-review", { id: a.id });

@@ -45,6 +45,24 @@
       const rows = Object.entries(avg).filter(([k, v]) => v != null).sort((a, b) => a[1] - b[1]);
       weak.appendChild(el(`<div class="card"><h3>${title}</h3>${rows.length ? `<table class="rtable">${rows.map(([k, v]) => `<tr><td>${esc(labels[k])}</td><td>${v.toFixed(1)}</td><td style="width:38%"><div class="bar"><div style="width:${Math.round((v / 9) * 100)}%;background:${v < 7.5 ? "#b42318" : "#333"}"></div></div></td></tr>`).join("")}</table><p class="muted" style="margin-top:8px">Average band per criterion across ${at.length} marked attempt${at.length === 1 ? "" : "s"}. The lowest is where the next band comes from.</p>` : '<p class="muted">No marked attempts yet.</p>'}</div>`));
     });
+    // Writing by question type: average band per Task 1 figure kind and Task 2 essay type, weakest first.
+    if (IELTS.writingCats) {
+      const wc = IELTS.writingCats; const wa = all.filter(a => a.module === "writing" && a.band != null);
+      const rowsFor = (task) => {
+        const items = task === 1 ? wc.task1Items() : wc.task2Items(); const cats = task === 1 ? wc.T1_CATS : wc.T2_CATS; const key = x => task === 1 ? x.kind : x.cat;
+        return cats.map(([id, name]) => {
+          const mine = items.filter(it => key(it) === id); const bands = [];
+          wa.forEach(a => { if (a.scope === (task === 1 ? "T2" : "T1") || /^drill/.test(a.scope || "")) return; const it = mine.find(x => x.id === a.testId && (x.id !== "CUSTOM" || (x.custom && x.custom.prompt === a.customPrompt))); if (!it) return;
+            const tk = ((a.marking || {}).tasks || []).find(t => String(t.task) === String(task)); const b = tk && tk.overall != null ? tk.overall : (a.scope !== "full" ? a.band : null); if (b != null) bands.push(+b); });
+          return bands.length ? [id, name, bands.reduce((x, y) => x + y, 0) / bands.length, bands.length] : null;
+        }).filter(Boolean).sort((a, b) => a[2] - b[2]);
+      };
+      [[1, "Writing Task 1 by figure type"], [2, "Writing Task 2 by essay type"]].forEach(([task, title]) => {
+        const rows = rowsFor(task); if (!rows.length) return;
+        const card = el(`<div class="card"><h3>${title}</h3><table class="rtable">${rows.map(([id, name, v, n]) => `<tr><td><button class="linkbtn" data-cat="${id}">${esc(name)}</button></td><td>${v.toFixed(1)}</td><td class="muted">${n} ${n === 1 ? "attempt" : "attempts"}</td></tr>`).join("")}</table><p class="muted" style="margin-top:8px">Weakest type first. Open a type to practise more of it.</p></div>`);
+        $$("[data-cat]", card).forEach(b => b.onclick = () => go("writing-cat", { task, cat: b.dataset.cat })); weak.appendChild(card);
+      });
+    }
     // error log
     const settings = IELTS.settings; settings.reviewed = settings.reviewed || {};
     const errs = [];

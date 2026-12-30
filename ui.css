@@ -394,3 +394,6 @@
 .shell .wcats .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .shell .imp .card { margin-top: 14px; }
 .shell .imp-row { display: grid; grid-template-columns: 70px 1fr auto auto; gap: 10px; padding: 6px 0; border-top: 1px solid var(--bl-hair); font-size: 14px; }
+.shell .results .nextstep, .shell .results .weak-crit { margin: 14px 0; padding: 14px 16px; background: #fff; border: 1px solid var(--bl-hair); border-radius: 12px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.shell .results .nextstep .row { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.shell .linkbtn { background: none; border: 0; padding: 0; color: var(--bl-teal); font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }

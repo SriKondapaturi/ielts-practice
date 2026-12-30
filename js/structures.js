@@ -129,7 +129,8 @@
       const mrow = el(`<div class="row" style="margin-top:8px"></div>`); q.after(mrow);
       const paintModel = () => { mrow.innerHTML = ""; if (!IELTS.models) return; const v = src.value; const key = v.startsWith("t:") ? v.slice(2) + ":T2" : v.startsWith("b:") ? "PLAN:" + (IELTS.PLAN_PROMPTS.findIndex(x => x[1] === bank[+v.slice(2)])) : null; const b = key && IELTS.models.button(key, {}, "See a Band 8 model answer for this question"); if (b) mrow.appendChild(b); };
       const setQ = () => { const v = src.value; if (v.startsWith("t:")) q.value = tests.find(t => t.id === v.slice(2)).task2.prompt; else if (v.startsWith("b:")) q.value = bank[+v.slice(2)]; };
-      if (!saved.q) setQ(); src.onchange = () => { setQ(); paintModel(); }; paintModel();
+      if (p && p.prompt) { const ti = tests.find(t => t.task2.prompt === p.prompt), bi = bank.indexOf(p.prompt); src.value = ti ? "t:" + ti.id : bi >= 0 ? "b:" + bi : "own"; q.value = p.prompt; $$("textarea[data-slot]", pane).forEach(t => { if (saved.q && saved.q !== p.prompt) t.value = ""; }); }
+      else if (!saved.q) setQ(); src.onchange = () => { setQ(); paintModel(); }; paintModel();
       const collect = () => { const fills = {}; $$("textarea[data-slot]", pane).forEach(t => fills[t.dataset.slot] = t.value); const o = { type, q: q.value, fills, src: src.value, savedAt: Date.now() }; localStorage.setItem("ielts_plan_" + type, JSON.stringify(o)); return o; };
       pane.addEventListener("input", () => { collect(); $("#st", pane).textContent = "Saved"; });
       $("#clear", pane).onclick = () => { localStorage.removeItem("ielts_plan_" + type); go("writing-structures", { type, tab }); };

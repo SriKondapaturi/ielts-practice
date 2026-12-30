@@ -5,6 +5,8 @@
   // A planned essay from the Structures page can use a question that is not in a test ("CUSTOM"); the question travels in the params / attempt
   function getTest(p) {
     if (p && /^WB\d+$/.test(p.testId || "") && window.TASK1_WORKBOOK) { const pr = window.TASK1_WORKBOOK.practices.find(x => x.id === p.testId); if (pr) return { id: pr.id, title: `Workbook practice ${pr.n} · ${pr.title}`, task1: { kind: pr.kind, prompt: pr.prompt, svg: pr.svg, tableHtml: pr.tableHtml, keyFeatures: pr.keyFeatures, model: pr.model }, task2: null }; }
+    if (p && /^T1B\d+$/.test(p.testId || "") && window.TASK1_BANK) { const b = window.TASK1_BANK.find(x => x.id === p.testId); if (b) return { id: b.id, title: b.title, task1: { kind: b.kind, prompt: b.prompt, svg: b.svg, tableHtml: b.tableHtml, keyFeatures: b.keyFeatures }, task2: null }; }
+    if (p && /^T2B\d+$/.test(p.testId || "") && window.TASK2_BANK) { const b = window.TASK2_BANK.find(x => x.id === p.testId); if (b) return { id: b.id, title: b.title, task1: null, task2: { topic: b.topic, type: b.type, prompt: b.prompt, ideas: b.ideas || [] } }; }
     if (p && p.testId === "CUSTOM") { const plan = IELTS.activePlan && IELTS.activePlan(); const prompt = p.prompt || (plan && plan.q) || p.customPrompt; const type = p.type || (plan && plan.type) || p.customType || "opinion"; if (!prompt) return null; return { id: "CUSTOM", title: "Planned essay", task1: null, task2: { topic: "Planned essay", type, prompt, ideas: [] } }; }
     return tests().find(x => x.id === (p && p.testId));
   }
@@ -19,6 +21,7 @@
     const wrap = el(`<div class="home"><div class="breadcrumb"><a href="#home">Home</a> › Writing</div>
       <h1>Academic Writing</h1>
       <p class="muted">Task 1 (a report on a chart, table, map or process, at least 150 words, about 20 minutes) and Task 2 (an essay, at least 250 words, about 40 minutes). 60 minutes in total, one clock, no extra time. Task 2 counts twice as much as Task 1.</p>
+      <div class="section"><h2>Practise by question type</h2><p class="muted">Pick the type you want to work on. Every question of that type is in one place, with your best band, the model answer and marking on the spot.</p><div class="testlist" id="cats"></div></div>
       <div class="section"><h2>Learn</h2><div class="testlist" id="learn"></div></div>
       <div class="section"><h2>Structures</h2><p class="muted">The five Task 2 essay types from your IELTS Advantage guide: blank structure, worked example, flowchart, checklist, and a planner that fills the structure before you write.</p><div class="testlist" id="structs"></div></div>
       <div class="section"><h2>Full tests (60 minutes)</h2><div class="testlist" id="full"></div></div>
@@ -26,6 +29,9 @@
       <div class="section"><h2>Quick drills</h2><p class="muted">Short, focused practice marked against the same criteria. Introductions follow the two-sentence method from your study plan.</p><div class="testlist" id="drills"></div></div>
       <div class="section"><h2>Idea bank</h2><p class="muted">Your own topic notes, condensed, for planning body paragraphs.</p><button class="btn" id="ideas">Open idea bank</button></div>
     </div>`);
+    [[1, "Task 1 by type", "Line graphs, bar charts, pie charts, tables, mixed charts, processes and maps."], [2, "Task 2 by type", "Opinion, positive or negative development, discussion, advantages and disadvantages, problem and solution, two-part questions."]].forEach(([task, n, d]) => {
+      const c = el(`<div class="t"><b>${n}</b><div class="meta">${d}</div><button class="btn primary">Choose a type</button></div>`); $("button", c).onclick = () => go("writing-cats", { task }); $("#cats", wrap).appendChild(c);
+    });
     [["task1", "Task 1 workbook", "The IELTS Advantage method for charts, tables, processes and maps: 8 guided practices with model answers, the 20-word list, the 6 band-killers.", "Open workbook"], ["my-writing", "My writing", "Every essay you have written with its bands, corrections and the Band 8 rewrite, kept for good. Paste feedback from Claude chat here too.", "Open library"], ["vocab", "Daily words", "Ten new words a day with meaning, example and collocations, and a recap drill of the words from earlier days.", "Today's words"]].forEach(([r, n, d, b]) => {
       const c = el(`<div class="t"><b>${n}</b><div class="meta">${d}</div><button class="btn primary">${b}</button></div>`); $("button", c).onclick = () => go(r); $("#learn", wrap).appendChild(c);
     });

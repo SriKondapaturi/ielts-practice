@@ -325,3 +325,4 @@ html.cs-wb .exam .dragopt:hover, html.cs-yb .exam .dragopt:hover { background: #
 .figure .t1-two { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; } .figure .t1-two > div { flex: 0 1 auto; min-width: 0; } .figure .t1-two svg { width: auto; max-width: 100%; height: 330px; }
 
 .instr .modelrow { margin: 12px 0; }
+.writing .task .figure .t1-two > div { flex: 1 1 260px; } .writing .task .figure .t1-two svg { width: 100%; height: auto; }

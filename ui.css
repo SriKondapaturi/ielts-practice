@@ -383,3 +383,14 @@
 
 .shell .methodpage .killers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; } .shell .methodpage .killers > div { border: 1px solid var(--bl-hair); border-radius: var(--bl-radius-sm); padding: 10px 12px; } .shell .methodpage .killers b { display: block; margin-bottom: 4px; } .shell .methodpage .killers span { font-size: 13.5px; color: var(--bl-ink-3); line-height: 1.45; }
 .shell .methodpage .example, .shell .methodpage .example * { font-style: normal; }
+
+/* Writing by question type */
+.shell .wcats .qlist { display: grid; gap: 12px; }
+.shell .wcats .q { padding: 14px 16px; }
+.shell .wcats .qtop { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.shell .wcats .qtop b { font-size: 16px; }
+.shell .wcats .qstat { font-size: 13.5px; color: var(--bl-ink-3); }
+.shell .wcats .qprompt { margin: 8px 0 10px; line-height: 1.5; white-space: pre-wrap; color: var(--bl-ink-2); }
+.shell .wcats .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.shell .imp .card { margin-top: 14px; }
+.shell .imp-row { display: grid; grid-template-columns: 70px 1fr auto auto; gap: 10px; padding: 6px 0; border-top: 1px solid var(--bl-hair); font-size: 14px; }

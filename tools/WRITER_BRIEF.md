@@ -1,6 +1,6 @@
 # Brief for writing one Reading test and one Listening test
 
-You are writing ORIGINAL IELTS Academic practice material for a real candidate who sits the exam on 4 January 2027 and needs Band 7.5+. The material must be indistinguishable in style, level and format from Cambridge IELTS Academic 13 to 20, but must not reproduce or paraphrase any Cambridge passage, recording, question or answer.
+You are writing ORIGINAL IELTS Academic practice material for a real candidate who sits the exam on 9 January 2027 and needs Band 7.5+. The material must be indistinguishable in style, level and format from Cambridge IELTS Academic 13 to 20, but must not reproduce or paraphrase any Cambridge passage, recording, question or answer.
 
 Read `SCHEMA.md` in the repo root first: it defines the exact JS shape of a test. Then open `data/reading-5.js` and `data/listening-5.js` and copy their conventions exactly (file header, `window.X_TESTS = window.X_TESTS || []; window.X_TESTS.push({...})`, field names, instruction wording, cue objects).
 
@@ -15,7 +15,7 @@ Tests 9-12 are tagged `difficulty: "standard"` (Cambridge Test 2-3 of a book). T
 - Headings lists: 2-3 extra headings that are tempting but wrong; each correct heading captures the paragraph's main idea, not a detail.
 - MCQ options: same length and grammar; distractors come from the passage misread, not from nowhere.
 - No question should give away the answer to another. No two answers in a passage identical.
-- British spelling. Invented people and organisations only (no real researchers' quotes). Do not reuse these existing topics: fog harvesting, forgetting/memory, happy cities, shipping containers, animal navigation, open offices, termite towers, self-healing concrete, learning loss, saffron, moving lakes, handwriting, lighthouses, Cremona violins, money and happiness, chocolate, sea defences, nudges, honeybee dance, dying languages, automation and jobs, seed banks, mountain reading, multitasking.
+- British spelling. Invented people and organisations only (no real researchers' quotes). Do not reuse these existing topics: pencils, city flooding, persuasion, night sky, counting in children, nostalgia, wild silk, quiet aircraft, expertise, beavers, smell, museum restitution, ice harvest, water supply, decisions, undersea cables, lynx, paradox of choice, Andean terraces, animal sleep, creativity, Asian bells, microplastics, boredom, wind catchers, crowdsourcing, humour, seabed mapping, rooftop farming, driverless cars, fog harvesting, forgetting/memory, happy cities, shipping containers, animal navigation, open offices, termite towers, self-healing concrete, learning loss, saffron, moving lakes, handwriting, lighthouses, Cremona violins, money and happiness, chocolate, sea defences, nudges, honeybee dance, dying languages, automation and jobs, seed banks, mountain reading, multitasking.
 
 ## Listening (4 parts, 40 questions, 10 per part)
 - Part 1: everyday transaction between two speakers; `notes` or `table` with a spelled name (letters hyphenated: "T-H-O-R-N-L-E-Y"), a phone number in hyphen groups ("0-7-7-0-0 9-0-0 1-2-3"), a date, a price, a time, one address element, and at least two self-corrections ("Tuesday... no, sorry, Thursday"). ONE WORD AND/OR A NUMBER unless a question needs two.
@@ -34,4 +34,5 @@ Tests 9-12 are tagged `difficulty: "standard"` (Cambridge Test 2-3 of a book). T
 1. Write `data/reading-N.js` and `data/listening-N.js` (N given in the task) with ids "RN"/"LN", titles "Reading Test N"/"Listening Test N", the given `difficulty`.
 2. Run `node tools/validate.js data/reading-N.js data/listening-N.js` and `node tools/limitcheck.js` and fix every warning.
 3. Then re-read your own passage/script against EVERY answer key as a hostile examiner: is each answer unambiguous, within the word limit, verbatim where required, and not guessable without the text? Fix what fails.
-4. Do not edit any other file. Do not touch index.html. Report: word counts per passage/part, the question-type mix, and anything you were unsure about.
+4. Reading only: add `evidence: "verbatim fragment (6-30 words)"` to every tfng, ynng, mcq, endings, matchfeatures and summary-box question (see the Evidence section at the end of SCHEMA.md) and run `node tools/evidencecheck.js data/reading-N.js` until missing=0 bad=0. Also run `node tools/keycheck.js` on both files.
+5. Do not edit any other file. Do not touch index.html. Report: word counts per passage/part, the question-type mix, and anything you were unsure about.
